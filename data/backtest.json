@@ -2,5 +2,34 @@
  "version": 1,
  "account": "Bybit demo",
  "startBalance": 100000,
- "trades": []
+ "trades": [
+  {
+   "model": "",
+   "tags": [],
+   "review": {
+    "right": "",
+    "wrong": "",
+    "lesson": ""
+   },
+   "id": "bybit-a4485178-c4bd-4f8a-8146-e8f0c0514a2e",
+   "sym": "SOL",
+   "src": "bybit-demo",
+   "pair": "SOLUSDT",
+   "dir": "Short",
+   "entry": 60.72,
+   "exit": 60.86,
+   "sl": 61.07,
+   "qty": 976.1,
+   "lev": 10,
+   "open": 1796753838256,
+   "date": 1796754984632,
+   "usdt": -208.45,
+   "fees": 71.8,
+   "risk": 341.64,
+   "riskFrom": "stop",
+   "r": -0.61,
+   "result": "Loss"
+  }
+ ],
+ "updated": 1796755139624
 }
