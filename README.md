@@ -1,13 +1,18 @@
 # Trading journal
 
 - `index.html` is the journal app (single file, open it in a browser). It keeps its data in the browser's localStorage.
-- `data/journal-backup-en.json` is the full journal in the app's backup format: 21 trades (Aug to Dec 2026) with notes translated to English, mistakes mapped to the app's mistake tags, and all screenshots embedded.
+- `data/journal.json` is the full journal in the app's backup format: 21 trades (Aug to Dec 2026) with notes translated to English, mistakes mapped to the app's mistake tags, and all screenshots embedded.
 
-## Load the trades into the app
+## Open the journal
 
-1. Open `index.html` in your browser.
-2. Use **Restore backup** in the menu and pick `data/journal-backup-en.json`.
-3. Confirm. This replaces what is in the browser with the contents of the file (the same coins and trades as your last export, with the trade notes in English).
+Live page (after GitHub Pages is turned on): https://averrtrades-tech.github.io/journal/
+
+One-time setup: in the repo go to **Settings → Pages**, set **Source** to "Deploy from a branch", pick **main** and **/ (root)**, and save.
+
+The page loads trades from `data/journal.json` every time it opens, again whenever you switch back to the tab, and every 2 minutes while open. When a new trade is committed to `main`, it shows up on its own, usually within a few minutes (GitHub Pages caches files for up to 10 minutes).
+
+- Trades in the repo always win over the browser copy. Trades you add only in the browser stay in that browser until they are added to `data/journal.json`.
+- Opening `index.html` straight from disk does not sync; use the live page, or **Restore backup** with `data/journal.json`.
 
 ## Mistake tags
 

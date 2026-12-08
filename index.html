@@ -1491,6 +1491,25 @@ document.getElementById("backupfile").addEventListener("change",function(e){
   };reader.readAsText(file);
 });
 primeCache();load();render();applyView();jformInit();setPage(S.page||"analysis");renderJournal();
+/* ===== Repo sync: trades in data/journal.json (the GitHub repo) are the source of truth ===== */
+var REPO_URL="data/journal.json",repoBusy=false;
+function repoSync(){
+  if(repoBusy||location.protocol==="file:")return;repoBusy=true;
+  fetch(REPO_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var inc=d&&d.state&&Array.isArray(d.state.journal)?d.state.journal:(d&&Array.isArray(d.journal)?d.journal:null);if(!inc)return;
+    if(jedit)return; /* don't disturb an open edit; next poll will catch up */
+    var before=JSON.stringify(S.journal),prev={};(S.repoIds||[]).forEach(function(id){prev[id]=1});
+    var byId={};inc.forEach(function(t){if(t&&t.id)byId[t.id]=t});
+    var out=[];(S.journal||[]).forEach(function(t){if(byId[t.id]){out.push(byId[t.id]);delete byId[t.id]}else if(!prev[t.id])out.push(t)});
+    Object.keys(byId).forEach(function(id){out.push(byId[id])});
+    S.journal=out;S.repoIds=inc.map(function(t){return t.id});migrate();
+    if(JSON.stringify(S.journal)!==before){save();renderJournal()}else save();
+  }).catch(function(){}).then(function(){repoBusy=false});
+}
+setInterval(repoSync,120000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)repoSync()});
+repoSync();
+
 var mistEl=document.getElementById("mist"),mx=innerWidth/2,my=innerHeight/2,mtx=mx,mty=my,mrm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function applyMist(){mistEl.style.opacity=(S.mist==null?100:S.mist)/100;document.getElementById("mistr").value=S.mist==null?100:S.mist;document.getElementById("calmb").textContent="Calm mist: "+(S.calm?"on":"off")}
 function mtick(){var k=S.calm?.025:.08;mx+=(mtx-mx)*k;my+=(mty-my)*k;mistEl.style.transform="translate("+mx+"px,"+my+"px)";requestAnimationFrame(mtick)}
