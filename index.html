@@ -455,6 +455,7 @@ header{border-bottom:none;padding-bottom:0;margin-bottom:4px}
 .btrv div{background:var(--card2);border:1px solid var(--line2);border-radius:8px;padding:10px;font-size:13px;line-height:1.45}
 .btrv i{display:block;font-style:normal;color:var(--mut);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .btpend{color:var(--mut);font-size:12px;margin:6px 0 0}
+.btset{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 @media(max-width:600px){.btt>summary{grid-template-columns:1fr auto;}.btt .btpill{justify-self:start}.btt .btdate{grid-column:1/-1;order:-1}.btm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .jbi{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1500px;margin:0 auto}
 .jbi>b{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
@@ -960,6 +961,7 @@ function renderJournal(){
   document.getElementById("jstats").innerHTML='<div class="jgrid">'+perfHTML()+breakdownHTML()+'</div><div class="jgrid">'+chartHTML()+calHTML()+'</div>'+reviewHTML();
   btRender();
   fitChart();if(chartRO){chartRO.disconnect();var cb=document.getElementById("chartbox");if(cb)chartRO.observe(cb)}
+  if(S.page==="backtest")return; /* the Journal page list always shows real trades */
   document.getElementById("jquick").innerHTML=quickHTML();var qin=all.filter(function(t){return inR(t,S.jqr)});
   var L=qin.filter(passF).sort(function(x,y){return y.date-x.date});if(JD)L=L.filter(function(t){return ymd(t.date)===JD});
   var F=S.jfilter||{},sel=function(k,label,list){return '<select class="jsel" data-f="'+k+'"><option value="">'+label+'</option>'+list.map(function(x){return '<option'+(F[k]===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'};
@@ -1360,6 +1362,7 @@ function act(a,id,nid){
   if(a==="fs"){S.fs=parseFloat(id)||1;applyView();save();return}
   if(a==="menu"){document.getElementById("side").classList.toggle("open");return}
   if(a==="page"){closeOpen();setPage(id);return}
+  if(a==="bt_freset"){S.btfilter={};save();btRender();return}
   if(a.indexOf("d_")===0){dAct(a.slice(2),id,nid);return}
   if(a.indexOf("dp_")===0){dpAct(a.slice(3),id);return}
   if(a.indexOf("j_")===0){jAct(a.slice(2),id,nid);return}
@@ -1522,12 +1525,21 @@ function btSync(){
   if(BT.busy||location.protocol==="file:")return;BT.busy=true;
   fetch("data/backtest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(r.status===404)return {trades:[]};if(!r.ok)throw 0;return r.json()}).then(function(d){
     var l=(d&&Array.isArray(d.trades)?d.trades:[]).filter(function(t){return t&&t.id&&typeof t.date==="number"}).map(function(t){var o={};for(var k in t)o[k]=t[k];o.type=o.type||"";o.model=o.model||"";o.tags=o.tags||[];o.result=o.result||"Still open";return o});
+    BT.raw=l;l=btApply(l);
     var before=JSON.stringify(BT.trades);BT.trades=l;BT.start=+d.startBalance||100000;BT.updated=d.updated||0;BT.loaded=true;
     if(S.page==="backtest"&&JSON.stringify(l)!==before)renderJournal();else if(S.page==="backtest")btRender();
   }).catch(function(){BT.loaded=true;if(S.page==="backtest")btRender()}).then(function(){BT.busy=false});
 }
 setInterval(function(){if(S.page==="backtest")btSync()},120000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.page==="backtest")btSync()});
+/* Model / type you pick on a demo trade are kept in this browser (S.btedits) and win over the file. */
+function btApply(l){var E=S.btedits||{};return l.map(function(t){var e=E[t.id];if(!e)return t;var o={};for(var k in t)o[k]=t[k];if(e.model)o.model=e.model;if(e.type)o.type=e.type;return o})}
+function btPass(t){var F=S.btfilter||{};return (!F.model||t.model===F.model)&&(!F.dir||t.dir===F.dir)&&(!F.type||t.type===F.type)&&(!F.res||t.result===F.res)}
+BT.open={};
+document.addEventListener("change",function(e){var t=e.target;if(!t.getAttribute)return;
+  if(t.getAttribute("data-bf")){S.btfilter=S.btfilter||{};S.btfilter[t.getAttribute("data-bf")]=t.value;save();btRender()}
+  else if(t.getAttribute("data-bset")){var id=t.getAttribute("data-tid"),k=t.getAttribute("data-bset");S.btedits=S.btedits||{};var e2=S.btedits[id]=S.btedits[id]||{};e2[k]=t.value;BT.trades=btApply(BT.raw||[]);BT.open[id]=1;save();renderJournal()}});
+document.addEventListener("toggle",function(e){var d=e.target;if(d.classList&&d.classList.contains("btt"))BT.open[d.getAttribute("data-tid")]=d.open?1:0},true);
 function btNum(v,d){if(v==null||isNaN(v))return "—";return (+v).toLocaleString("en-US",{maximumFractionDigits:d==null?6:d})}
 function btAgo(ms){if(!ms)return "";var m=Math.round((Date.now()-ms)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
 function btDur(ms){if(!(ms>0))return "—";var m=Math.round(ms/60000);return m<60?m+"m":m<1440?Math.floor(m/60)+"h "+(m%60)+"m":Math.floor(m/1440)+"d "+Math.floor(m%1440/60)+"h"}
@@ -1544,15 +1556,21 @@ function btRender(){
    +'<div class="metric"><span>Max drawdown</span><strong class="'+(dd>0?"dn":"")+'">'+(D.length?"-"+(dd*100).toFixed(2)+"%":"—")+'</strong><em>from peak balance</em></div>'
    +'<div class="metric"><span>Profit factor</span><strong>'+(pf==null?(gw?"∞":"—"):pf.toFixed(2))+'</strong><em>gross win ÷ gross loss</em></div>'
    +'<div class="metric"><span>Avg R</span><strong class="'+sgn(a.r)+'">'+(D.length?fmtR(a.r/D.length):"—")+'</strong><em>per closed trade</em></div></div>';
-  var T=BT.trades.slice().sort(function(x,y){return y.date-x.date});
-  L.innerHTML='<div class="jph"><h3>Demo trades <span class="jsub">· newest first</span></h3></div>'+(T.length?T.map(function(t){
+  var all=BT.trades.slice().sort(function(x,y){return y.date-x.date}),T=all.filter(btPass),F=S.btfilter||{},act=Object.keys(F).some(function(k){return F[k]}),fa=agg(T.filter(isDone));
+  var sel=function(k,label,list){return '<select class="jsel" data-bf="'+k+'"><option value="">'+label+'</option>'+list.map(function(x){return '<option'+(F[k]===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'};
+  var bset=function(t,k,label,list){return '<select class="jsel" data-bset="'+k+'" data-tid="'+esc(t.id)+'"><option value="">'+label+'</option>'+list.map(function(x){return '<option'+(t[k]===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'};
+  L.innerHTML='<div class="jph"><h3>Demo trades <span class="jsub">· newest first</span></h3>'+(act?'<button class="sm ghost" data-a="bt_freset">Reset filters</button>':'')+'</div>'
+   +'<div class="jfilters">'+sel("model","All models",MODELS)+sel("dir","Long & short",DIRS)+sel("type","Swing & scalp",TYPES)+sel("res","All results",RES)+'</div>'
+   +'<div class="jfstats"><span class="jchip"><i>Trades</i>'+T.length+'</span><span class="jchip"><i>Win rate</i>'+(fa.wr===null?"—":fa.wr+"%")+'</span><span class="jchip"><i>R</i><b class="'+sgn(fa.r)+'">'+(fa.n?fmtR(fa.r):"—")+'</b></span><span class="jchip"><i>USDT</i><b class="'+sgn(fa.u)+'">'+(fa.n?fmtU(fa.u):"—")+'</b></span></div>'
+   +(T.length?T.map(function(t){
     var c=t.result==="Win"?"up":t.result==="Loss"?"dn":"",rv=t.review||{},has=rv.right||rv.wrong||rv.lesson;
     var v=[];if(t.r!=null)v.push('<b class="'+sgn(t.r)+'">'+fmtR(t.r)+'</b>');if(t.usdt!=null)v.push('<span class="'+sgn(t.usdt)+'">'+fmtU(t.usdt)+'</span>');
-    return '<details class="btt"><summary><span class="btd btdate">'+fmtD(t.date)+'</span><span class="bts"><b>'+esc(t.sym)+'</b><span class="btd">'+esc(t.dir||"")+'</span>'+(t.model?'<span class="btd">· '+esc(t.model)+'</span>':'')+'</span><span>'+v.join(" ")+'</span><span class="btpill '+c+'">'+esc(t.result)+'</span></summary><div class="btbody">'
+    return '<details class="btt" data-tid="'+esc(t.id)+'"'+(BT.open[t.id]?' open':'')+'><summary><span class="btd btdate">'+fmtD(t.date)+'</span><span class="bts"><b>'+esc(t.sym)+'</b><span class="btd">'+esc(t.dir||"")+'</span>'+(t.model?'<span class="btd">· '+esc(t.model)+'</span>':'')+'</span><span>'+v.join(" ")+'</span><span class="btpill '+c+'">'+esc(t.result)+'</span></summary><div class="btbody">'
+     +'<div class="btset">'+bset(t,"model","Set model",MODELS)+bset(t,"type","Swing or scalp",TYPES)+'</div>'
      +'<div class="btkv"><div><span>Entry</span>'+btNum(t.entry)+'</div><div><span>Exit</span>'+btNum(t.exit)+'</div><div><span>Stop</span>'+btNum(t.sl)+'</div><div><span>Size</span>'+btNum(t.qty)+'</div><div><span>Risk</span>'+(t.risk!=null?"$"+btNum(t.risk,2)+(t.riskFrom==="fixed"?" (no stop found)":""):"—")+'</div><div><span>Leverage</span>'+(t.lev?t.lev+"x":"—")+'</div><div><span>Held</span>'+btDur(t.date-(t.open||t.date))+'</div><div><span>Fees</span>'+(t.fees!=null?"$"+btNum(Math.abs(t.fees),2):"—")+'</div></div>'
      +(has?'<div class="btrv"><div><i>Did right</i>'+esc(rv.right||"—")+'</div><div><i>Did wrong</i>'+esc(rv.wrong||"—")+'</div><div><i>Lesson</i>'+esc(rv.lesson||"—")+'</div></div>':'<p class="btpend">Review pending. Claude adds what you did right, wrong and the lesson in the daily review.</p>')
      +((t.tags||[]).length?'<p class="btpend">Mistakes: '+t.tags.map(esc).join(", ")+'</p>':'')
-     +'</div></details>'}).join(""):'<p class="jempty">No demo trades yet.</p>');
+     +'</div></details>'}).join(""):'<p class="jempty">'+(all.length?"No demo trades match.":"No demo trades yet.")+'</p>');
 }
 if(S.page==="backtest")btSync();
 /* ===== Repo sync: trades in data/journal.json (the GitHub repo) are the source of truth ===== */
