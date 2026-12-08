@@ -11,7 +11,25 @@
     "to": "2026-12-06"
    },
    "summary": "2 trades · 0% win rate · −2.0R",
-   "md": "**Verdict:** a quiet, losing week. Two trades, two full stop-outs, −2R, and neither trade has a note explaining why it was taken.\n\n## Numbers (live)\n- Closed trades: 2 · Win rate 0% · Total **−2.0R**\n- Average win: none · Average loss: −1.0R\n- Still open: GOLD long (Trend Continuation), opened Wed Dec 2\n- Backtest: no demo trades yet (the demo account started Dec 8)\n\n## Best and worst trade\n- **Least bad:** none, both were full −1R losses.\n- **Worst:** BTC long, Trend Continuation scalp, Mon Nov 30, −1R. No notes, so there is no record of the trend you were continuing.\n\n## Mistakes\n- No mistake tags this week. With two −1R losses and no notes, at least one probably deserves a tag. Tag every loss, even if it was \"no mistake, just the market\".\n\n## Models\n| Model | Trades | Win | R |\n|---|---|---|---|\n| Trend Continuation | 1 | 0% | −1.0R |\n| Range Deviation | 1 | 0% | −1.0R |\n\n## Rule breaks\n- 2 of 2 trades have **no notes** (no thesis, no plan).\n\n## Focus for next week\n- **Write one line before every entry:** the model, where the stop is, and why the trade is valid. No line, no trade."
+   "md": "**A quiet, losing week.** Two trades, two full stop-outs, and neither trade has a note explaining why it was taken.\n\n## Numbers\n- **Live:** 2 closed · 0 wins · 2 losses · **−2.0R**\n- **Average loss:** −1.0R · **Average win:** none\n- **Still open:** GOLD long (Trend Continuation), since Wed Dec 2\n- **Backtest:** no demo trades yet (demo started Dec 8)\n\n## Best and worst trade\n- **Best:** none, both were full −1R losses.\n- **Worst:** BTC long, Trend Continuation scalp, Mon Nov 30, −1R. No notes, so there's no record of which trend you were following.\n\n## Mistakes\n- **No mistake tags** this week.\n- Two full losses with no notes usually hide at least one mistake. Tag every loss, even if it's \"no mistake, just the market\".\n\n## Rule breaks\n- **No notes:** 2 of 2 trades (no thesis, no plan).\n\n## Models\n| Model | Trades | Win | R |\n|---|---|---|---|\n| Trend Continuation | 1 | 0% | −1.0R |\n| Range Deviation | 1 | 0% | −1.0R |\n\n## Focus for next week\n- **Write one line before every entry:** the model, where the stop is, and why the trade is valid. No line, no trade.",
+   "stats": [
+    {
+     "label": "Trades",
+     "value": "2"
+    },
+    {
+     "label": "Win rate",
+     "value": "0%"
+    },
+    {
+     "label": "Total R",
+     "value": "−2.0R"
+    },
+    {
+     "label": "Avg loss",
+     "value": "−1.0R"
+    }
+   ]
   }
  ]
 }
