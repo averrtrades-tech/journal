@@ -494,29 +494,13 @@ html.light{--bg:oklch(0.97 0.004 255);--panel:oklch(1 0 0);--card:oklch(0.985 0.
 .rvk.monthly{color:#9b7ae0;border-color:#9b7ae0}
 .rvt{font-weight:700}
 .rvs{width:100%;color:var(--mut);font-size:13px;font-family:var(--mono)}
-.rvb{padding:14px 16px 16px;border-top:1px solid var(--line2);line-height:1.55}
-.rvb p{margin:4px 0}
-.rvb ul{margin:2px 0;padding-left:18px}
-.rvb li{margin:4px 0}
-.rvb li::marker{color:var(--mut)}
-.rvb h4{margin:10px 0 4px;font-size:13px}
-.rvstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin-bottom:8px}
-.rvcard[open] .rvs{display:none}
-@media(max-width:600px){.rvrows .rvrow{grid-template-columns:72px 1fr;gap:10px}.rvst{padding:6px 10px}.rvst b{font-size:16px}}
-.rvst{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:8px 12px}
-.rvst span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.rvst b{display:block;font-family:var(--mono);font-size:18px}
-.rvst b.up{color:#3fb97a}.rvst b.dn{color:#e5604d}
-.rvrows{display:flex;flex-direction:column}
-.rvrow{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line2)}
-.rvrow:first-child{border-top:none}
-.rvrow>span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-top:3px}
-.rvtw{overflow-x:auto}
-.rvb table{border-collapse:collapse;font-family:var(--mono);font-size:13px;width:100%}
-.rvb td,.rvb th{border-bottom:1px solid var(--line2);padding:6px 10px;text-align:left;white-space:nowrap}
-.rvb th{color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.rvb tr:last-child td{border-bottom:none}
-html.light .rvst{background:#fff}
+.rvb{padding:0 16px 14px;border-top:1px solid var(--line2);line-height:1.55}
+.rvb h2,.rvb h3,.rvb h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin:16px 0 6px}
+.rvb ul{margin:4px 0;padding-left:20px}
+.rvb li{margin:2px 0}
+.rvb p{margin:6px 0}
+.rvb table{border-collapse:collapse;font-family:var(--mono);font-size:13px;margin:6px 0;display:block;overflow-x:auto}
+.rvb td,.rvb th{border-bottom:1px solid var(--line2);padding:4px 10px;text-align:left;white-space:nowrap}
 html.light .rvcard{background:#fff}
 html.light,html.light body{background:var(--bg);color:var(--txt)}
 html.light input,html.light textarea,html.light select,html.light .jform select,html.light .jsel{background:#fff;color:var(--txt)}
@@ -1650,27 +1634,21 @@ function rvSync(){
   }).catch(function(){RV.loaded=true;if(S.page==="reviews")rvRender()}).then(function(){RV.busy=false});
 }
 function rvInline(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<i>$2</i>")}
-function rvBlock(lines){
+function rvMd(md){
   var out=[],list=false,tbl=null;
   function endList(){if(list){out.push("</ul>");list=false}}
-  function endTbl(){if(tbl){out.push('<div class="rvtw"><table>'+tbl.map(function(r,i){return "<tr>"+r.map(function(c){return i?"<td>"+rvInline(c)+"</td>":"<th>"+rvInline(c)+"</th>"}).join("")+"</tr>"}).join("")+"</table></div>");tbl=null}}
-  lines.forEach(function(ln){
+  function endTbl(){if(tbl){out.push("<table>"+tbl.map(function(r,i){return "<tr>"+r.map(function(c){return i?"<td>"+rvInline(c)+"</td>":"<th>"+rvInline(c)+"</th>"}).join("")+"</tr>"}).join("")+"</table>");tbl=null}}
+  String(md||"").split(/\r?\n/).forEach(function(ln){
     var t=ln.trim(),m;
     if(/^\|.*\|$/.test(t)){endList();if(/^\|[\s:|-]+\|$/.test(t))return;(tbl=tbl||[]).push(t.slice(1,-1).split("|").map(function(c){return c.trim()}));return}
     endTbl();
-    if(!t||/^(-{3,}|\*{3,}|_{3,})$/.test(t)){endList();return}
-    if(m=t.match(/^#{4,}\s+(.*)$/)){endList();out.push('<h4>'+rvInline(m[1])+'</h4>');return}
+    if(!t){endList();return}
+    if(m=t.match(/^(#{1,4})\s+(.*)$/)){endList();out.push("<h3>"+rvInline(m[2])+"</h3>");return}
     if(m=t.match(/^[-*•]\s+(.*)$/)){if(!list){out.push("<ul>");list=true}out.push("<li>"+rvInline(m[1])+"</li>");return}
     endList();out.push("<p>"+rvInline(t)+"</p>");
   });
   endList();endTbl();return out.join("");
 }
-function rvMd(md){
-  var rows=[],rest=[];
-  String(md||"").split(/\r?\n/).forEach(function(ln){var m=ln.trim().match(/^[-*•]?\s*\*\*([^*]+?):?\*\*:?\s*(.*)$/);if(m)rows.push('<div class="rvrow"><span>'+esc(m[1].replace(/:$/,""))+'</span><div>'+rvInline(m[2])+'</div></div>');else rest.push(ln)});
-  return (rows.length?'<div class="rvrows">'+rows.join("")+'</div>':"")+rvBlock(rest);
-}
-function rvStats(r){var st=Array.isArray(r.stats)?r.stats:[];if(!st.length)return "";return '<div class="rvstats">'+st.map(function(x){var v=String(x.value==null?"":x.value),tn=x.tone||(/^[−-]/.test(v)?"dn":/^\+/.test(v)?"up":"");return '<div class="rvst"><span>'+esc(x.label||"")+'</span><b class="'+esc(tn)+'">'+esc(v)+'</b></div>'}).join("")+'</div>'}
 function rvRender(){
   var el=document.getElementById("rvWrap");if(!el||!RV)return;
   var k=S.rvkind||"all",L=RV.list.slice().sort(function(a,b){return (b.date||0)-(a.date||0)}).filter(function(r){return k==="all"||r.kind===k});
@@ -1678,7 +1656,7 @@ function rvRender(){
   var head='<div class="jph"><h3>Reviews</h3>'+tabs("rv_kind",k,[["all","All"],["weekly","Weekly"],["weekend","Weekend"],["monthly","Monthly"]])+'</div>'
     +'<p class="hint" style="margin:0 0 4px">Written by Claude every Friday and Sunday around 8 PM, and on the 1st of each month around 10 AM.</p>';
   var body=!RV.loaded?'<p class="jempty">Loading reviews…</p>':!L.length?'<p class="jempty">'+(RV.list.length?"No reviews of this kind yet.":"No reviews yet. The first one arrives on Friday around 8 PM.")+'</p>'
-    :L.map(function(r,i){return '<details class="rvcard"'+(i===0?" open":"")+'><summary><span class="rvk '+esc(r.kind||"")+'">'+esc(names[r.kind]||r.kind||"Review")+'</span><span class="rvt">'+esc(r.title||"")+'</span>'+(r.summary?'<span class="rvs">'+esc(r.summary)+'</span>':"")+'</summary><div class="rvb">'+rvStats(r)+rvMd(r.md)+'</div></details>'}).join("");
+    :L.map(function(r,i){return '<details class="rvcard"'+(i===0?" open":"")+'><summary><span class="rvk '+esc(r.kind||"")+'">'+esc(names[r.kind]||r.kind||"Review")+'</span><span class="rvt">'+esc(r.title||"")+'</span>'+(r.summary?'<span class="rvs">'+esc(r.summary)+'</span>':"")+'</summary><div class="rvb">'+rvMd(r.md)+'</div></details>'}).join("");
   el.innerHTML='<section class="jpanel">'+head+body+'</section>';
 }
 setInterval(function(){if(S.page==="reviews")rvSync()},120000);
