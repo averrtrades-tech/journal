@@ -25,3 +25,6 @@ The original mistakes (translated) are kept as a note on each trade, starting wi
 | ETH short, 17/11 | Impatience; LTF trendline makes no sense; Trade wasn't clear | FOMO, No plan |
 | PUMP long, 21/11 | Impatience; Trading on the weekend; PUMP instead of BTC | Early entry, No plan |
 | BTC short, 07/12 | Premature entry; Entry without thinking it through | Early entry, No plan |
+
+## Backtest page
+Menu → **Backtest** shows trades from the Bybit demo account (100k) with the same stats as the Dashboard, plus balance, return, max drawdown and profit factor. Trades come from `data/backtest.json`, which the alerts server updates every 5 minutes (read-only demo key, kept on the server). They are never mixed with real trades. Each trade has a `review` ({right, wrong, lesson}) that Claude fills in.
