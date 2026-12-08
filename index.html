@@ -455,6 +455,8 @@ header{border-bottom:none;padding-bottom:0;margin-bottom:4px}
 .btrv div{background:var(--card2);border:1px solid var(--line2);border-radius:8px;padding:10px;font-size:13px;line-height:1.45}
 .btrv i{display:block;font-style:normal;color:var(--mut);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .btpend{color:var(--mut);font-size:12px;margin:6px 0 0}
+.btnote{font-size:13px;line-height:1.5;margin:10px 0}.btnote i{display:block;font-style:normal;color:var(--mut);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.btshots{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.btshots img{max-width:min(100%,420px);border-radius:8px;border:1px solid var(--line2);cursor:zoom-in}
 .btset{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bttags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.bttags>span{color:var(--mut);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
 @media(max-width:600px){.btt>summary{grid-template-columns:1fr auto;}.btt .btpill{justify-self:start}.btt .btdate{grid-column:1/-1;order:-1}.btm{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1365,6 +1367,7 @@ function act(a,id,nid){
   if(a==="menu"){document.getElementById("side").classList.toggle("open");return}
   if(a==="page"){closeOpen();setPage(id);return}
   if(a==="bt_freset"){S.btfilter={};save();btRender();return}
+  if(a==="bt_zoom"){var zt=BT.trades.filter(function(x){return x.id===id})[0],zs=zt&&(zt.shots||{})[nid];if(zs){document.getElementById("lbimg").src=zs;document.getElementById("lb").classList.add("on")}return}
   if(a==="bt_untag"){var p2=id.split("|"),tr=BT.trades.filter(function(x){return x.id===p2[0]})[0];if(tr){S.btedits=S.btedits||{};var e3=S.btedits[p2[0]]=S.btedits[p2[0]]||{};e3.tags=(tr.tags||[]).filter(function(x){return x!==p2[1]});BT.trades=btApply(BT.raw||[]);BT.open[p2[0]]=1;save();renderJournal()}return}
   if(a.indexOf("d_")===0){dAct(a.slice(2),id,nid);return}
   if(a.indexOf("dp_")===0){dpAct(a.slice(3),id);return}
@@ -1572,7 +1575,9 @@ function btRender(){
     return '<details class="btt" data-tid="'+esc(t.id)+'"'+(BT.open[t.id]?' open':'')+'><summary><span class="btd btdate">'+fmtD(t.date)+'</span><span class="bts"><b>'+esc(t.sym)+'</b><span class="btd">'+esc(t.dir||"")+'</span>'+(t.model?'<span class="btd">· '+esc(t.model)+'</span>':'')+'</span><span>'+v.join(" ")+'</span><span class="btpill '+c+'">'+esc(t.result)+'</span></summary><div class="btbody">'
      +'<div class="btset">'+bset(t,"model","Set model",MODELS)+bset(t,"type","Swing or scalp",TYPES)+bset({id:t.id},"tag","+ Add mistake",PRESET_TAGS.filter(function(x){return (t.tags||[]).indexOf(x)<0}))+'</div>'
      +'<div class="btkv"><div><span>Entry</span>'+btNum(t.entry)+'</div><div><span>Exit</span>'+btNum(t.exit)+'</div><div><span>Stop</span>'+btNum(t.sl)+'</div><div><span>Size</span>'+btNum(t.qty)+'</div><div><span>Risk</span>'+(t.risk!=null?"$"+btNum(t.risk,2)+(t.riskFrom==="fixed"?" (no stop found)":""):"—")+'</div><div><span>Leverage</span>'+(t.lev?t.lev+"x":"—")+'</div><div><span>Held</span>'+btDur(t.date-(t.open||t.date))+'</div><div><span>Fees</span>'+(t.fees!=null?"$"+btNum(Math.abs(t.fees),2):"—")+'</div></div>'
-     +(has?'<div class="btrv"><div><i>Did right</i>'+esc(rv.right||"—")+'</div><div><i>Did wrong</i>'+esc(rv.wrong||"—")+'</div><div><i>Lesson</i>'+esc(rv.lesson||"—")+'</div></div>':'<p class="btpend">Review pending. Claude adds what you did right, wrong and the lesson in the daily review.</p>')
+     +(t.notes?'<p class="btnote"><i>Your notes</i>'+esc(typeof t.notes==="string"?t.notes:(t.notes||[]).map(function(n){return n.t||""}).join(" "))+'</p>':'')
+     +(t.shots&&(t.shots.entry||t.shots.exit)?'<div class="btshots">'+["entry","exit"].filter(function(k){return t.shots[k]}).map(function(k){return '<img src="'+t.shots[k]+'" alt="'+k+' screenshot" data-a="bt_zoom" data-id="'+esc(t.id)+'" data-n="'+k+'">'}).join("")+'</div>':'')
+     +(has?'<div class="btrv"><div><i>Did right</i>'+esc(rv.right||"—")+'</div><div><i>Did wrong</i>'+esc(rv.wrong||"—")+'</div>'+(rv.better?'<div><i>Better execution</i>'+esc(rv.better)+'</div>':'')+'<div><i>Lesson</i>'+esc(rv.lesson||"—")+'</div></div>':'<p class="btpend">Review pending. Claude adds what you did right, wrong and the lesson in the daily review.</p>')
      +((t.tags||[]).length?'<div class="bttags"><span>Mistakes</span>'+t.tags.map(function(x){return '<button class="sm ghost" data-a="bt_untag" data-id="'+esc(t.id+"|"+x)+'" title="Remove">'+esc(x)+' ×</button>'}).join("")+'</div>':'')
      +'</div></details>'}).join(""):'<p class="jempty">'+(all.length?"No demo trades match.":"No demo trades yet.")+'</p>');
 }
