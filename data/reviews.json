@@ -11,7 +11,7 @@
     "to": "2026-12-06"
    },
    "summary": "2 trades · 0% win rate · −2.0R",
-   "md": "**A quiet, losing week.** Two trades, two full stop-outs, and neither trade has a note explaining why it was taken.\n\n## Numbers\n- **Live:** 2 closed · 0 wins · 2 losses · **−2.0R**\n- **Average loss:** −1.0R · **Average win:** none\n- **Still open:** GOLD long (Trend Continuation), since Wed Dec 2\n- **Backtest:** no demo trades yet (demo started Dec 8)\n\n## Best and worst trade\n- **Best:** none, both were full −1R losses.\n- **Worst:** BTC long, Trend Continuation scalp, Mon Nov 30, −1R. No notes, so there's no record of which trend you were following.\n\n## Mistakes\n- **No mistake tags** this week.\n- Two full losses with no notes usually hide at least one mistake. Tag every loss, even if it's \"no mistake, just the market\".\n\n## Rule breaks\n- **No notes:** 2 of 2 trades (no thesis, no plan).\n\n## Models\n| Model | Trades | Win | R |\n|---|---|---|---|\n| Trend Continuation | 1 | 0% | −1.0R |\n| Range Deviation | 1 | 0% | −1.0R |\n\n## Focus for next week\n- **Write one line before every entry:** the model, where the stop is, and why the trade is valid. No line, no trade.",
+   "md": "- **Verdict:** Two trades, two full losses, no notes on either.\n- **Best:** None this week.\n- **Worst:** BTC long, Trend Continuation, Mon, −1R. No reason written down.\n- **Mistake:** None tagged. Tag every loss.\n- **Models:** Trend Continuation −1R, Range Deviation −1R.\n- **Open:** GOLD long since Wed.\n- **Focus:** Write one line before every entry: model, stop, reason. No line, no trade.",
    "stats": [
     {
      "label": "Trades",
@@ -24,10 +24,6 @@
     {
      "label": "Total R",
      "value": "−2.0R"
-    },
-    {
-     "label": "Avg loss",
-     "value": "−1.0R"
     }
    ]
   }
