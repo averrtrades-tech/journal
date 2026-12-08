@@ -397,9 +397,6 @@ header{border-bottom:none;padding-bottom:0;margin-bottom:4px}
 .jrv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
 .jrv label span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .jrv textarea{min-height:110px}
-#jrange .jtabs{width:250px;max-width:100%}
-#jrange .jtabs button{flex:1}
-#jrange .jsel{width:250px;max-width:100%}
 .jph h3+.jtabs{flex:none}
 .jnav{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 14px}
 .jnav button{height:36px;min-width:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
@@ -619,7 +616,7 @@ tr.nxt td{background:color-mix(in oklab,var(--g) 14%,transparent)}
   <div id="pgD" hidden>
     <section class="jpanel btonly" id="btAcct"></section>
     <div class="jpanel" id="jrange"></div>
-    <div class="dash-metrics jmetrics"><div class="metric"><span>Trades</span><strong id="jTrades">—</strong></div><div class="metric"><span>Win rate</span><strong id="jWin">—</strong></div><div class="metric"><span>Total R</span><strong id="jR">—</strong></div><div class="metric"><span>Total USDT</span><strong id="jU">—</strong></div></div>
+    
     <div id="jstats"></div>
     <section class="jpanel btonly" id="btList"></section>
   </div>
@@ -956,16 +953,11 @@ function inR(t,R){R=R||{mode:"all"};if(R.mode==="all")return true;if(R.mode==="w
 function inRange(t){return inR(t,S.jrange)}
 function periods(mode){var g={};[].concat(JL(),[{date:Date.now()}]).forEach(function(t){var d;if(mode==="week"){d=wkStart(t.date);g[ymd(d)]="Week "+weekLabel(d)}else{d=new Date(t.date);g[d.getFullYear()+"-"+pad2(d.getMonth()+1)]=d.toLocaleDateString("en-US",{month:"long",year:"numeric"})}});return Object.keys(g).sort().reverse().map(function(k){return [k,g[k]]})}
 function periodSelect(id,R){R=R||S.jrange;var ps=periods(R.mode);return '<select id="'+id+'" class="jsel">'+ps.map(function(p){return '<option value="'+p[0]+'"'+(p[0]===R.key?' selected':'')+'>'+esc(p[1])+'</option>'}).join("")+'</select>'}
-function rangeHTML(){
-  var R=S.jrange=S.jrange||{mode:"all",key:""},h='<div class="jph" style="margin:0"><h3>Stats for</h3>'+tabs("j_rmode",R.mode,[["all","All time"],["month","Month"],["week","Week"]])+'</div>';
-  if(R.mode!=="all"){var ps=periods(R.mode);if(!ps.some(function(p){return p[0]===R.key}))R.key=ps[0][0];h+='<div class="jselrow">'+periodSelect("jrkey")+'</div>'}
-  return h;
-}
 function updBar(){var pj=document.getElementById("pgD"),r=document.getElementById("jrange"),b=document.getElementById("jbar");if(!b)return;b.classList.toggle("on",!!(pj&&!pj.hidden&&r&&r.getBoundingClientRect().bottom<0))}
 addEventListener("scroll",updBar,{passive:true});
 function passF(t){var F=S.jfilter||{};return (!F.model||t.model===F.model)&&(!F.dir||t.dir===F.dir)&&(!F.type||t.type===F.type)&&(!F.res||t.result===F.res)}
-function quickHTML(){
-  var R=S.jqr=S.jqr||{mode:"all",key:""};
+function quickHTML(R,act,kid,bare){
+  R=R||(S.jqr=S.jqr||{mode:"all",key:""});act=act||"j_qmode";kid=kid||"jqkey";
   if(R.mode!=="all"){var ps=periods(R.mode);if(!ps.some(function(p){return p[0]===R.key}))R.key=ps[0][0]}
   var T=JL().filter(function(t){return inR(t,R)}),D=T.filter(isDone),w=0,l=0,b=0;
   D.forEach(function(t){if(t.result==="Win")w++;else if(t.result==="Loss")l++;else b++});
@@ -973,15 +965,16 @@ function quickHTML(){
   function seg(cnt,cls){if(!cnt)return "";var len=cnt/n*C,h='<circle class="'+cls+'" cx="60" cy="60" r="42" fill="none" stroke-width="20" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 60 60)"/>';off+=len;return h}
   var svg='<svg class="pie" viewBox="0 0 120 120"><circle class="ptrack" cx="60" cy="60" r="42" fill="none" stroke-width="20"/>'+(n?seg(w,"pw")+seg(l,"pl")+seg(b,"pb"):"")+'<text x="60" y="63" text-anchor="middle" class="pt1">'+(ex===null?"—":ex+"%")+'</text><text x="60" y="76" text-anchor="middle" class="pt2">WIN RATE</text></svg>';
   var leg='<div class="jleg"><span><i class="sw-w"></i>Wins <b>'+w+'</b></span><span><i class="sw-l"></i>Losses <b>'+l+'</b></span><span><i class="sw-b"></i>Breakeven <b>'+b+'</b></span><span class="jrates">Win rate excl. BE <b>'+(ex===null?"—":ex+"%")+'</b></span><span class="jrates">Win rate incl. BE <b>'+(inc===null?"—":inc+"%")+'</b></span></div>';
-  var head='<div class="jph" style="margin:0"><h3>Quick stats</h3>'+tabs("j_qmode",R.mode,[["all","All time"],["month","Month"],["week","Week"]])+'</div>'+(R.mode!=="all"?'<div class="jselrow">'+periodSelect("jqkey",R)+'</div>':'');
+  var head='<div class="jph" style="margin:0"><h3>Quick stats</h3>'+tabs(act,R.mode,[["all","All time"],["month","Month"],["week","Week"]])+'</div>'+(R.mode!=="all"?'<div class="jselrow">'+periodSelect(kid,R)+'</div>':'');
   var boxes='<div class="jqb"><div class="metric"><span>Trades taken</span><strong>'+T.length+'</strong>'+(T.length-D.length?'<em class="jopen">'+(T.length-D.length)+' still open</em>':'')+'</div><div class="metric"><span>Total R</span><strong class="'+sgn(a.r)+'">'+(D.length?fmtR(a.r):"—")+'</strong></div><div class="metric"><span>Total USDT</span><strong class="'+sgn(a.u)+'">'+(D.length?fmtU(a.u):"—")+'</strong></div></div>';
+  var body=head+'<div class="jq"><div class="jpie">'+svg+leg+'</div>'+boxes+'</div>';
+  if(bare)return body;
   return '<section class="jpanel">'+head+'<div class="jq"><div class="jpie">'+svg+leg+'</div>'+boxes+'</div></section>';
 }
 function renderJournal(){
   var all=JL(),e=function(id,t,c){var x=document.getElementById(id);x.className=c||"";if(x.textContent!==String(t))animNum(x,String(t))};
-  closeDP();document.getElementById("jrange").innerHTML=rangeHTML();if(JSYNC){syncCal();JSYNC=false}
+  closeDP();S.jrange=S.jrange||{mode:"all",key:""};document.getElementById("jrange").innerHTML=quickHTML(S.jrange,"j_rmode","jrkey",true);if(JSYNC){syncCal();JSYNC=false}
   var inr=all.filter(inRange),D=inr.filter(isDone),a=agg(D);
-  e("jTrades",inr.length);e("jWin",a.wr===null?"—":a.wr+"%");e("jR",D.length?fmtR(a.r):"—",sgn(a.r));e("jU",D.length?fmtU(a.u):"—",sgn(a.u));
   var R2=S.jrange||{mode:"all"};document.getElementById("jbar").innerHTML='<div class="jbi"><b>Stats for</b>'+tabs("j_rmode",R2.mode,[["all","All time"],["month","Month"],["week","Week"]])+(R2.mode!=="all"?periodSelect("jrkey2"):"")+'<span class="jbs '+sgn(a.u||a.r)+'">'+inr.length+" trades"+(a.n?" · "+a.wr+"% · "+fmtR(a.r)+" · "+fmtU(a.u):"")+'</span></div>';updBar();
   document.getElementById("jcoins").innerHTML=S.coins.map(function(c){return '<option value="'+esc(c.sym)+'">'}).join("");document.getElementById("jtags").innerHTML=allTags().map(function(x){return '<option value="'+esc(x)+'">'}).join("");
   document.getElementById("jstats").innerHTML='<div class="jgrid">'+perfHTML()+breakdownHTML()+'</div><div class="jgrid">'+chartHTML()+calHTML()+'</div>'+reviewHTML();
