@@ -829,7 +829,7 @@ function setPage(p){
   if(p==="data")dEnter();
   if(p==="reviews"){rvRender();rvSync()}
 }
-var TYPES=["Swing","Scalp"],DIRS=["Long","Short"],MODELS=["Three drives into MSB","Range Deviation","Trend Continuation","Breakout","VAH/VAL flip"],MODEL_RENAME={"3 Drives MSB":"Three drives into MSB"},RES=["Win","Loss","Breakeven","Still open"],DNAMES=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var TYPES=["Swing","Scalp"],DIRS=["Long","Short"],MODELS=["Three drives into MSB","Range Deviation","Trend Continuation","Breakout","VAH/VAL flip","S/R flip"],MODEL_RENAME={"3 Drives MSB":"Three drives into MSB","S/R Flip":"S/R flip"},RES=["Win","Loss","Breakeven","Still open"],DNAMES=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 var JM=(function(){var d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})(),JD="",jedit=null,jopen={},jdraft={},jpend={},jimgFor=null;
 function pad2(n){return ("0"+n).slice(-2)}
 function fmtD(ms){var d=new Date(ms);return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()}
