@@ -6,7 +6,7 @@
 <title>Analysis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--panel:#0e1014;--card:#14161b;--line:#262a33;--txt:#e8ebf1;--mut:#8a909c;--g:#3179f5;--gd:#2459bd;--red:#8e949f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -718,6 +718,102 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew{display:none}
 .trade .th .tp{font-size:11.5px;padding:2px 9px}
 .jmonth{margin:16px 2px 6px;font-size:10px;letter-spacing:.14em}
 }
+
+/* ===== Premium look (Dec 2026): Inter font, hero card, soft cards, full width ===== */
+:root{--mono:"Inter",system-ui,sans-serif;--px:20px;--sx:14px}
+body,button,input,select,textarea{font-family:"Inter",system-ui,-apple-system,sans-serif!important}
+.metric strong,.jtable td,.jtable th,.tp,.tl,.jchip,.jmonth b,.tbr,.cday b,.pt1,.clab,.jsum,.rvs,.jbs,.btt>summary,.btkv,.hero{font-family:"Inter",system-ui,sans-serif!important;font-feature-settings:"tnum" 1}
+/* full width */
+.wrap{max-width:none!important;margin:0!important;padding:20px var(--px) 60px calc(var(--px) + var(--sx))!important}
+#topbar{margin:-20px calc(-1*var(--px)) 18px calc(-1*(var(--px) + var(--sx)))!important;padding:8px var(--px) 8px calc(var(--px) + var(--sx))!important;padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
+.jbi{max-width:none}
+/* normal capitalization */
+.jph h3{text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important;font-weight:600!important}
+.jph h3 .jsub{font-weight:400}
+.metric span,.jchip i,.jtable th,.jmonth,#tabs .tab,#tbNew,.tchip,.trade .th .tp,.side-t,.cal th,.jhc i{text-transform:none!important;letter-spacing:0!important}
+.metric span{font-size:12.5px!important;font-weight:500!important}
+.jchip i{font-size:12px!important}
+.jtable th{font-size:12px!important;font-weight:500}
+#tabs .tab{font-size:13.5px!important;font-weight:500}
+#tbNew{font-size:13px!important;font-weight:600}
+.th>b{font-weight:600!important;letter-spacing:-.01em}
+.tbr{display:none!important}
+#tbNew{margin-left:auto!important}
+/* thin elegant numbers */
+.jqb .metric strong{font-weight:300!important;font-size:42px!important;letter-spacing:-.03em!important}
+.btm .metric strong{font-weight:300!important;font-size:32px!important;letter-spacing:-.02em!important}
+.jqb.m-all .metric:nth-child(2){display:none}
+.jqb.m-all{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pie circle{stroke-width:9px}
+/* soft cards */
+.jpanel{border-radius:20px!important;padding:22px 24px!important;transition:box-shadow .25s}
+.metric,.jpie{border:none!important;border-radius:14px!important}
+.tchip{border:none!important;font-size:12px!important;border-radius:6px!important;font-weight:500!important}
+.trade{border:1px solid transparent!important;border-radius:14px!important;position:relative;overflow:hidden;transition:background .2s,transform .2s}
+.trade.rw,.trade.rl,.trade.ro,.trade.rbe{border-left:1px solid transparent!important}
+.trade.rw::before,.trade.ro::before,.trade.rl::before,.trade.rbe::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--dnc);opacity:.6}
+.trade.rw::before{background:var(--upc);opacity:1;box-shadow:0 0 12px var(--upc)}
+.trade.ro::before{background:var(--txt);opacity:1}
+.trade .th .tp{border:none!important;font-weight:600!important;font-size:14px!important}
+.jmonth{font-size:13px!important;font-weight:600!important;color:var(--txt)!important}
+.jmonth em{font-style:normal;color:var(--mut);font-weight:400}
+.tmeta{display:inline-flex;gap:10px;align-items:center;color:var(--mut)}
+.ico{width:14px;height:14px;vertical-align:-2px;margin-right:3px;stroke:currentColor;fill:none;stroke-width:1.6}
+.carea{fill:url(#cfill)!important;opacity:1!important}
+.cdd{display:none}
+/* hero */
+.herow:empty{display:none}
+.hero{position:relative;overflow:hidden;border-radius:22px;margin:0 0 16px;padding:26px 28px 0;animation:fadeUp .5s ease both}
+.hero .hl{color:var(--mut);font-size:13px;font-weight:500}
+.hero .hv{font-size:72px;font-weight:200;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.hero .hv small{font-size:30px;color:var(--g);margin-left:4px;font-weight:300;letter-spacing:0}
+.hero .hs{color:var(--mut);font-size:14px;margin-top:6px}
+.hero .hs b{color:var(--txt);font-weight:600}
+.hero svg{display:block;width:calc(100% + 56px);margin:18px -28px 0;height:120px}
+.hero .hpad{height:26px}
+/* dark theme colors */
+html:not(.light) body{background:radial-gradient(1100px 520px at 50% -220px,rgba(84,168,255,.13),transparent 70%) no-repeat,#000!important}
+html:not(.light) .jpanel{background:linear-gradient(180deg,#0d1118,#07090d)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 48px -24px rgba(0,0,0,.9)!important}
+html:not(.light) .metric,html:not(.light) .jpie{background:rgba(255,255,255,.028)!important}
+html:not(.light) .pie .ptrack{stroke:rgba(255,255,255,.06)}
+html:not(.light) .tchip{background:rgba(255,255,255,.055)!important;color:#aab3c0!important}
+html:not(.light) .trade{background:rgba(255,255,255,.028)!important}
+html:not(.light) .trade:hover{background:rgba(255,255,255,.05)!important}
+html:not(.light) .trade.rw .tp{background:rgba(84,168,255,.12)!important}
+html:not(.light) .trade .th .tp{background:transparent}
+html:not(.light) .logo{background:linear-gradient(145deg,#1a2230,#0c1018)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html:not(.light) button.ghost{border-color:transparent!important;background:rgba(255,255,255,.045)!important}
+html:not(.light) button.ghost:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+html:not(.light) .jtabs button.on,html:not(.light) button.ghost.on{background:#fff!important;color:#000!important;border-color:#fff!important}
+html:not(.light) .jtable tr td{border-color:rgba(255,255,255,.05)!important}
+html:not(.light) .jfilters select,html:not(.light) .jsel{border-color:rgba(255,255,255,.07)!important;background-color:rgba(255,255,255,.03)!important}
+html:not(.light) .jchip{border:none!important;background:rgba(255,255,255,.035)!important}
+html:not(.light) #topbar{background:rgba(0,0,0,.55)!important;border-bottom-color:rgba(255,255,255,.06)!important}
+html:not(.light) #tabs .tab.on{box-shadow:none!important;background:rgba(255,255,255,.08)!important}
+html:not(.light) #tbNew{background:#fff!important;border-color:#fff!important;color:#000!important}
+html:not(.light) .hero{background:linear-gradient(180deg,#0e1520,#06080c);border:1px solid rgba(84,168,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -30px rgba(84,168,255,.25)}
+html:not(.light) .hero .hv{color:#fff}
+/* light theme counterparts */
+html.light .hero{background:linear-gradient(180deg,#fff,#f3f7fd);border:1px solid rgba(31,111,214,.18);box-shadow:0 20px 40px -24px rgba(31,111,214,.3)}
+html.light .jtabs button.on,html.light button.ghost.on{background:#0b0d12!important;color:#fff!important;border-color:#0b0d12!important}
+html.light #tbNew{background:#0b0d12!important;border-color:#0b0d12!important;color:#fff!important}
+html.light .tchip{background:rgba(0,0,0,.05)!important}
+html.light .metric,html.light .jpie{background:rgba(0,0,0,.025)!important}
+/* smoother motion */
+@media(hover:hover){.trade.crow:hover{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}.trade{transition:none}}
+/* touch screens: menu button instead of the edge strip */
+@media(hover:none){:root{--sx:0px}#side:not(.open){width:0;border:none;background:none}}
+@media(max-width:760px){:root{--px:12px}}
+@media(max-width:600px){
+:root{--px:10px}
+.hero{padding:20px 18px 0;border-radius:18px}.hero .hv{font-size:54px}.hero .hv small{font-size:24px}.hero .hs{font-size:13px}.hero svg{width:calc(100% + 36px);margin:14px -18px 0;height:80px}
+.jqb .metric strong{font-size:28px!important}.btm .metric strong{font-size:17px!important}
+.jpanel{padding:16px!important;border-radius:16px!important}
+#tabs .tab{font-size:12.5px!important;padding:7px 9px}
+.trade .th .tp{font-size:13px!important}
+.jtable td:first-child{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -743,7 +839,7 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew{display:none}
   </div>
   <div id="pgD" hidden>
     <section class="jpanel btonly" id="btAcct"></section>
-    <div class="jpanel" id="jrange"></div>
+    <div id="dhero" class="herow"></div><div class="jpanel" id="jrange"></div>
     
     <div id="jstats"></div>
     <section class="jpanel btonly" id="btList"></section>
@@ -753,7 +849,7 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew{display:none}
     <datalist id="jcoins"></datalist><datalist id="jtags"></datalist>
     <input type="file" id="jimgfile" accept="image/*" multiple hidden>
     <input type="file" id="jshotfile" accept="image/*" hidden>
-    <div id="jquick"></div>
+    <div id="jhero" class="herow"></div><div id="jquick"></div>
     <div id="jlist"></div>
   </div>
   <div id="pgR" hidden><div id="rvWrap"></div></div>
@@ -1011,8 +1107,8 @@ function chartSVG(W,H){
   var mark=function(k,cls,lab,dy){var o=days[k],x=X(o.i),y=Y(v[o.i]),lx=Math.min(Math.max(x,80),W-80);return '<circle class="cring '+cls+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8"/><text class="clab '+cls+'" x="'+lx.toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" text-anchor="middle">'+lab+' '+f(o.s)+' · '+fmtD(new Date(k+"T12:00:00").getTime()).slice(0,5)+'</text>'};
   var dots=v.map(function(a,i){return '<circle class="cdot '+(val(T[i])>=0?"p":"n")+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(a).toFixed(1)+'" r="3.5"><title>'+fmtD(T[i].date)+" · "+esc(T[i].sym)+" · total "+f(a)+'</title></circle>'}).join("");
   var nar=W<480,ly=nar?18:0,leg=nar?P:Math.max(P+90,W/2-120),lg="";if(guide){lg+='<line class="cguide" x1="'+leg+'" x2="'+(leg+22)+'" y1="'+(H-14-ly)+'" y2="'+(H-14-ly)+'"/><text class="clab" x="'+(leg+28)+'" y="'+(H-10-ly)+'">'+(m==="r"?"1R":"avg 1R")+' per trade</text>';leg+=150}
-  if(dd)lg+='<rect class="cdd" x="'+leg+'" y="'+(H-21-ly)+'" width="14" height="12" rx="2" style="opacity:.45"/><text class="clab" x="'+(leg+20)+'" y="'+(H-10-ly)+'">drawdown</text>';
-  return '<svg class="chartsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><clipPath id="cpl"><rect x="'+P+'" y="26" width="'+(W-2*P)+'" height="'+(H-26-(PB-8))+'"/></clipPath></defs><line class="czero" x1="'+P+'" x2="'+(W-P)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'"/>'
+  if(dd&&!NO_DD)lg+='<rect class="cdd" x="'+leg+'" y="'+(H-21-ly)+'" width="14" height="12" rx="2" style="opacity:.45"/><text class="clab" x="'+(leg+20)+'" y="'+(H-10-ly)+'">drawdown</text>';
+  return '<svg class="chartsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="cfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54a8ff" stop-opacity=".38"/><stop offset="1" stop-color="#54a8ff" stop-opacity="0"/></linearGradient><clipPath id="cpl"><rect x="'+P+'" y="26" width="'+(W-2*P)+'" height="'+(H-26-(PB-8))+'"/></clipPath></defs><line class="czero" x1="'+P+'" x2="'+(W-P)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'"/>'
    +(dd?'<polygon class="cdd" points="'+ddp+'"/>':'')+'<polygon class="carea" points="'+area+'"/>'+(guide?'<polyline class="cguide" clip-path="url(#cpl)" points="'+guide+'"/>':'')+'<polyline class="cline" points="'+pts+'"/>'+dots
    +(bd?mark(bd,"p","Best day",-14):"")+(wd&&wd!==bd?mark(wd,"n","Worst day",24):"")+lg
    +'<text class="clab" x="'+P+'" y="'+(H-10)+'">'+fmtD(T[0].date)+'</text><text class="clab" x="'+(W-P)+'" y="'+(H-10)+'" text-anchor="end">'+fmtD(T[T.length-1].date)+'</text><text class="clab" x="'+(W-P)+'" y="18" text-anchor="end">Total '+f(c)+'</text><text class="clab" x="4" y="'+(Y(mx)+4).toFixed(1)+'">'+f(mx)+'</text><text class="clab" x="4" y="'+(Y(mn)+4).toFixed(1)+'">'+f(mn)+'</text></svg>';
@@ -1054,7 +1150,7 @@ function tradeHTML(t){
   if(jedit===i)return '<div class="trade" data-tid="'+i+'"><div class="jform">'+jfields("je-",t)+'</div><div class="row" style="justify-content:flex-end"><button class="sm ghost" data-a="j_editcancel">Cancel</button><button class="sm" data-a="j_editsave" data-id="'+i+'">Save</button></div></div>';
   var c=S.coins.filter(function(x){return x.sym===t.sym})[0],lg=c?logoHTML(c):esc(t.sym.slice(0,3)),o=jopen[i],nn=t.notes.length;
   var sc=Object.keys(t.shots||{}).length,tgn=(t.tags||[]).length;
-  if(JEXP!==i)return '<div class="trade crow'+rcls(t)+(JNEW===i?' new':'')+'" data-tid="'+i+'" data-a="j_exp" data-id="'+i+'"><div class="th"><div class="logo">'+lg+'</div><b>'+esc(t.sym)+'</b>'+chipsHTML(t)+'<span class="tl">'+fmtD(t.date)+'</span><span class="tmeta">'+(sc?'🖼 '+sc+'  ':'')+(nn?'✎ '+nn+'  ':'')+(tgn?'⚑ '+tgn:'')+'</span>'+resBadge(t)+'<i class="arr">▾</i></div></div>';
+  if(JEXP!==i)return '<div class="trade crow'+rcls(t)+(JNEW===i?' new':'')+'" data-tid="'+i+'" data-a="j_exp" data-id="'+i+'"><div class="th"><div class="logo">'+lg+'</div><b>'+esc(t.sym)+'</b>'+chipsHTML(t)+'<span class="tl">'+fmtD(t.date)+'</span><span class="tmeta">'+(sc?'<span>'+ICO.img+sc+'</span>':'')+(nn?'<span>'+ICO.note+nn+'</span>':'')+(tgn?'<span>'+ICO.flag+tgn+'</span>':'')+'</span>'+resBadge(t)+'<i class="arr">▾</i></div></div>';
   var tags=(t.tags||[]).map(function(x){return '<span class="tagchip">'+esc(x)+'<button data-a="j_untag" data-id="'+i+'" data-n="'+esc(x)+'" title="Remove tag">✕</button></span>'}).join("");
   var h='<div class="trade'+rcls(t)+'" data-tid="'+i+'"><div class="th" data-a="j_exp" data-id="'+i+'"><div class="logo">'+lg+'</div><b>'+esc(t.sym)+'</b>'+chipsHTML(t)+'<span class="tl">'+fmtD(t.date)+'</span>'+resBadge(t)+'<i class="arr">▴</i></div>'
    +'<div class="shots">'+shotSlot(t,"entry","Entry")+shotSlot(t,"exit","Exit")+'</div>'
@@ -1096,7 +1192,7 @@ function quickHTML(R,act,kid,bare){
   var svg='<svg class="pie" viewBox="0 0 120 120"><circle class="ptrack" cx="60" cy="60" r="42" fill="none" stroke-width="20"/>'+(n?seg(w,"pw")+seg(l,"pl")+seg(b,"pb"):"")+'<text x="60" y="63" text-anchor="middle" class="pt1">'+(ex===null?"—":ex+"%")+'</text><text x="60" y="76" text-anchor="middle" class="pt2">WIN RATE</text></svg>';
   var leg='<div class="jleg"><span><i class="sw-w"></i>Wins <b>'+w+'</b></span><span><i class="sw-l"></i>Losses <b>'+l+'</b></span><span><i class="sw-b"></i>Breakeven <b>'+b+'</b></span><span class="jrates">Win rate excl. BE <b>'+(ex===null?"—":ex+"%")+'</b></span><span class="jrates">Win rate incl. BE <b>'+(inc===null?"—":inc+"%")+'</b></span></div>';
   var head='<div class="jph" style="margin:0"><h3>Quick stats</h3>'+tabs(act,R.mode,[["all","All time"],["month","Month"],["week","Week"]])+'</div>'+(R.mode!=="all"?'<div class="jselrow">'+periodSelect(kid,R)+'</div>':'');
-  var boxes='<div class="jqb"><div class="metric"><span>Trades taken</span><strong>'+T.length+'</strong>'+(T.length-D.length?'<em class="jopen">'+(T.length-D.length)+' still open</em>':'')+'</div><div class="metric"><span>Total R</span><strong class="'+sgn(a.r)+'">'+(D.length?fmtR(a.r):"—")+'</strong></div><div class="metric"><span>Total USDT</span><strong class="'+sgn(a.u)+'">'+(D.length?fmtU(a.u):"—")+'</strong></div></div>';
+  var boxes='<div class="jqb m-'+R.mode+'"><div class="metric"><span>Trades taken</span><strong>'+T.length+'</strong>'+(T.length-D.length?'<em class="jopen">'+(T.length-D.length)+' still open</em>':'')+'</div><div class="metric"><span>Total R</span><strong class="'+sgn(a.r)+'">'+(D.length?fmtR(a.r):"—")+'</strong></div><div class="metric"><span>Total USDT</span><strong class="'+sgn(a.u)+'">'+(D.length?fmtU(a.u):"—")+'</strong></div></div>';
   var body=head+'<div class="jq"><div class="jpie">'+svg+leg+'</div>'+boxes+'</div>';
   if(bare)return body;
   return '<section class="jpanel">'+head+'<div class="jq"><div class="jpie">'+svg+leg+'</div>'+boxes+'</div></section>';
@@ -1800,11 +1896,23 @@ var savedT=0;function savedPop(e,ms){e.classList.add("on");clearTimeout(savedT);
 function rcls(t){return t.result==="Win"?" rw":t.result==="Loss"?" rl":t.result==="Still open"?" ro":" rbe"}
 function rmax(a){return Math.max.apply(null,a.map(Math.abs).concat([0.0001]))}
 function rbw(v,mx){return ' style="--w:'+Math.round(Math.min(1,Math.abs(v||0)/mx)*100)+'%"'}
-function monthGroups(L){var h="",k="";L.forEach(function(t){var d=new Date(t.date),mk=d.getFullYear()+"-"+d.getMonth();if(mk!==k){k=mk;var G=L.filter(function(x){var e=new Date(x.date);return e.getFullYear()+"-"+e.getMonth()===mk}),a=agg(G.filter(isDone));h+='<div class="jmonth"><span>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+' · '+G.length+(G.length===1?" trade":" trades")+'</span><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></div>'}h+=tradeHTML(t)});return h}
+function monthGroups(L){var h="",k="";L.forEach(function(t){var d=new Date(t.date),mk=d.getFullYear()+"-"+d.getMonth();if(mk!==k){k=mk;var G=L.filter(function(x){var e=new Date(x.date);return e.getFullYear()+"-"+e.getMonth()===mk}),a=agg(G.filter(isDone));h+='<div class="jmonth"><span>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+' <em>· '+G.length+(G.length===1?" trade":" trades")+'</em></span><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></div>'}h+=tradeHTML(t)});return h}
 function tbUpd(){var e=document.getElementById("tbR");if(!e||typeof S==="undefined"||!S)return;var bt=S.page==="backtest",L=bt?((typeof BT!=="undefined"&&BT.trades)||[]):(S.journal||[]),a=agg(L.filter(isDone));e.className="tbr "+sgn(a.r);e.textContent=a.n?(bt?"Backtest ":"")+fmtR(a.r)+" all time":""}
 function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElementById("jnew");if(b&&n)b.textContent=n.classList.contains("open")&&S.page==="journal"?"✕ Close":"+ New trade"}
 (function(){var tb=document.getElementById("topbar");function setH(){document.documentElement.style.setProperty("--tbh",tb.offsetHeight+"px")}setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(tb);addEventListener("resize",setH)})();
-var _rjOrig=renderJournal;renderJournal=function(){_rjOrig.apply(this,arguments);tbUpd()};
+var _rjOrig=renderJournal;renderJournal=function(){_rjOrig.apply(this,arguments);tbUpd();heroUpd()};
+
+/* ===== Premium look helpers ===== */
+var NO_DD=true;
+var ICO={img:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>',note:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',flag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'};
+function heroHTML(gid){
+  var bt=S.page==="backtest",all=JL(),T=all.filter(isDone).sort(function(a,b){return a.date-b.date}),c=0,v=[0].concat(T.map(function(t){c+=t.r||0;return c})),w=T.filter(function(t){return t.result==="Win"}).length,open=all.length-T.length;
+  var W=1000,H=120,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pts=v.map(function(y,i){return (v.length>1?i/(v.length-1)*W:0).toFixed(1)+","+(H-8-(y-mn)/((mx-mn)||1)*(H-24)).toFixed(1)}).join(" ");
+  var num=Math.round(c*100)/100,big=(num>0?"+":"")+num;
+  return '<div class="hero"><div class="hl">'+(bt?"Backtest · total R":"Total R · all time")+'</div><div class="hv"><span class="hvn">'+big+'</span><small>R</small></div><div class="hs"><b>'+all.length+'</b> '+(all.length===1?"trade":"trades")+' · <b>'+(T.length?Math.round(w/T.length*100):0)+'%</b> win rate · <b>'+open+'</b> open</div>'
+   +(T.length>1?'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54a8ff" stop-opacity=".35"/><stop offset="1" stop-color="#54a8ff" stop-opacity="0"/></linearGradient></defs><polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="url(#'+gid+')"/><polyline points="'+pts+'" fill="none" stroke="#54a8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':'<div class="hpad"></div>')+'</div>';
+}
+function heroUpd(){var j=document.getElementById("jhero"),d=document.getElementById("dhero");if(S.page==="journal"&&j){j.innerHTML=heroHTML("hgJ");var n=j.querySelector(".hvn");if(n&&n.textContent!==j._last){var t=n.textContent;n._v=j._v;animNum(n,t);j._last=t}}if((S.page==="dashboard"||S.page==="backtest")&&d){d.innerHTML=heroHTML("hgD")}}
 </script>
 </body>
 </html>
