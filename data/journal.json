@@ -1003,7 +1003,7 @@
         "dir": "Short",
         "model": "Range Deviation",
         "result": "Loss",
-        "r": -0.1,
+        "r": -0.35,
         "usdt": null,
         "date": 1796641200000,
         "id": "b227oxy",
@@ -1013,6 +1013,12 @@
             "t": "Mistakes noted (translated): Premature entry, Entry without thinking it through.",
             "ts": "08/12/2026, 11:00",
             "imgs": []
+          },
+          {
+            "id": "b227oxyn",
+            "ts": "10/12/2026, 13:38",
+            "imgs": [],
+            "t": "Stopped out. Corrected from -0.1R to -0.35R (per trader, 10 Dec)."
           }
         ],
         "tags": [
