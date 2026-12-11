@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Analysis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0e13">
+<meta name="application-name" content="Journal">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Journal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -962,6 +971,8 @@ html.light .nwstrip button{background:rgba(0,0,0,.035)!important}
 html.light .nwstrip button.today{background:#0b0d12!important;color:#fff!important}
 html.light .nwstrip button.today b,html.light .nwstrip button.today span{color:#fff!important}
 @media(max-width:600px){.rvcard>summary{padding:14px 16px!important}.rvb{padding:2px 16px 16px!important;font-size:14px}.nwstrip{gap:4px!important}.nwstrip button span{font-size:18px!important}.nwdh{padding:12px 14px!important}.nwev{padding:10px 14px!important}.nwev .tm{font-size:15px}.nwhero .hv small{font-size:16px}}
+/* ===== Installed app (Add to Home Screen / Install): the top bar already pads for the notch ===== */
+@media (display-mode: standalone){:root{padding-top:0}}
 </style>
 </head>
 <body>
@@ -2188,6 +2199,10 @@ function nwHero(){var w=document.getElementById("nwWrap");if(!w||!NW.loaded)retu
 var _rvRP=rvRender;rvRender=function(){_rvRP.apply(this,arguments);rvHero()};
 var _nwRP=nwRender;nwRender=function(){_nwRP.apply(this,arguments);nwHero()};
 if(S.page==="reviews")rvHero();if(S.page==="news")nwHero();
+</script>
+<script>
+/* Installable app: register the service worker (it never caches trade data). */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})})}
 </script>
 </body>
 </html>

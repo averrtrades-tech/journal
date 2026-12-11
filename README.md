@@ -28,3 +28,11 @@ The original mistakes (translated) are kept as a note on each trade, starting wi
 
 ## Backtest page
 Menu → **Backtest** shows trades from the Bybit demo account (100k) with the same stats as the Dashboard, plus balance, return, max drawdown and profit factor. Trades come from `data/backtest.json`, which the alerts server updates every 5 minutes (read-only demo key, kept on the server). They are never mixed with real trades. Each trade has a `review` ({right, wrong, lesson}) that Claude fills in.
+
+## Install as an app
+The journal can be installed so it opens in its own window with its own icon. It keeps syncing from `data/journal.json` like the web page.
+
+- **PC (Chrome or Edge):** open the live page, click the install icon at the right end of the address bar (or menu ⋮ → "Cast, save and share" → "Install page as app" / Edge: ⋯ → Apps → "Install this site as an app"), then click **Install**.
+- **iPhone (Safari):** open the live page, tap the **Share** button, scroll down and tap **Add to Home Screen**, then **Add**.
+
+`sw.js` only keeps a copy of the page so the app opens without internet. It never caches anything in `data/`, so trades always load fresh. App updates arrive on their own the next time the app is opened.
