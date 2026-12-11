@@ -718,31 +718,56 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .trade .th .tp{font-size:11.5px;padding:2px 9px}
 .jmonth{margin:16px 2px 6px;font-size:10px;letter-spacing:.14em}
 }
-/* ===== News tab (Dec 2026): high-impact events from data/news.json ===== */
-.nwnext{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line2);border-left:3px solid var(--g);border-radius:10px;padding:14px 16px;margin:10px 0 4px}
+/* ===== News tab (Dec 2026): high/medium-impact events from data/news.json ===== */
+.nwnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.nwnav .wk{font-size:15px;font-weight:600;min-width:190px;text-align:center}
+.nwnav .wk small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.nwnav .sp{flex:1}
+.nwleg{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--mut)}
+.nwimp{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.12em;border-radius:6px;padding:3px 7px;line-height:1;white-space:nowrap}
+.nwimp.hi{background:var(--g);color:#00101f}
+.nwimp.md{border:1px solid var(--line);color:var(--mut);background:none}
+.nwnext{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line2);border-left:3px solid var(--g);border-radius:10px;padding:14px 16px;margin:6px 0 4px}
 .nwnext .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .nwnext .t{font-size:17px;font-weight:600}
 .nwnext .w{color:var(--mut);font-size:12.5px}
 .nwnext .cd{margin-left:auto;font-family:var(--mono);font-size:22px;color:var(--g);letter-spacing:-.02em}
 .nwsum{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:4px 16px;margin-top:10px}
 .nwsum h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
-.nwday{margin:18px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
-.nwday.today{color:var(--g)}
-.nwev{display:grid;grid-template-columns:52px 1fr auto;gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;margin-top:6px}
-.nwev.past{opacity:.78}
-.nwev.soon{border-color:var(--g);box-shadow:0 0 0 1px color-mix(in oklab,var(--g) 35%,transparent)}
-.nwev .tm{font-family:var(--mono);font-size:14px;padding-top:1px}
+.nwstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.nwstrip button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:8px 2px;border-radius:10px;background:var(--card);border:1px solid var(--line2);color:var(--txt);text-transform:none;letter-spacing:0}
+.nwstrip button b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.nwstrip button span{font-size:16px;font-weight:600}
+.nwstrip button i{font-style:normal;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;height:7px;max-width:100%}
+.nwstrip button i u{display:block;width:7px;height:7px;border-radius:50%;background:var(--g)}
+.nwstrip button i s{display:block;width:7px;height:7px;border-radius:50%;border:1px solid var(--mut);box-sizing:border-box}
+.nwstrip button.today{border-color:var(--g)}
+.nwstrip button.today b{color:var(--g)}
+.nwstrip button.nwe0{opacity:.45}
+.nwdaycard{background:var(--card);border:1px solid var(--line2);border-radius:12px;margin-top:12px;overflow:hidden;scroll-margin-top:calc(var(--tbh,60px) + 12px)}
+.nwdaycard.today{border-color:var(--g);box-shadow:0 0 0 1px color-mix(in oklab,var(--g) 30%,transparent)}
+.nwdaycard.pastday{opacity:.72}
+.nwdh{display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2);background:color-mix(in oklab,var(--txt) 3%,transparent)}
+.nwdh h4{margin:0;font-size:17px;font-weight:700;letter-spacing:.01em;text-transform:none}
+.nwdh .dt{color:var(--mut);font-size:13px}
+.nwdh .tg{font-size:10px;font-weight:700;letter-spacing:.14em;color:#00101f;background:var(--g);border-radius:6px;padding:3px 7px}
+.nwdh .ct{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.nwdh .ct b{color:var(--txt)}
+.nwnone{padding:12px 16px;color:var(--mut);font-size:13px}
+.nwev{display:grid;grid-template-columns:52px 52px 1fr auto;gap:4px 12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line2);border-left:3px solid transparent}
+.nwdh+.nwev{border-top:0}
+.nwev.hi{border-left-color:var(--g)}
+.nwev.md{border-left-color:var(--line)}
+.nwev.md .ti{font-weight:500;color:color-mix(in oklab,var(--txt) 82%,transparent)}
+.nwev.past{opacity:.7}
+.nwev.soon{background:color-mix(in oklab,var(--g) 8%,transparent)}
+.nwev .tm{font-family:var(--mono);font-size:14px}
 .nwev .ti{font-weight:600;font-size:14px;min-width:0}
-.nwev .ti small{font-weight:500;color:var(--mut);font-size:10.5px;letter-spacing:.12em;margin-right:6px;border:1px solid var(--line2);border-radius:999px;padding:1px 7px}
+.nwev .ti small{font-weight:500;color:var(--mut);font-size:10.5px;letter-spacing:.12em;margin-right:6px}
 .nwev .nums{display:flex;gap:10px;font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}
 .nwev .nums b{color:var(--txt);font-weight:600}
 .nwev .nums .a b{color:var(--g)}
-.nwev .sub{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut)}
-.nwev .sub:empty{display:none}
-.nwbtc{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;color:var(--txt)}
-.nwbtc.up{color:var(--upc);border-color:color-mix(in oklab,var(--upc) 45%,transparent)}
-.nwbtc.dn{color:var(--dnc)}
-.nwnote{flex:1 0 100%;color:var(--txt);opacity:.9;line-height:1.5}
+.nwnote{grid-column:3/5;color:var(--txt);opacity:.9;line-height:1.5;font-size:12.5px}
 .nwflag{font-size:10.5px;letter-spacing:.06em;border:1px solid color-mix(in oklab,var(--g) 50%,transparent);color:var(--g);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .nwstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .nwstats div{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
@@ -753,13 +778,21 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .nwtr .ev{color:var(--mut);font-size:12px;flex:1 1 200px}
 .nwtr b.up{color:var(--upc)}
 @media(max-width:600px){
-.nwev{grid-template-columns:44px 1fr;padding:9px 11px}
-.nwev .nums{grid-column:2;flex-wrap:wrap;gap:8px}
-.nwev .sub{grid-column:1/3}
+.nwev{grid-template-columns:44px 1fr;padding:10px 12px}
+.nwev .nwimp{grid-column:1;grid-row:2;justify-self:start}
+.nwev .ti{grid-column:2;grid-row:1}
+.nwev .nums{grid-column:2;grid-row:2;flex-wrap:wrap;gap:8px}
+.nwnote{grid-column:1/3}
+.nwdh{padding:11px 12px}.nwdh h4{font-size:16px}
+.nwstrip{gap:4px}.nwstrip button{padding:6px 0}.nwstrip button b{font-size:9.5px;letter-spacing:.06em}.nwstrip button span{font-size:14px}
+.nwnav .wk{min-width:0;flex:1}
+.nwnav .jtabs{flex:1 0 100%}.nwnav .jtabs button{flex:1}.nwnav .sp{display:none}
+.nwleg span:last-child{flex:1 0 100%}.nwleg{flex-wrap:wrap;row-gap:4px}
+.nwstrip button i u,.nwstrip button i s{width:5px;height:5px}.nwstrip button i{gap:2px}
 .nwnext .cd{margin-left:0;font-size:18px}
 .nwstats{grid-template-columns:repeat(2,minmax(0,1fr))}
-#tabs .tab{padding:7px 6px;letter-spacing:.02em}
 .nwstats b{font-size:18px}
+#tabs .tab{padding:7px 6px;letter-spacing:.02em}
 }
 </style>
 </head>
@@ -1851,14 +1884,14 @@ function tbUpd(){var e=document.getElementById("tbR");if(!e||typeof S==="undefin
 function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElementById("jnew");if(b&&n)b.textContent=n.classList.contains("open")&&S.page==="journal"?"✕ Close":"+ New trade"}
 (function(){var tb=document.getElementById("topbar");function setH(){document.documentElement.style.setProperty("--tbh",tb.offsetHeight+"px")}setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(tb);addEventListener("resize",setH)})();
 var _rjOrig=renderJournal;renderJournal=function(){_rjOrig.apply(this,arguments);tbUpd()};
-/* ===== News tab: high-impact events in data/news.json (alerts server fills the calendar + BTC reaction, Claude adds actual/notes/weekly summary) ===== */
+/* ===== News tab: high/medium-impact events in data/news.json (alerts server fills the calendar, Claude adds actual/notes/weekly summary and future big events) ===== */
 var NW={events:[],weeks:{},loaded:false,busy:false},NW_TZ="Europe/Ljubljana",NW_WIN=30*60e3;
 function nwSync(){
   if(NW.busy)return;if(location.protocol==="file:"){NW.loaded=true;if(S.page==="news")nwRender();return}NW.busy=true;
   fetch("data/news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(r.status===404)return {events:[]};if(!r.ok)throw 0;return r.json()}).then(function(d){
     var ev=d&&Array.isArray(d.events)?d.events.slice().sort(function(a,b){return a.time-b.time}):[],ch=JSON.stringify(ev)!==JSON.stringify(NW.events)||JSON.stringify(d.weeks||{})!==JSON.stringify(NW.weeks);
     NW.events=ev;NW.weeks=d.weeks||{};NW.loaded=true;
-    if(S.page==="news")nwRender();else if(ch&&S.page==="journal")renderJournal();
+    if(S.page==="news"){if(ch)nwRender()}else if(ch&&S.page==="journal")renderJournal();
   }).catch(function(){NW.loaded=true;if(S.page==="news")nwRender()}).then(function(){NW.busy=false});
 }
 function nwFmt(ms,o){return new Intl.DateTimeFormat("en-GB",Object.assign({timeZone:NW_TZ},o)).format(new Date(ms))}
@@ -1866,21 +1899,19 @@ function nwHM(ms){return nwFmt(ms,{hour:"2-digit",minute:"2-digit",hour12:false}
 function nwYMD(ms){return new Intl.DateTimeFormat("en-CA",{timeZone:NW_TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}
 function nwDay(ms){return nwFmt(ms,{weekday:"short",day:"numeric",month:"short"})}
 function nwWeek(ms){var y=nwYMD(ms).split("-").map(Number),d=new Date(Date.UTC(y[0],y[1]-1,y[2])),k=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-k);return d.toISOString().slice(0,10)}
-function nwWeekLbl(k){var a=new Date(k+"T12:00:00Z"),b=new Date(a.getTime()+6*864e5),f=function(x){return x.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})};return "Week of "+f(a)+" – "+f(b)}
+function nwAddDays(k,n){var d=new Date(k+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function nwUTC(k,o){return new Date(k+"T12:00:00Z").toLocaleDateString("en-GB",Object.assign({timeZone:"UTC"},o))}
+function nwWeekLbl(k){var f=function(x){return nwUTC(x,{day:"numeric",month:"short"})};return f(k)+" – "+f(nwAddDays(k,6))}
 function nwHigh(e){return /high/i.test(e.impact||"")}
+function nwMed(e){return /med/i.test(e.impact||"")}
 function nwLeft(ms){var m=Math.max(0,Math.round((ms-Date.now())/60e3)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?d+"d "+h+"h":h?h+"h "+mi+"m":mi+"m"}
-/* events within 30 min (before or after) of when a trade was opened */
+/* high-impact events within 30 min (before or after) of when a trade was opened */
 function newsNear(t){if(!t||!t.date||!NW.events.length)return [];var at=t.open||t.date;return NW.events.filter(function(e){return nwHigh(e)&&Math.abs(at-e.time)<=NW_WIN})}
-function nwPct(v){return (v>0?"+":"")+(Math.round(v*100)/100).toFixed(2)+"%"}
 function nwEvHTML(e,now){
-  var past=e.time<=now,soon=!past&&e.time-now<=60*60e3,b=e.btc,sub="";
-  if(b){[["5m",b.chg5],["30m",b.chg30],["1h",b.chg60]].forEach(function(x){if(x[1]!=null)sub+='<span class="nwbtc '+sgn(x[1])+'">BTC '+x[0]+' '+nwPct(x[1])+'</span>'});if(b.loPct!=null)sub+='<span class="nwbtc">1h range '+nwPct(b.loPct)+' / '+nwPct(b.hiPct)+'</span>'}
-  else if(past&&now-e.time<70*60e3)sub+='<span class="hint" style="margin:0">BTC reaction is saved about an hour after the release.</span>';
-  if(e.note)sub+='<div class="nwnote">'+rvInline(e.note)+'</div>';
+  var past=e.time<=now,hi=nwHigh(e),soon=!past&&e.time-now<=60*60e3;
   var n=function(l,v,c){return v?'<span'+(c?' class="'+c+'"':"")+'>'+l+' <b>'+esc(v)+'</b></span>':""};
-  return '<div class="nwev'+(past?" past":"")+(soon?" soon":"")+'"><div class="tm">'+nwHM(e.time)+'</div><div class="ti"><small>'+esc(e.country||"")+'</small>'+esc(e.title)+'</div><div class="nums">'+n("F",e.forecast)+n("P",e.previous)+n("A",e.actual,"a")+'</div><div class="sub">'+sub+'</div></div>';
+  return '<div class="nwev '+(hi?"hi":"md")+(past?" past":"")+(soon?" soon":"")+'"><div class="tm">'+nwHM(e.time)+'</div><span class="nwimp '+(hi?"hi":"md")+'">'+(hi?"HIGH":"MED")+'</span><div class="ti"><small>'+esc(e.country||"")+'</small>'+esc(e.title)+'</div><div class="nums">'+n("F",e.forecast)+n("P",e.previous)+n("A",e.actual,"a")+'</div>'+(e.note?'<div class="nwnote">'+rvInline(e.note)+'</div>':"")+'</div>';
 }
-function nwDaysHTML(L,now){var h="",k="",today=nwYMD(now);L.forEach(function(e){var d=nwYMD(e.time);if(d!==k){k=d;var c=L.filter(function(x){return nwYMD(x.time)===d}).length;h+='<div class="nwday'+(d===today?" today":"")+'"><span>'+nwDay(e.time)+(d===today?" · today":"")+'</span><span>'+c+(c===1?" event":" events")+'</span></div>'}h+=nwEvHTML(e,now)});return h}
 function nwTradesHTML(){
   function block(name,L){
     var done=L.filter(isDone),flag=L.filter(function(t){return newsNear(t).length}),nt=done.filter(function(t){return newsNear(t).length}),ot=done.filter(function(t){return !newsNear(t).length}),a=agg(nt),o=agg(ot);
@@ -1892,30 +1923,42 @@ function nwTradesHTML(){
   if(typeof BT!=="undefined"&&!BT.loaded&&!BT.busy){btSync();setTimeout(function(){if(S.page==="news"&&S.nwtab==="trades")nwRender()},2500)}
   return '<p class="hint" style="margin:0 0 4px">A trade counts as a news trade when it was opened within 30 minutes before or after a high-impact event. Trades logged without a real time can be flagged by mistake.</p>'+block("Live",S.journal||[])+block("Backtest",(typeof BT!=="undefined"&&BT.trades)||[]);
 }
+function nwCalHTML(now){
+  var cur=nwWeek(now),off=+S.nwoff||0,wk=nwAddDays(cur,off*7),onlyHi=S.nwimp==="high",today=nwYMD(now);
+  var L=NW.events.filter(function(e){return nwWeek(e.time)===wk&&(nwHigh(e)||(!onlyHi&&nwMed(e)))}),w=NW.weeks[wk]||{};
+  var rel=off===0?"This week":off===1?"Next week":off===-1?"Last week":off>0?"In "+off+" weeks":(-off)+" weeks ago";
+  var h='<div class="nwnav"><button class="sm ghost" data-a="nw_wk" data-id="-1" aria-label="Previous week">◀</button><div class="wk"><small>'+rel+'</small>'+nwWeekLbl(wk)+'</div><button class="sm ghost" data-a="nw_wk" data-id="1" aria-label="Next week">▶</button>'+(off?'<button class="sm ghost" data-a="nw_wk" data-id="0">This week</button>':"")+'<span class="sp"></span>'+tabs("nw_imp",onlyHi?"high":"all",[["all","High + Medium"],["high","High only"]])+'</div>';
+  h+='<div class="nwleg"><span><span class="nwimp hi">HIGH</span> push 30 min before</span><span><span class="nwimp md">MED</span> no push</span><span>Times in Ljubljana time · F forecast · P previous · A actual</span></div>';
+  if(off===0){var nx=NW.events.filter(function(e){return nwHigh(e)&&e.time>now})[0];if(nx)h+='<div class="nwnext"><div><div class="k">Next high-impact</div><div class="t">'+esc(nx.title)+'</div><div class="w">'+nwDay(nx.time)+' · '+nwHM(nx.time)+(nx.forecast?' · forecast '+esc(nx.forecast):"")+'</div></div><div class="cd" id="nwcd" data-t="'+nx.time+'">in '+nwLeft(nx.time)+'</div></div>'}
+  if(w.md)h+='<div class="nwsum">'+rvMd(w.md)+'</div>';
+  if(w.recap)h+='<div class="nwsum">'+rvMd(w.recap)+'</div>';
+  var days=[];for(var i=0;i<7;i++)days.push(nwAddDays(wk,i));
+  var by={};L.forEach(function(e){(by[nwYMD(e.time)]=by[nwYMD(e.time)]||[]).push(e)});
+  if(!L.length){h+='<p class="jempty">'+(off>0?"Not on the calendar yet. The full list for a week arrives the Sunday before, and Claude adds big scheduled events (CPI, FOMC, NFP) further ahead.":off<0?"No events saved for this week.":"No events for this week yet. The calendar fills in on Sunday evening.")+'</p>';return h}
+  h+='<div class="nwstrip">'+days.map(function(d){var E=by[d]||[],nh=E.filter(nwHigh).length,nm=E.length-nh;return '<button data-a="nw_day" data-id="'+d+'" class="'+(d===today?"today ":"")+(E.length?"":"nwe0")+'"><b>'+nwUTC(d,{weekday:"short"})+'</b><span>'+nwUTC(d,{day:"numeric"})+'</span><i>'+new Array(Math.min(nh,3)+1).join("<u></u>")+new Array(Math.min(nm,3)+1).join("<s></s>")+'</i></button>'}).join("")+'</div>';
+  days.forEach(function(d){
+    var E=by[d]||[],nh=E.filter(nwHigh).length,nm=E.length-nh,isT=d===today;
+    h+='<section class="nwdaycard'+(isT?" today":d<today?" pastday":"")+'" id="nwd-'+d+'"><div class="nwdh"><h4>'+nwUTC(d,{weekday:"long"})+'</h4><span class="dt">'+nwUTC(d,{day:"numeric",month:"long"})+'</span>'+(isT?'<span class="tg">TODAY</span>':"")+'<span class="ct">'+(E.length?'<b>'+nh+'</b> high'+(onlyHi?"":' · <b>'+nm+'</b> medium'):"")+'</span></div>'+(E.length?E.map(function(e){return nwEvHTML(e,now)}).join(""):'<div class="nwnone">No '+(onlyHi?"high-impact":"high or medium")+' news.</div>')+'</section>';
+  });
+  return h;
+}
 function nwRender(){
   var el=document.getElementById("nwWrap");if(!el)return;
-  var tab=S.nwtab||"week",now=Date.now(),wk=nwWeek(now),head='<div class="jph"><h3>News</h3>'+tabs("nw_tab",tab,[["week","This week"],["past","Past weeks"],["trades","News trades"]])+'</div>',body="";
-  if(!NW.loaded)body='<p class="jempty">Loading news…</p>';
-  else if(tab==="trades")body=nwTradesHTML();
-  else if(tab==="past"){
-    var ks={};NW.events.forEach(function(e){var k=nwWeek(e.time);if(k<wk)(ks[k]=ks[k]||[]).push(e)});Object.keys(NW.weeks).forEach(function(k){if(k<wk&&!ks[k])ks[k]=[]});
-    var keys=Object.keys(ks).sort().reverse();
-    body=keys.length?keys.map(function(k){var w=NW.weeks[k]||{},L=ks[k];return '<details class="rvcard"><summary><span class="rvk">'+L.length+' events</span><span class="rvt">'+nwWeekLbl(k)+'</span>'+(w.summary?'<span class="rvs">'+esc(w.summary)+'</span>':"")+'</summary><div class="rvb">'+(w.recap?rvMd(w.recap):w.md?rvMd(w.md):"")+nwDaysHTML(L,now)+'</div></details>'}).join(""):'<p class="jempty">No past weeks yet.</p>';
-  } else {
-    var L=NW.events.filter(function(e){return nwWeek(e.time)===wk}),nx=NW.events.filter(function(e){return nwHigh(e)&&e.time>now})[0],w=NW.weeks[wk]||{};
-    body='<p class="hint" style="margin:0 0 4px">High-impact events, times in Ljubljana time. You get a push 30 minutes before each one. F forecast · P previous · A actual.</p>';
-    if(nx)body+='<div class="nwnext"><div><div class="k">Next up</div><div class="t">'+esc(nx.title)+'</div><div class="w">'+nwDay(nx.time)+' · '+nwHM(nx.time)+(nx.forecast?' · forecast '+esc(nx.forecast):"")+'</div></div><div class="cd" id="nwcd" data-t="'+nx.time+'">in '+nwLeft(nx.time)+'</div></div>';
-    if(w.md)body+='<div class="nwsum">'+rvMd(w.md)+'</div>';
-    body+=L.length?nwDaysHTML(L,now):'<p class="jempty">No high-impact events for this week yet. The calendar fills in on Sunday evening.</p>';
-  }
-  el.innerHTML='<section class="jpanel">'+head+body+'</section>';
+  var tab=S.nwtab==="trades"?"trades":"cal",now=Date.now();
+  var head='<div class="jph"><h3>News</h3>'+tabs("nw_tab",tab,[["cal","Calendar"],["trades","News trades"]])+'</div>';
+  el.innerHTML='<section class="jpanel">'+head+(!NW.loaded?'<p class="jempty">Loading news…</p>':tab==="trades"?nwTradesHTML():nwCalHTML(now))+'</section>';
 }
 setInterval(function(){var c=document.getElementById("nwcd");if(c&&S.page==="news"){var t=+c.getAttribute("data-t");if(t<=Date.now())nwRender();else c.textContent="in "+nwLeft(t)}},30000);
 setInterval(nwSync,300000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)nwSync()});
-var _nwAct=act;act=function(a,id){if(a==="nw_tab"){S.nwtab=id;save();nwRender();return}return _nwAct.apply(this,arguments)};
+var _nwAct=act;act=function(a,id){
+  if(a==="nw_tab"){S.nwtab=id;save();nwRender();return}
+  if(a==="nw_imp"){S.nwimp=id;save();nwRender();return}
+  if(a==="nw_wk"){var v=+id;S.nwoff=v===0?0:Math.max(-52,Math.min(12,(+S.nwoff||0)+v));nwRender();return}
+  if(a==="nw_day"){var d=document.getElementById("nwd-"+id);if(d)d.scrollIntoView({behavior:"smooth",block:"start"});return}
+  return _nwAct.apply(this,arguments)};
 var _nwTrade=tradeHTML;tradeHTML=function(t){var h=_nwTrade.apply(this,arguments),ev=newsNear(t);if(!ev.length||h.indexOf('<span class="tl">')<0)return h;return h.replace('<span class="tl">','<span class="nwflag" title="Opened within 30 min of: '+esc(ev.map(function(e){return e.title+" "+nwHM(e.time)}).join(", "))+'">📰 '+esc(ev[0].title)+(ev.length>1?" +"+(ev.length-1):"")+'</span><span class="tl">')};
-nwSync();if(S.page==="news")nwRender();
+S.nwoff=0;nwSync();if(S.page==="news")nwRender();
 </script>
 </body>
 </html>
