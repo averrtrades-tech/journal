@@ -773,9 +773,14 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .nwev .tm{font-family:var(--mono);font-size:14px}
 .nwev .ti{font-weight:600;font-size:14px;min-width:0}
 .nwev .ti small{font-weight:500;color:var(--mut);font-size:10.5px;letter-spacing:.12em;margin-right:6px}
-.nwev .nums{display:flex;gap:10px;font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}
-.nwev .nums b{color:var(--txt);font-weight:600}
-.nwev .nums .a b{color:var(--g)}
+.nwev .nums{display:flex;gap:6px;font-size:12px;color:var(--mut);white-space:nowrap}
+.nwev .nums>span{display:flex;flex-direction:column;align-items:flex-end;min-width:62px;padding:4px 9px;border-radius:9px}
+.nwev .nums i{font-style:normal;font-size:10px;letter-spacing:.04em;color:var(--mut);opacity:.85}
+.nwev .nums b{color:var(--txt);font-weight:500;font-size:13px;font-feature-settings:"tnum" 1}
+.nwev .nums .a{background:color-mix(in oklab,var(--g) 12%,transparent);border:1px solid color-mix(in oklab,var(--g) 28%,transparent)}
+.nwev .nums .a b{color:var(--g);font-weight:600}
+.nwev .nums .a.pend{background:none;border:1px dashed var(--line)}.nwev .nums .a.pend b{color:var(--mut);font-weight:400}
+.nwev .nums u{text-decoration:none;font-size:9px;margin-left:4px;color:var(--mut);vertical-align:1px}.nwev .nums u.up,.nwev .nums u.dn{color:var(--g)}
 .nwnote{grid-column:3/5;color:var(--txt);opacity:.9;line-height:1.5;font-size:12.5px}
 .nwflag{font-size:10.5px;letter-spacing:.06em;border:1px solid color-mix(in oklab,var(--g) 50%,transparent);color:var(--g);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .nwstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -790,7 +795,7 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .nwev{grid-template-columns:44px 1fr;padding:10px 12px}
 .nwev .nwimp{grid-column:1;grid-row:2;justify-self:start}
 .nwev .ti{grid-column:2;grid-row:1}
-.nwev .nums{grid-column:2;grid-row:2;flex-wrap:wrap;gap:8px}
+.nwev .nums{grid-column:2;grid-row:2;flex-wrap:wrap;gap:8px}.nwev .nums>span{align-items:flex-start;min-width:0;flex:1 1 0}
 .nwnote{grid-column:1/3}
 .nwdh{padding:11px 12px}.nwdh h4{font-size:16px}
 .nwstrip{gap:4px}.nwstrip button{padding:6px 0}.nwstrip button b{font-size:9.5px;letter-spacing:.06em}.nwstrip button span{font-size:14px}
@@ -881,6 +886,12 @@ html:not(.light) .rvcard{background:rgba(255,255,255,.028)!important;border-colo
 .hero .hs b{color:var(--txt);font-weight:600}
 .hero svg{display:block;width:calc(100% + 56px);margin:18px -28px 0;height:120px}
 .hero .hpad{height:26px}
+.hero .htl{position:relative;height:30px;margin:0 -28px;border-top:1px solid color-mix(in oklab,var(--line) 70%,transparent)}
+.hero .htl span{position:absolute;top:8px;transform:translateX(-50%);font-size:11px;color:var(--mut);opacity:.75;white-space:nowrap;font-feature-settings:"tnum" 1}
+.hero .htl span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:4px;background:var(--line)}
+.hero .htl span.s{transform:none;padding-left:14px}.hero .htl span.s::before{left:0}
+.hero .htl span.e{transform:translateX(-100%);padding-right:14px}.hero .htl span.e::before{left:auto;right:0}
+.ctl line{stroke:var(--line);stroke-width:1;opacity:.8}.ctl text{fill:var(--mut);font-size:11px;opacity:.8;font-family:"Inter",system-ui,sans-serif;font-feature-settings:"tnum" 1}
 /* dark theme colors */
 html:not(.light) body{background:radial-gradient(1100px 520px at 50% -220px,rgba(84,168,255,.13),transparent 70%) no-repeat,#000!important}
 html:not(.light) .jpanel{background:linear-gradient(180deg,#0d1118,#07090d)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 48px -24px rgba(0,0,0,.9)!important}
@@ -917,7 +928,7 @@ html.light .metric,html.light .jpie{background:rgba(0,0,0,.025)!important}
 @media(max-width:760px){:root{--px:12px}}
 @media(max-width:600px){
 :root{--px:10px}
-.hero{padding:20px 18px 0;border-radius:18px}.hero .hv{font-size:54px}.hero .hv small{font-size:24px}.hero .hs{font-size:13px}.hero svg{width:calc(100% + 36px);margin:14px -18px 0;height:80px}
+.hero{padding:20px 18px 0;border-radius:18px}.hero .hv{font-size:54px}.hero .hv small{font-size:24px}.hero .hs{font-size:13px}.hero svg{width:calc(100% + 36px);margin:14px -18px 0;height:80px}.hero .htl{margin:0 -18px}
 .jqb .metric strong{font-size:28px!important}.btm .metric strong{font-size:17px!important}
 .jpanel{padding:16px!important;border-radius:16px!important}
 #tabs .tab{font-size:12px!important;padding:6px 7px}
@@ -1261,6 +1272,10 @@ function perfHTML(){
   return '<section class="jpanel"><div class="jph"><h3>Performance</h3>'+tabs("j_perf",mode,[["week","Weekly"],["month","Monthly"]])+'</div>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Period</th><th>Trades</th><th>Win</th><th>R</th><th>USDT</th></tr>'+rows+'</table></div>':'<p class="jempty">No closed trades yet.</p>')+'</section>';
 }
 function chartHTML(){var m=S.jmetric||"usdt";return '<section class="jpanel jchart"><div class="jph"><h3>Equity curve <span class="jsub">· '+esc(rangeLabel())+'</span></h3>'+tabs("j_metric",m,[["usdt","USDT"],["r","R"]])+'</div><div class="chartbox" id="chartbox"></div></section>'}
+/* date timeline under equity curves: n evenly spaced points (by trade index), duplicate labels dropped */
+function tlLbl(ms,long){var d=new Date(ms);return long?d.toLocaleDateString("en-GB",{month:"short"})+" \u2019"+String(d.getFullYear()).slice(2):d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function tlTicks(D,n){var L=D.length;if(!L)return [];var long=D[L-1]-D[0]>300*864e5,out=[],seen={};n=Math.max(2,Math.min(n,L));
+  for(var k=0;k<n;k++){var i=L===1?0:Math.round(k*(L-1)/(n-1)),l=tlLbl(D[i],long);if(seen[l])continue;seen[l]=1;out.push({i:i,f:L===1?.5:i/(L-1),l:l})}return out}
 function chartSVG(W,H){
   var m=S.jmetric||"usdt",T=done().filter(inRange).sort(function(a,b){return a.date-b.date});
   if(!T.length)return '<p class="jempty">No closed trades in this period.</p>';
@@ -1268,7 +1283,7 @@ function chartSVG(W,H){
   v.forEach(function(a){hi0=Math.max(hi0,a);pk.push(hi0)});
   var cc=0,cv=T.map(function(t){if(!mTags(t).length)cc+=val(t);return cc}),hasM=T.some(function(t){return mTags(t).length});
   var unit=1;if(m==="usdt"){var ur=T.filter(function(t){return t.r&&t.usdt!=null}).map(function(t){return Math.abs(t.usdt/t.r)});unit=ur.length?ur.reduce(function(a,b){return a+b},0)/ur.length:0}
-  var P=40,PB=W<480?(hasM?76:58):(hasM?58:40),mn=Math.min(0,Math.min.apply(0,v),hasM?Math.min.apply(0,cv):0),mx=Math.max(0,Math.max.apply(0,v),hasM?Math.max.apply(0,cv):0),rg=(mx-mn)||1;
+  var P=40,PB=(W<480?(hasM?76:58):(hasM?58:40))+18,mn=Math.min(0,Math.min.apply(0,v),hasM?Math.min.apply(0,cv):0),mx=Math.max(0,Math.max.apply(0,v),hasM?Math.max.apply(0,cv):0),rg=(mx-mn)||1;
   function X(i){return P+(T.length===1?.5:i/(T.length-1))*(W-2*P)}
   function Y(a){return H-PB-(a-mn)/rg*(H-P-PB)}
   var f=function(a){return m==="r"?fmtR(a):fmtU(a)},pt=function(i,a){return X(i).toFixed(1)+","+Y(a).toFixed(1)};
@@ -1286,7 +1301,7 @@ function chartSVG(W,H){
   return '<svg class="chartsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="cfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54a8ff" stop-opacity=".38"/><stop offset="1" stop-color="#54a8ff" stop-opacity="0"/></linearGradient><clipPath id="cpl"><rect x="'+P+'" y="26" width="'+(W-2*P)+'" height="'+(H-26-(PB-8))+'"/></clipPath></defs><line class="czero" x1="'+P+'" x2="'+(W-P)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'"/>'
    +(dd?'<polygon class="cdd" points="'+ddp+'"/>':'')+'<polygon class="carea" points="'+area+'"/>'+(guide?'<polyline class="cguide" clip-path="url(#cpl)" points="'+guide+'"/>':'')+(hasM?'<polyline class="cclean" points="'+cv.map(function(a,i){return pt(i,a)}).join(" ")+'"/>':'')+'<polyline class="cline" points="'+pts+'"/>'+dots
    +(bd?mark(bd,"p","Best day",-14):"")+(wd&&wd!==bd?mark(wd,"n","Worst day",24):"")+lg
-   +'<text class="clab" x="'+P+'" y="'+(H-10)+'">'+fmtD(T[0].date)+'</text><text class="clab" x="'+(W-P)+'" y="'+(H-10)+'" text-anchor="end">'+fmtD(T[T.length-1].date)+'</text><text class="clab" x="'+(W-P)+'" y="18" text-anchor="end">Total '+f(c)+(hasM?' · without mistakes '+f(cc):'')+'</text><text class="clab" x="4" y="'+(Y(mx)+4).toFixed(1)+'">'+f(mx)+'</text><text class="clab" x="4" y="'+(Y(mn)+4).toFixed(1)+'">'+f(mn)+'</text></svg>';
+   +'<g class="ctl"><line x1="'+P+'" x2="'+(W-P)+'" y1="'+(H-PB+8)+'" y2="'+(H-PB+8)+'"/>'+tlTicks(T.map(function(t){return t.date}),Math.floor((W-2*P)/95)+1).map(function(k,j,A){var x=X(k.i),a=A.length>1&&j===0?"start":A.length>1&&j===A.length-1?"end":"middle";return '<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(H-PB+5)+'" y2="'+(H-PB+11)+'"/><text x="'+(a==="start"?x-2:a==="end"?x+2:x).toFixed(1)+'" y="'+(H-PB+25)+'" text-anchor="'+a+'">'+k.l+'</text>'}).join("")+'</g><text class="clab" x="'+(W-P)+'" y="18" text-anchor="end">Total '+f(c)+(hasM?' · without mistakes '+f(cc):'')+'</text><text class="clab" x="4" y="'+(Y(mx)+4).toFixed(1)+'">'+f(mx)+'</text><text class="clab" x="4" y="'+(Y(mn)+4).toFixed(1)+'">'+f(mn)+'</text></svg>';
 }
 function fitChart(){var b=document.getElementById("chartbox");if(!b)return;var w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;b.innerHTML=chartSVG(w,h)}
 var chartRO=window.ResizeObserver?new ResizeObserver(function(){fitChart()}):null;
@@ -2116,8 +2131,11 @@ function heroHTML(gid){
   var W=1000,H=120,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pts=v.map(function(y,i){return (v.length>1?i/(v.length-1)*W:0).toFixed(1)+","+(H-8-(y-mn)/((mx-mn)||1)*(H-24)).toFixed(1)}).join(" ");
   var num=Math.round(c*100)/100,big=(num>0?"+":"")+num;
   return '<div class="hero"><div class="hl">'+(bt?"Backtest · total R":"Total R · all time")+'</div><div class="hv"><span class="hvn">'+big+'</span><small>R</small></div><div class="hs"><b>'+all.length+'</b> '+(all.length===1?"trade":"trades")+' · <b>'+(T.length?Math.round(w/T.length*100):0)+'%</b> win rate · <b>'+open+'</b> open</div>'
-   +(T.length>1?'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54a8ff" stop-opacity=".35"/><stop offset="1" stop-color="#54a8ff" stop-opacity="0"/></linearGradient></defs><polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="url(#'+gid+')"/><polyline points="'+pts+'" fill="none" stroke="#54a8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':'<div class="hpad"></div>')+'</div>';
+   +(T.length>1?'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54a8ff" stop-opacity=".35"/><stop offset="1" stop-color="#54a8ff" stop-opacity="0"/></linearGradient></defs><polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="url(#'+gid+')"/><polyline points="'+pts+'" fill="none" stroke="#54a8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'+heroTL(T):'<div class="hpad"></div>')+'</div>';
 }
+/* hero line has a starting 0 point before the first trade, so trade k sits at (k+1)/T.length */
+function heroTL(T){var n=T.length,D=[T[0].date].concat(T.map(function(t){return t.date})),K=tlTicks(D,(innerWidth<640?3:6));
+  return '<div class="htl">'+K.map(function(k,j){var c=j===0&&K.length>1?"s":j===K.length-1&&K.length>1?"e":"";return '<span class="'+c+'" style="left:'+(k.f*100).toFixed(2)+'%">'+k.l+'</span>'}).join("")+'</div>'}
 function heroUpd(){var j=document.getElementById("jhero"),d=document.getElementById("dhero");if(S.page==="journal"&&j){j.innerHTML=heroHTML("hgJ");var n=j.querySelector(".hvn");if(n&&n.textContent!==j._last){var t=n.textContent;n._v=j._v;animNum(n,t);j._last=t}}if((S.page==="dashboard"||S.page==="backtest")&&d){d.innerHTML=heroHTML("hgD")}}
 /* ===== News tab: high/medium-impact events in data/news.json (alerts server fills the calendar, Claude adds actual/notes/weekly summary and future big events) ===== */
 function nwSync(){
@@ -2143,8 +2161,11 @@ function nwLeft(ms){var m=Math.max(0,Math.round((ms-Date.now())/60e3)),d=Math.fl
 function newsNear(t){if(!t||!t.date||!NW.events.length)return [];var at=t.open||t.date;return NW.events.filter(function(e){return nwHigh(e)&&Math.abs(at-e.time)<=NW_WIN})}
 function nwEvHTML(e,now){
   var past=e.time<=now,hi=nwHigh(e),soon=!past&&e.time-now<=60*60e3;
-  var n=function(l,v,c){return v?'<span'+(c?' class="'+c+'"':"")+'>'+l+' <b>'+esc(v)+'</b></span>':""};
-  return '<div class="nwev '+(hi?"hi":"md")+(past?" past":"")+(soon?" soon":"")+'"><div class="tm">'+nwHM(e.time)+'</div><span class="nwimp '+(hi?"hi":"md")+'">'+(hi?"HIGH":"MED")+'</span><div class="ti"><small>'+esc(e.country||"")+'</small>'+esc(e.title)+'</div><div class="nums">'+n("F",e.forecast)+n("P",e.previous)+n("A",e.actual,"a")+'</div>'+(e.note?'<div class="nwnote">'+rvInline(e.note)+'</div>':"")+'</div>';
+  var n=function(l,v,c,t){return '<span class="'+(c||"")+'"'+(t?' title="'+t+'"':"")+'><i>'+l+'</i><b>'+v+'</b></span>'};
+  var num=function(x){var m=/-?\d+(\.\d+)?/.exec(String(x||"").replace(/,/g,""));return m?parseFloat(m[0]):null},has=e.forecast||e.previous||e.actual,av=num(e.actual),fv=num(e.forecast);
+  var cmp=e.actual&&av!=null&&fv!=null?(av>fv?'<u class="up" title="Above forecast">\u25B2</u>':av<fv?'<u class="dn" title="Below forecast">\u25BC</u>':'<u title="In line with forecast">=</u>'):"";
+  var nums=has?n("Previous",e.previous?esc(e.previous):"\u2014")+n("Forecast",e.forecast?esc(e.forecast):"\u2014")+(e.actual?n("Actual",esc(e.actual)+cmp,"a"):n("Actual","\u2014","a pend",past?"Not filled in yet":"Comes out at the release time")):"";
+  return '<div class="nwev '+(hi?"hi":"md")+(past?" past":"")+(soon?" soon":"")+'"><div class="tm">'+nwHM(e.time)+'</div><span class="nwimp '+(hi?"hi":"md")+'">'+(hi?"HIGH":"MED")+'</span><div class="ti"><small>'+esc(e.country||"")+'</small>'+esc(e.title)+'</div>'+(nums?'<div class="nums">'+nums+'</div>':"")+(e.note?'<div class="nwnote">'+rvInline(e.note)+'</div>':"")+'</div>';
 }
 function nwTradesHTML(){
   function block(name,L){
@@ -2162,7 +2183,7 @@ function nwCalHTML(now){
   var L=NW.events.filter(function(e){return nwWeek(e.time)===wk&&(nwHigh(e)||(!onlyHi&&nwMed(e)))}),w=NW.weeks[wk]||{};
   var rel=off===0?"This week":off===1?"Next week":off===-1?"Last week":off>0?"In "+off+" weeks":(-off)+" weeks ago";
   var h='<div class="nwnav"><button class="sm ghost" data-a="nw_wk" data-id="-1" aria-label="Previous week">◀</button><div class="wk"><small>'+rel+'</small>'+nwWeekLbl(wk)+'</div><button class="sm ghost" data-a="nw_wk" data-id="1" aria-label="Next week">▶</button>'+(off?'<button class="sm ghost" data-a="nw_wk" data-id="0">This week</button>':"")+'<span class="sp"></span>'+tabs("nw_imp",onlyHi?"high":"all",[["all","High + Medium"],["high","High only"]])+'</div>';
-  h+='<div class="nwleg"><span><span class="nwimp hi">HIGH</span> push 30 min before</span><span><span class="nwimp md">MED</span> no push</span><span>Times in Ljubljana time · F forecast · P previous · A actual</span></div>';
+  h+='<div class="nwleg"><span><span class="nwimp hi">HIGH</span> push 30 min before</span><span><span class="nwimp md">MED</span> no push</span><span>Times in Ljubljana time · \u25B2 / \u25BC actual above / below forecast</span></div>';
   if(off===0){var nx=NW.events.filter(function(e){return nwHigh(e)&&e.time>now})[0];if(nx)h+='<div class="nwnext"><div><div class="k">Next high-impact</div><div class="t">'+esc(nx.title)+'</div><div class="w">'+nwDay(nx.time)+' · '+nwHM(nx.time)+(nx.forecast?' · forecast '+esc(nx.forecast):"")+'</div></div><div class="cd" id="nwcd" data-t="'+nx.time+'">in '+nwLeft(nx.time)+'</div></div>'}
   if(w.md)h+='<div class="nwsum">'+rvMd(w.md)+'</div>';
   if(w.recap)h+='<div class="nwsum">'+rvMd(w.recap)+'</div>';
