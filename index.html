@@ -794,6 +794,28 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .nwstats b{font-size:18px}
 #tabs .tab{padding:7px 6px;letter-spacing:.02em}
 }
+/* discipline (Dec 2026) */
+.cclean{fill:none;stroke:var(--txt);stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round;opacity:.7}
+.jdisc{margin-bottom:14px}
+.dtop{display:flex;align-items:center;gap:18px;margin:4px 0 14px}
+.dring{width:118px;height:118px;flex:none}
+.dring .dnum{font-size:34px;font-weight:650;fill:var(--txt);font-family:var(--mono);letter-spacing:-.04em}
+.dring .pt2{fill:var(--mut);font-size:8px;letter-spacing:.12em}
+.darc{stroke:var(--txt)}.darc.up{stroke:var(--upc)}.darc.dn{stroke:var(--dnc)}
+.dinfo{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut);min-width:0}
+.dinfo .dlab{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+.dinfo b{font-size:20px;color:var(--txt);font-weight:650}.dinfo b.up{color:var(--upc)}.dinfo b.dn{color:var(--dnc)}
+.dinfo span.up{color:var(--upc)}.dinfo span.dn{color:var(--dnc)}
+.dsbars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:118px}
+.dsb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;padding:4px 0;border-radius:8px}
+.dsb.on{background:var(--card2)}
+.dsb em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.dsb i{display:block;width:60%;max-width:22px;border-radius:4px 4px 2px 2px;background:var(--txt);flex:none;max-height:62px}
+.dsb i.up{background:var(--upc)}.dsb i.dn{background:var(--dnc)}.dsb i.e{background:var(--line)}
+.dsb span{font-size:10px;color:var(--mut);font-family:var(--mono)}
+.dnote,.dsum{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.5}
+.dsum{margin:0 0 10px}.dsum b{color:var(--txt)}.dsum b.up{color:var(--upc)}.dsum b.dn{color:var(--dnc)}
+@media(max-width:600px){.dring{width:96px;height:96px}.dtop{gap:14px}.dinfo b{font-size:17px}.dsbars{gap:3px;height:104px}.dsb span{font-size:9px}}
 </style>
 </head>
 <body>
@@ -1076,8 +1098,9 @@ function chartSVG(W,H){
   if(!T.length)return '<p class="jempty">No closed trades in this period.</p>';
   var val=function(t){return (m==="r"?t.r:t.usdt)||0},c=0,v=T.map(function(t){c+=val(t);return c}),pk=[],hi0=0;
   v.forEach(function(a){hi0=Math.max(hi0,a);pk.push(hi0)});
+  var cc=0,cv=T.map(function(t){if(!mTags(t).length)cc+=val(t);return cc}),hasM=T.some(function(t){return mTags(t).length});
   var unit=1;if(m==="usdt"){var ur=T.filter(function(t){return t.r&&t.usdt!=null}).map(function(t){return Math.abs(t.usdt/t.r)});unit=ur.length?ur.reduce(function(a,b){return a+b},0)/ur.length:0}
-  var P=40,PB=W<480?58:40,mn=Math.min(0,Math.min.apply(0,v)),mx=Math.max(0,Math.max.apply(0,v)),rg=(mx-mn)||1;
+  var P=40,PB=W<480?(hasM?76:58):(hasM?58:40),mn=Math.min(0,Math.min.apply(0,v),hasM?Math.min.apply(0,cv):0),mx=Math.max(0,Math.max.apply(0,v),hasM?Math.max.apply(0,cv):0),rg=(mx-mn)||1;
   function X(i){return P+(T.length===1?.5:i/(T.length-1))*(W-2*P)}
   function Y(a){return H-PB-(a-mn)/rg*(H-P-PB)}
   var f=function(a){return m==="r"?fmtR(a):fmtU(a)},pt=function(i,a){return X(i).toFixed(1)+","+Y(a).toFixed(1)};
@@ -1089,12 +1112,13 @@ function chartSVG(W,H){
   if(bd&&days[bd].s<=0)bd=null;if(wd&&days[wd].s>=0)wd=null;
   var mark=function(k,cls,lab,dy){var o=days[k],x=X(o.i),y=Y(v[o.i]),lx=Math.min(Math.max(x,80),W-80);return '<circle class="cring '+cls+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8"/><text class="clab '+cls+'" x="'+lx.toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" text-anchor="middle">'+lab+' '+f(o.s)+' · '+fmtD(new Date(k+"T12:00:00").getTime()).slice(0,5)+'</text>'};
   var dots=v.map(function(a,i){return '<circle class="cdot '+(val(T[i])>=0?"p":"n")+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(a).toFixed(1)+'" r="3.5"><title>'+fmtD(T[i].date)+" · "+esc(T[i].sym)+" · total "+f(a)+'</title></circle>'}).join("");
-  var nar=W<480,ly=nar?18:0,leg=nar?P:Math.max(P+90,W/2-120),lg="";if(guide){lg+='<line class="cguide" x1="'+leg+'" x2="'+(leg+22)+'" y1="'+(H-14-ly)+'" y2="'+(H-14-ly)+'"/><text class="clab" x="'+(leg+28)+'" y="'+(H-10-ly)+'">'+(m==="r"?"1R":"avg 1R")+' per trade</text>';leg+=150}
+  var nar=W<480,ly=nar?(hasM?36:18):(hasM?18:0),leg=nar?P:hasM?Math.max(P,W/2-200):Math.max(P+90,W/2-120),lg="";if(guide){lg+='<line class="cguide" x1="'+leg+'" x2="'+(leg+22)+'" y1="'+(H-14-ly)+'" y2="'+(H-14-ly)+'"/><text class="clab" x="'+(leg+28)+'" y="'+(H-10-ly)+'">'+(m==="r"?"1R":"avg 1R")+' per trade</text>';leg+=150}
+  if(hasM){var ml=nar?P:leg,my=nar?ly-18:ly;lg+='<line class="cclean" x1="'+ml+'" x2="'+(ml+22)+'" y1="'+(H-14-my)+'" y2="'+(H-14-my)+'"/><text class="clab" x="'+(ml+28)+'" y="'+(H-10-my)+'">without mistakes</text>';if(!nar)leg+=150}
   if(dd)lg+='<rect class="cdd" x="'+leg+'" y="'+(H-21-ly)+'" width="14" height="12" rx="2" style="opacity:.45"/><text class="clab" x="'+(leg+20)+'" y="'+(H-10-ly)+'">drawdown</text>';
   return '<svg class="chartsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><clipPath id="cpl"><rect x="'+P+'" y="26" width="'+(W-2*P)+'" height="'+(H-26-(PB-8))+'"/></clipPath></defs><line class="czero" x1="'+P+'" x2="'+(W-P)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'"/>'
-   +(dd?'<polygon class="cdd" points="'+ddp+'"/>':'')+'<polygon class="carea" points="'+area+'"/>'+(guide?'<polyline class="cguide" clip-path="url(#cpl)" points="'+guide+'"/>':'')+'<polyline class="cline" points="'+pts+'"/>'+dots
+   +(dd?'<polygon class="cdd" points="'+ddp+'"/>':'')+'<polygon class="carea" points="'+area+'"/>'+(guide?'<polyline class="cguide" clip-path="url(#cpl)" points="'+guide+'"/>':'')+(hasM?'<polyline class="cclean" points="'+cv.map(function(a,i){return pt(i,a)}).join(" ")+'"/>':'')+'<polyline class="cline" points="'+pts+'"/>'+dots
    +(bd?mark(bd,"p","Best day",-14):"")+(wd&&wd!==bd?mark(wd,"n","Worst day",24):"")+lg
-   +'<text class="clab" x="'+P+'" y="'+(H-10)+'">'+fmtD(T[0].date)+'</text><text class="clab" x="'+(W-P)+'" y="'+(H-10)+'" text-anchor="end">'+fmtD(T[T.length-1].date)+'</text><text class="clab" x="'+(W-P)+'" y="18" text-anchor="end">Total '+f(c)+'</text><text class="clab" x="4" y="'+(Y(mx)+4).toFixed(1)+'">'+f(mx)+'</text><text class="clab" x="4" y="'+(Y(mn)+4).toFixed(1)+'">'+f(mn)+'</text></svg>';
+   +'<text class="clab" x="'+P+'" y="'+(H-10)+'">'+fmtD(T[0].date)+'</text><text class="clab" x="'+(W-P)+'" y="'+(H-10)+'" text-anchor="end">'+fmtD(T[T.length-1].date)+'</text><text class="clab" x="'+(W-P)+'" y="18" text-anchor="end">Total '+f(c)+(hasM?' · without mistakes '+f(cc):'')+'</text><text class="clab" x="4" y="'+(Y(mx)+4).toFixed(1)+'">'+f(mx)+'</text><text class="clab" x="4" y="'+(Y(mn)+4).toFixed(1)+'">'+f(mn)+'</text></svg>';
 }
 function fitChart(){var b=document.getElementById("chartbox");if(!b)return;var w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;b.innerHTML=chartSVG(w,h)}
 var chartRO=window.ResizeObserver?new ResizeObserver(function(){fitChart()}):null;
@@ -1186,7 +1210,7 @@ function renderJournal(){
   var inr=all.filter(inRange),D=inr.filter(isDone),a=agg(D);
   var R2=S.jrange||{mode:"all"};document.getElementById("jbar").innerHTML='<div class="jbi"><b>Stats for</b>'+tabs("j_rmode",R2.mode,[["all","All time"],["month","Month"],["week","Week"]])+(R2.mode!=="all"?periodSelect("jrkey2"):"")+'<span class="jbs '+sgn(a.u||a.r)+'">'+inr.length+" trades"+(a.n?" · "+a.wr+"% · "+fmtR(a.r)+" · "+fmtU(a.u):"")+'</span></div>';updBar();
   document.getElementById("jcoins").innerHTML=S.coins.map(function(c){return '<option value="'+esc(c.sym)+'">'}).join("");document.getElementById("jtags").innerHTML=allTags().map(function(x){return '<option value="'+esc(x)+'">'}).join("");
-  document.getElementById("jstats").innerHTML='<div class="jgrid">'+perfHTML()+breakdownHTML()+'</div><div class="jgrid">'+chartHTML()+calHTML()+'</div>'+reviewHTML();
+  document.getElementById("jstats").innerHTML=discHTML()+'<div class="jgrid">'+perfHTML()+breakdownHTML()+'</div><div class="jgrid">'+chartHTML()+calHTML()+'</div>'+reviewHTML();
   btRender();
   fitChart();if(chartRO){chartRO.disconnect();var cb=document.getElementById("chartbox");if(cb)chartRO.observe(cb)}
   if(S.page==="backtest")return; /* the Journal page list always shows real trades */
@@ -1552,6 +1576,7 @@ function jAct(a,id,nid){
   else if(a==="freset"){S.jfilter={}}
   else if(a==="view"){S.jview=id}
   else if(a==="brk"){S.jbreak=id}
+  else if(a==="disc"){S.jdisc=id}
   else if(a==="rweek"){if((S.jrev||"week")==="month"){var mp2=(S.jmo||curMonthKey()).split("-"),m2=new Date(+mp2[0],+mp2[1]-1+(+id),1);S.jmo=m2.getFullYear()+"-"+pad2(m2.getMonth()+1)}else{var wd=new Date(JW+"T12:00:00");wd.setDate(wd.getDate()+7*(+id));JW=S.jw=ymd(wd.getTime())}}
   else if(a==="rthis"){S.jmo=curMonthKey();JW=S.jw=ymd(wkStart(Date.now()))}
   else if(a==="rmodeset"){S.jrev=id}
@@ -1879,6 +1904,38 @@ var savedT=0;function savedPop(e,ms){e.classList.add("on");clearTimeout(savedT);
 function rcls(t){return t.result==="Win"?" rw":t.result==="Loss"?" rl":t.result==="Still open"?" ro":" rbe"}
 function rmax(a){return Math.max.apply(null,a.map(Math.abs).concat([0.0001]))}
 function rbw(v,mx){return ' style="--w:'+Math.round(Math.min(1,Math.abs(v||0)/mx)*100)+'%"'}
+/* ---- Discipline: rule-break rate, cost per mistake, weekly score (Dec 2026) ---- */
+function mTags(t){return (t.tags||[]).filter(function(x){return PRESET_TAGS.indexOf(x)>-1})}
+function avgR(l){return l.length?l.reduce(function(s,t){return s+(t.r||0)},0)/l.length:0}
+function mCost(D){D=D||done();var clean=D.filter(function(t){return !mTags(t).length}),ca=avgR(clean),o={clean:{n:clean.length,avg:ca,tot:ca*clean.length},tags:{}};
+  PRESET_TAGS.forEach(function(k){var l=D.filter(function(t){return mTags(t).indexOf(k)>-1});if(!l.length)return;var a=avgR(l),cost=clean.length?Math.max(0,ca-a):Math.max(0,-a);o.tags[k]={n:l.length,avg:a,tot:a*l.length,cost:cost,pen:Math.min(25,Math.round(10*(1+cost)))}});return o}
+function discWeek(L,C){var s=100,b=0;L.forEach(function(t){mTags(t).forEach(function(k){s-=C.tags[k]?C.tags[k].pen:10;b++})});return {s:Math.max(0,s),b:b,n:L.length,bad:L.filter(function(t){return mTags(t).length}).length}}
+function wkTrades(key){return JL().filter(function(t){return ymd(wkStart(t.date))===key})}
+function scoreCls(s){return s>=80?"up":s>=50?"":"dn"}
+function discScoreHTML(){
+  var C=mCost(done()),R=S.jrange||{mode:"all"},cur=ymd(wkStart(Date.now())),key=R.mode==="week"&&R.key?R.key:cur,w=discWeek(wkTrades(key),C);
+  var pd=new Date(key+"T12:00:00");pd.setDate(pd.getDate()-7);var pw=discWeek(wkTrades(ymd(pd)),C),dl=w.s-pw.s;
+  var circ=2*Math.PI*46,len=circ*w.s/100,cls=scoreCls(w.s);
+  var ring='<svg class="dring" viewBox="0 0 120 120"><circle class="ptrack" cx="60" cy="60" r="46" fill="none" stroke-width="9"/><circle class="darc '+cls+'" cx="60" cy="60" r="46" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+len.toFixed(1)+' '+(circ-len).toFixed(1)+'" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" class="dnum">'+w.s+'</text><text x="60" y="84" text-anchor="middle" class="pt2">OF 100</text></svg>';
+  var lab=key===cur?"This week":"Week "+weekLabel(new Date(key+"T12:00:00"));
+  var info='<div class="dinfo"><span class="dlab">'+esc(lab)+'</span><b class="'+cls+'">'+(w.s>=90?"Clean":w.s>=70?"Mostly clean":w.s>=50?"Slipping":"Off plan")+'</b><span>'+w.n+(w.n===1?" trade":" trades")+' · '+w.b+(w.b===1?" rule break":" rule breaks")+'</span>'+(pw.n?'<span class="'+(dl>0?"up":dl<0?"dn":"")+'">'+(dl===0?"Same as":(dl>0?"+":"")+dl+" vs")+' last week</span>':'')+'</div>';
+  var bars="",d0=new Date(cur+"T12:00:00");for(var i=7;i>=0;i--){var d=new Date(d0.getTime());d.setDate(d.getDate()-7*i);var k=ymd(d),x=discWeek(wkTrades(k),C),em=!x.n;bars+='<div class="dsb'+(k===key?" on":"")+'" title="Week '+esc(weekLabel(d))+(em?" · no trades":" · "+x.s+"/100 · "+x.b+" breaks")+'"><em>'+(em?"–":x.s)+'</em><i class="'+(em?"e":scoreCls(x.s))+'" style="height:'+(em?4:Math.max(4,x.s))+'%"></i><span>'+fmtD(d.getTime()).slice(0,5)+'</span></div>'}
+  return '<section class="jpanel"><div class="jph"><h3>Discipline score</h3><span class="jsub">starts at 100 each week</span></div><div class="dtop">'+ring+info+'</div><div class="dsbars">'+bars+'</div><p class="dnote">Each rule break takes off 10 points, plus 10 more for every 1R that mistake costs you on average compared to clean trades (up to 25).</p></section>';
+}
+function discRateHTML(){
+  var mode=S.jdisc||"week",g={};
+  JL().forEach(function(t){var k,l,d;if(mode==="week"){d=wkStart(t.date);k=ymd(d);l="Week "+weekLabel(d)}else{d=new Date(t.date);k=d.getFullYear()+"-"+pad2(d.getMonth()+1);l=d.toLocaleDateString("en-US",{month:"long",year:"numeric"})}(g[k]=g[k]||{l:l,a:[]}).a.push(t)});
+  var C=mCost(done()),tot=JL(),tb=tot.filter(function(t){return mTags(t).length}).length;
+  var rows=Object.keys(g).sort().reverse().slice(0,8).map(function(k){var a=g[k].a,b=a.filter(function(t){return mTags(t).length}).length,p=Math.round(b/a.length*100),sc=mode==="week"?discWeek(a,C).s:null;return '<tr><td>'+esc(g[k].l)+'</td><td>'+a.length+'</td><td>'+b+'</td><td class="rb '+(p?"dn":"up")+'" style="--w:'+p+'%">'+p+'%</td>'+(mode==="week"?'<td class="'+scoreCls(sc)+'">'+sc+'</td>':'')+'</tr>'}).join("");
+  return '<section class="jpanel"><div class="jph"><h3>Rule-break rate</h3>'+tabs("j_disc",mode,[["week","Weekly"],["month","Monthly"]])+'</div><p class="dsum">Trades with at least one mistake tag. All time: <b class="'+(tb?"dn":"up")+'">'+(tot.length?Math.round(tb/tot.length*100)+"%":"—")+'</b> ('+tb+' of '+tot.length+'). Goal: 0%.</p>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Period</th><th>Trades</th><th>Broken</th><th>Rate</th>'+(mode==="week"?'<th>Score</th>':'')+'</tr>'+rows+'</table></div>':'<p class="jempty">No trades yet.</p>')+'</section>';
+}
+function discCostHTML(){
+  var D=done().filter(inRange),C=mCost(D),W=mCost(done()),ks=Object.keys(C.tags).sort(function(a,b){return C.tags[a].tot-C.tags[b].tot});
+  var mx=rmax(ks.map(function(k){return C.tags[k].tot}));
+  var rows=ks.map(function(k){var o=C.tags[k],df=o.avg-C.clean.avg;return '<tr><td>'+esc(k)+'</td><td>'+o.n+'</td><td class="'+sgn(o.avg)+'">'+fmtR(o.avg)+'</td><td class="'+sgn(df)+'">'+(C.clean.n?fmtR(df):"—")+'</td><td class="'+sgn(o.tot)+' rb"'+rbw(o.tot,mx)+'>'+fmtR(o.tot)+'</td><td>−'+(W.tags[k]?W.tags[k].pen:10)+'</td></tr>'}).join("");
+  return '<section class="jpanel"><div class="jph"><h3>Cost of each mistake <span class="jsub">· '+esc(rangeLabel())+'</span></h3></div><p class="dsum">Clean trades: <b>'+C.clean.n+'</b>, average <b class="'+sgn(C.clean.avg)+'">'+(C.clean.n?fmtR(C.clean.avg):"—")+'</b>. A trade with two mistakes counts in both rows.</p>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Mistake</th><th>Times</th><th>Avg R</th><th>vs clean</th><th>Total R</th><th>Points</th></tr>'+rows+'</table></div>':'<p class="jempty">No mistake tags on closed trades in this period. Nice.</p>')+'</section>';
+}
+function discHTML(){return '<div class="jgrid jdisc">'+discScoreHTML()+discRateHTML()+discCostHTML()+'</div>'}
 function monthGroups(L){var h="",k="";L.forEach(function(t){var d=new Date(t.date),mk=d.getFullYear()+"-"+d.getMonth();if(mk!==k){k=mk;var G=L.filter(function(x){var e=new Date(x.date);return e.getFullYear()+"-"+e.getMonth()===mk}),a=agg(G.filter(isDone));h+='<div class="jmonth"><span>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+' · '+G.length+(G.length===1?" trade":" trades")+'</span><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></div>'}h+=tradeHTML(t)});return h}
 function tbUpd(){var e=document.getElementById("tbR");if(!e||typeof S==="undefined"||!S)return;var bt=S.page==="backtest",L=bt?((typeof BT!=="undefined"&&BT.trades)||[]):(S.journal||[]),a=agg(L.filter(isDone));e.className="tbr "+sgn(a.r);e.textContent=a.n?(bt?"Backtest ":"")+fmtR(a.r)+" all time":""}
 function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElementById("jnew");if(b&&n)b.textContent=n.classList.contains("open")&&S.page==="journal"?"✕ Close":"+ New trade"}
