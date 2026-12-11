@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Analysis</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b0e13">
+<meta name="theme-color" content="#000000">
 <meta name="application-name" content="Journal">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -973,6 +973,13 @@ html.light .nwstrip button.today b,html.light .nwstrip button.today span{color:#
 @media(max-width:600px){.rvcard>summary{padding:14px 16px!important}.rvb{padding:2px 16px 16px!important;font-size:14px}.nwstrip{gap:4px!important}.nwstrip button span{font-size:18px!important}.nwdh{padding:12px 14px!important}.nwev{padding:10px 14px!important}.nwev .tm{font-size:15px}.nwhero .hv small{font-size:16px}}
 /* ===== Installed app (Add to Home Screen / Install): the top bar already pads for the notch ===== */
 @media (display-mode: standalone){:root{padding-top:0}}
+/* Installed app in Chrome/Edge with the title bar hidden (window controls overlay):
+   the journal's own top bar takes the title bar's place. Drag it to move the window;
+   minimize/maximize/close stay in the corner, so the bar keeps clear of them. */
+@media (display-mode: window-controls-overlay){
+  #topbar{-webkit-app-region:drag;app-region:drag;min-height:max(env(titlebar-area-height,33px),48px);padding-top:6px!important;padding-bottom:6px!important;padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 14px)!important}
+  #topbar button,#topbar a,#topbar input,#topbar select,#topbar nav,#topbar .tlogo{-webkit-app-region:no-drag;app-region:no-drag}
+}
 </style>
 </head>
 <body>
@@ -1199,7 +1206,7 @@ function animNum(el,txt){
   requestAnimationFrame(step);
 }
 function playEnter(){var w=document.querySelector(".wrap");if(!w)return;w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(enterT);enterT=setTimeout(function(){w.classList.remove("enter")},900)}
-function applyView(){var l=S.theme==="light";document.documentElement.classList.toggle("light",l);document.documentElement.style.setProperty("--fs",S.fs||1);var b=document.getElementById("themeBtn");if(b)b.textContent=l?"Dark theme":"Light theme";[].forEach.call(document.querySelectorAll(".fsrow button"),function(x){x.classList.toggle("on",parseFloat(x.getAttribute("data-id"))===(S.fs||1))})}
+function applyView(){var l=S.theme==="light";var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",l?"#f4f6f9":"#000000");document.documentElement.classList.toggle("light",l);document.documentElement.style.setProperty("--fs",S.fs||1);var b=document.getElementById("themeBtn");if(b)b.textContent=l?"Dark theme":"Light theme";[].forEach.call(document.querySelectorAll(".fsrow button"),function(x){x.classList.toggle("on",parseFloat(x.getAttribute("data-id"))===(S.fs||1))})}
 function setPage(p){
   if(["journal","dashboard","backtest","reviews","news","data"].indexOf(p)<0)p="analysis";
   S.page=p;

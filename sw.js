@@ -2,7 +2,7 @@
    It only keeps a copy of the page itself so the app can still open without internet.
    It never touches data/*.json (trades, backtest, reviews, news) or anything from other sites:
    those requests go straight to the network exactly as before. */
-var CACHE = "journal-shell-v1";
+var CACHE = "journal-shell-v2";
 var SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", function (e) {
