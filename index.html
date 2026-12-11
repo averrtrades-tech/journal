@@ -856,6 +856,8 @@ body,button,input,select,textarea{font-family:"Inter",system-ui,-apple-system,sa
 .jmonth{font-size:13px!important;font-weight:600!important;color:var(--txt)!important}
 .jmonth em{font-style:normal;color:var(--mut);font-weight:400}
 .dinfo .dlab{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:500!important}
+.rvcard{border-radius:16px!important}
+html:not(.light) .rvcard{background:rgba(255,255,255,.028)!important;border-color:rgba(255,255,255,.06)!important}
 .tmeta{display:inline-flex;gap:10px;align-items:center;color:var(--mut)}
 .ico{width:14px;height:14px;vertical-align:-2px;margin-right:3px;stroke:currentColor;fill:none;stroke-width:1.6}
 .carea{fill:url(#cfill)!important;opacity:1!important}
@@ -974,6 +976,10 @@ html.light .metric,html.light .jpie{background:rgba(0,0,0,.025)!important}
 <div id="modal"><div class="box"><p id="mmsg"></p><div class="row"><button class="ghost" data-a="mno">Cancel</button><button class="dng" data-a="myes">Yes, erase</button></div></div></div>
 
 <script>
+/* defined first: used by pages that can render during start-up (Reviews, News) */
+var NO_DD=true;
+var ICO={img:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>',note:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',flag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'};
+var NW={events:[],weeks:{},loaded:false,busy:false},NW_TZ="Europe/Ljubljana",NW_WIN=30*60e3;
 var drafts={},pend={},imgFor=null,LC={},LD={};
 var K="coinNotesV2",LK="coinLogosV1",S,LM={},failed={},open={},pending=null,logoFor=null,drag=null;
 var SEED=[["XPL","L1"],["ASTER","DEX"],["UNI","DEX"],["JTO","Staking"],["RENDER","AI"],["ADA","L1"],["ENA","Stablecoin"],["LDO","Staking"],["ONDO","RWA"],
@@ -2040,8 +2046,6 @@ function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElement
 var _rjOrig=renderJournal;renderJournal=function(){_rjOrig.apply(this,arguments);tbUpd();heroUpd()};
 
 /* ===== Premium look helpers ===== */
-var NO_DD=true;
-var ICO={img:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>',note:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',flag:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'};
 function heroHTML(gid){
   var bt=S.page==="backtest",all=JL(),T=all.filter(isDone).sort(function(a,b){return a.date-b.date}),c=0,v=[0].concat(T.map(function(t){c+=t.r||0;return c})),w=T.filter(function(t){return t.result==="Win"}).length,open=all.length-T.length;
   var W=1000,H=120,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pts=v.map(function(y,i){return (v.length>1?i/(v.length-1)*W:0).toFixed(1)+","+(H-8-(y-mn)/((mx-mn)||1)*(H-24)).toFixed(1)}).join(" ");
@@ -2051,7 +2055,6 @@ function heroHTML(gid){
 }
 function heroUpd(){var j=document.getElementById("jhero"),d=document.getElementById("dhero");if(S.page==="journal"&&j){j.innerHTML=heroHTML("hgJ");var n=j.querySelector(".hvn");if(n&&n.textContent!==j._last){var t=n.textContent;n._v=j._v;animNum(n,t);j._last=t}}if((S.page==="dashboard"||S.page==="backtest")&&d){d.innerHTML=heroHTML("hgD")}}
 /* ===== News tab: high/medium-impact events in data/news.json (alerts server fills the calendar, Claude adds actual/notes/weekly summary and future big events) ===== */
-var NW={events:[],weeks:{},loaded:false,busy:false},NW_TZ="Europe/Ljubljana",NW_WIN=30*60e3;
 function nwSync(){
   if(NW.busy)return;if(location.protocol==="file:"){NW.loaded=true;if(S.page==="news")nwRender();return}NW.busy=true;
   fetch("data/news.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(r.status===404)return {events:[]};if(!r.ok)throw 0;return r.json()}).then(function(d){
