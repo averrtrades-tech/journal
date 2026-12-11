@@ -12,6 +12,18 @@
    },
    "summary": "2 trades · 0% win rate · −2.0R",
    "md": "**📊 Week Nov 30 – Dec 6: weekly review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 2 trades, 0W / 2L, **−2.0R**\n- **Weekend:** no trades\n- **Full week:** 2 trades, 0% win rate, **−2.0R**.\n- **Average loss −1.0R.** No wins this week.\n- **Still open:** GOLD long, Trend Continuation, since Wed.\n\n**Backtest (Bybit demo):** no trades yet (demo started Dec 8).\n\n**🏆 Best trade:** none, both trades were full −1R losses.\n**💀 Worst trade:** BTC long, Trend Continuation, **−1.0R** on Mon. No notes, so there's no record of which trend you were following.\n\n**Mistakes:**\n- **None tagged.** Two full losses with no notes usually hide at least one. Tag every loss.\n\n**Models:**\n- **Trend Continuation:** 1 trade, −1.0R ❌\n- **Range Deviation:** 1 trade, −1.0R ❌\n\n**⚠ Rule breaks:** 2 trades with no notes.\n\n**🎯 Focus for next week:** write one line before every entry: model, stop and reason. No line, no trade."
+  },
+  {
+   "id": "weekly-2026-12-11",
+   "kind": "weekly",
+   "date": 1797015273114,
+   "title": "Week of Dec 7 – 11",
+   "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-11"
+   },
+   "summary": "Live: 2 trades · 50% win rate · +2.65R",
+   "md": "**📊 Week Dec 7 – 11: Friday review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 2 trades closed, 1W / 1L, **+2.65R**\n- **Average win +3.0R, average loss −0.35R.**\n- **Still open:** BTC short (Range Deviation, 3 partials taken, runner to 44,710) and LIT short (S/R flip, about +1.1R locked, runner to 1.75).\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.61R**\n\n**🏆 Best trade:** GOLD long, Trend Continuation, **+3.0R**. You held it for 8 days, didn't move the stop to breakeven too early and sat through the FOMC dump because the daily still looked good.\n**💀 Worst trade:** BTC short, Range Deviation, **−0.35R** on Mon. You got in early with no written plan, and it stopped out.\n\n**Mistakes (live):**\n- **Early entry ×1:** −0.35R\n- **No plan ×1:** −0.35R\n\n**Mistakes (backtest):**\n- **Early entry, No plan and FOMO, all on one trade:** −0.61R (SOL short)\n\n**Models:**\n- **Trend Continuation:** 1 trade, +3.0R ✅\n- **Range Deviation:** 1 trade, −0.35R ❌\n\n**📰 News trades:** none. The BTC short was opened 40 minutes after the FOMC press conference, just outside the 30-minute window.\n\n**⚠ Rule breaks:** 1 trade with no plan (BTC short, Mon). No weekend trades and no trades taken after 2 losses.\n\n**🎯 Focus for next week:** wait for the LTF trigger (MSB + retrace) before you enter. Early entry showed up three times this week (BTC Mon, LIT, SOL demo), and your LIT add on the 1h MSB was the cleanest entry of the week."
   }
  ]
 }
