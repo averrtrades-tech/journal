@@ -732,6 +732,13 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .nwnav .wk{font-size:15px;font-weight:600;min-width:190px;text-align:center}
 .nwnav .wk small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .nwnav .sp{flex:1}
+.nwquick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.nwquick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line2);color:var(--txt);text-transform:none;letter-spacing:0;text-align:left;min-width:0}
+.nwquick button b{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.nwquick button span{font-size:13.5px;font-weight:600;white-space:nowrap}
+.nwquick button i{font-style:normal;font-size:11px;color:var(--mut)}
+.nwquick button.on{border-color:var(--g);background:color-mix(in oklab,var(--g) 12%,var(--card))}
+.nwquick button.on b{color:var(--g)}
 .nwleg{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--mut)}
 .nwimp{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.12em;border-radius:6px;padding:3px 7px;line-height:1;white-space:nowrap}
 .nwimp.hi{background:var(--g);color:#00101f}
@@ -807,6 +814,7 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 .nwstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nwstats b{font-size:18px}
 #tabs .tab{padding:7px 6px;letter-spacing:.02em}
+.nwquick{gap:4px}.nwquick button{padding:7px 4px;align-items:center;text-align:center}.nwquick button b{font-size:9px;letter-spacing:.04em}.nwquick button span{font-size:11px;white-space:normal;line-height:1.25}.nwquick button i{display:none}
 }
 /* discipline (Dec 2026) */
 .cclean{fill:none;stroke:var(--txt);stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round;opacity:.7}
@@ -2155,10 +2163,13 @@ function nwAddDays(k,n){var d=new Date(k+"T12:00:00Z");d.setUTCDate(d.getUTCDate
 function nwUTC(k,o){return new Date(k+"T12:00:00Z").toLocaleDateString("en-GB",Object.assign({timeZone:"UTC"},o))}
 function nwWeekLbl(k){var f=function(x){return nwUTC(x,{day:"numeric",month:"short"})};return f(k)+" – "+f(nwAddDays(k,6))}
 function nwHigh(e){return /high/i.test(e.impact||"")}
+function nwKey(e){return String(e.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"")+"|"+nwYMD(e.time)}
+/* an event Claude added by hand is hidden once the calendar feed lists the same event that day */
+function nwList(){var ff={};NW.events.forEach(function(e){if(e.src!=="claude")ff[nwKey(e)]=1});return NW.events.filter(function(e){return e.src!=="claude"||!ff[nwKey(e)]})}
 function nwMed(e){return /med/i.test(e.impact||"")}
 function nwLeft(ms){var m=Math.max(0,Math.round((ms-Date.now())/60e3)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?d+"d "+h+"h":h?h+"h "+mi+"m":mi+"m"}
 /* high-impact events within 30 min (before or after) of when a trade was opened */
-function newsNear(t){if(!t||!t.date||!NW.events.length)return [];var at=t.open||t.date;return NW.events.filter(function(e){return nwHigh(e)&&Math.abs(at-e.time)<=NW_WIN})}
+function newsNear(t){if(!t||!t.date||!NW.events.length)return [];var at=t.open||t.date;return nwList().filter(function(e){return nwHigh(e)&&Math.abs(at-e.time)<=NW_WIN})}
 function nwEvHTML(e,now){
   var past=e.time<=now,hi=nwHigh(e),soon=!past&&e.time-now<=60*60e3;
   var n=function(l,v,c,t){return '<span class="'+(c||"")+'"'+(t?' title="'+t+'"':"")+'><i>'+l+'</i><b>'+v+'</b></span>'};
@@ -2180,11 +2191,12 @@ function nwTradesHTML(){
 }
 function nwCalHTML(now){
   var cur=nwWeek(now),off=+S.nwoff||0,wk=nwAddDays(cur,off*7),onlyHi=S.nwimp==="high",today=nwYMD(now);
-  var L=NW.events.filter(function(e){return nwWeek(e.time)===wk&&(nwHigh(e)||(!onlyHi&&nwMed(e)))}),w=NW.weeks[wk]||{};
+  var ALL=nwList(),L=ALL.filter(function(e){return nwWeek(e.time)===wk&&(nwHigh(e)||(!onlyHi&&nwMed(e)))}),w=NW.weeks[wk]||{};
   var rel=off===0?"This week":off===1?"Next week":off===-1?"Last week":off>0?"In "+off+" weeks":(-off)+" weeks ago";
-  var h='<div class="nwnav"><button class="sm ghost" data-a="nw_wk" data-id="-1" aria-label="Previous week">◀</button><div class="wk"><small>'+rel+'</small>'+nwWeekLbl(wk)+'</div><button class="sm ghost" data-a="nw_wk" data-id="1" aria-label="Next week">▶</button>'+(off?'<button class="sm ghost" data-a="nw_wk" data-id="0">This week</button>':"")+'<span class="sp"></span>'+tabs("nw_imp",onlyHi?"high":"all",[["all","High + Medium"],["high","High only"]])+'</div>';
+  var h='<div class="nwnav"><button class="sm ghost" data-a="nw_wk" data-id="-1" aria-label="Previous week">◀</button><div class="wk"><small>'+rel+'</small>'+nwWeekLbl(wk)+'</div><button class="sm ghost" data-a="nw_wk" data-id="1" aria-label="Next week">▶</button>'+'<span class="sp"></span>'+tabs("nw_imp",onlyHi?"high":"all",[["all","High + Medium"],["high","High only"]])+'</div>';
+  h+='<div class="nwquick">'+[[-2,"2 weeks ago"],[-1,"Last week"],[0,"This week"],[1,"Next week"],[2,"In 2 weeks"]].map(function(q){var k=nwAddDays(cur,q[0]*7),E=ALL.filter(function(e){return nwWeek(e.time)===k}),nh=E.filter(nwHigh).length;return '<button class="'+(q[0]===off?"on":"")+'" data-a="nw_go" data-id="'+q[0]+'"><b>'+q[1]+'</b><span>'+nwWeekLbl(k)+'</span><i>'+(E.length?nh+" high · "+(E.length-nh)+" med":"nothing yet")+'</i></button>'}).join("")+'</div>';
   h+='<div class="nwleg"><span><span class="nwimp hi">HIGH</span> push 30 min before</span><span><span class="nwimp md">MED</span> no push</span><span>Times in Ljubljana time · \u25B2 / \u25BC actual above / below forecast</span></div>';
-  if(off===0){var nx=NW.events.filter(function(e){return nwHigh(e)&&e.time>now})[0];if(nx)h+='<div class="nwnext"><div><div class="k">Next high-impact</div><div class="t">'+esc(nx.title)+'</div><div class="w">'+nwDay(nx.time)+' · '+nwHM(nx.time)+(nx.forecast?' · forecast '+esc(nx.forecast):"")+'</div></div><div class="cd" id="nwcd" data-t="'+nx.time+'">in '+nwLeft(nx.time)+'</div></div>'}
+  if(off===0){var nx=ALL.filter(function(e){return nwHigh(e)&&e.time>now})[0];if(nx)h+='<div class="nwnext"><div><div class="k">Next high-impact</div><div class="t">'+esc(nx.title)+'</div><div class="w">'+nwDay(nx.time)+' · '+nwHM(nx.time)+(nx.forecast?' · forecast '+esc(nx.forecast):"")+'</div></div><div class="cd" id="nwcd" data-t="'+nx.time+'">in '+nwLeft(nx.time)+'</div></div>'}
   if(w.md)h+='<div class="nwsum">'+rvMd(w.md)+'</div>';
   if(w.recap)h+='<div class="nwsum">'+rvMd(w.recap)+'</div>';
   var days=[];for(var i=0;i<7;i++)days.push(nwAddDays(wk,i));
@@ -2209,6 +2221,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)nwSy
 var _nwAct=act;act=function(a,id){
   if(a==="nw_tab"){S.nwtab=id;save();nwRender();return}
   if(a==="nw_imp"){S.nwimp=id;save();nwRender();return}
+  if(a==="nw_go"){S.nwoff=+id||0;nwRender();return}
   if(a==="nw_wk"){var v=+id;S.nwoff=v===0?0:Math.max(-52,Math.min(12,(+S.nwoff||0)+v));nwRender();return}
   if(a==="nw_day"){var d=document.getElementById("nwd-"+id);if(d)d.scrollIntoView({behavior:"smooth",block:"start"});return}
   return _nwAct.apply(this,arguments)};
