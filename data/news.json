@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "tz": "Europe/Ljubljana",
+ "events": [
+  {
+   "id": "ff-d69e602e73",
+   "src": "ff",
+   "title": "Treasury Sec Bessent Speaks",
+   "country": "USD",
+   "impact": "Medium",
+   "time": 1796740200000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "ff-1d7f191feb",
+   "src": "ff",
+   "title": "Federal Funds Rate",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796842800000,
+   "forecast": "4.25%",
+   "previous": "4.00%"
+  },
+  {
+   "id": "ff-5f596d62bc",
+   "src": "ff",
+   "title": "FOMC Economic Projections",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796842800000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "ff-f8d7cb71ca",
+   "src": "ff",
+   "title": "FOMC Statement",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796842800000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "ff-1a9e0d0298",
+   "src": "ff",
+   "title": "FOMC Press Conference",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796844600000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "ff-0190e75aa5",
+   "src": "ff",
+   "title": "Core CPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796909400000,
+   "forecast": "0.2%",
+   "previous": "0.3%"
+  },
+  {
+   "id": "ff-603bc79e60",
+   "src": "ff",
+   "title": "Core CPI y/y",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796909400000,
+   "forecast": "2.9%",
+   "previous": "2.6%"
+  },
+  {
+   "id": "ff-21d74d5b5d",
+   "src": "ff",
+   "title": "CPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796909400000,
+   "forecast": "-0.1%",
+   "previous": "0.4%"
+  },
+  {
+   "id": "ff-5b8e97857b",
+   "src": "ff",
+   "title": "CPI y/y",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796909400000,
+   "forecast": "3.7%",
+   "previous": "3.7%"
+  },
+  {
+   "id": "ff-bf6a01548d",
+   "src": "ff",
+   "title": "FOMC Member Waller Speaks",
+   "country": "USD",
+   "impact": "Medium",
+   "time": 1797015600000,
+   "forecast": "",
+   "previous": ""
+  }
+ ],
+ "weeks": {},
+ "updated": 1797009059725
+}
