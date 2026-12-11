@@ -915,6 +915,53 @@ html.light .metric,html.light .jpie{background:rgba(0,0,0,.025)!important}
 .trade .th .tp{font-size:13px!important}
 .jtable td:first-child{font-size:12px}
 }
+
+/* ===== Premium look for Reviews and News ===== */
+.hero .hv small{font-size:30px}
+.nwhero .hv small{font-size:20px;margin-left:10px;color:var(--mut);font-weight:400}
+.rvhero .hl,.nwhero .hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rvWrap .jpanel>.hint{color:var(--mut)}
+.rvcard{margin-top:12px!important;overflow:hidden}
+.rvcard>summary{padding:18px 22px!important;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.rvk{border:none!important;border-radius:999px!important;padding:4px 11px!important;font-size:12px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;background:color-mix(in oklab,var(--g) 14%,transparent)!important;color:var(--g)!important}
+.rvt{font-size:17px!important;font-weight:600!important;letter-spacing:-.01em}
+.rvs{flex-basis:100%;font-size:13.5px!important;color:var(--mut)!important}
+.rvb{padding:4px 22px 22px!important;max-width:860px;font-size:15px;line-height:1.75}
+.rvb p{margin:12px 0 4px}
+.rvb ul{list-style:none;padding:0;margin:4px 0 8px}
+.rvb li{position:relative;padding:3px 0 3px 18px}
+.rvb li::before{content:"";position:absolute;left:2px;top:.85em;width:6px;height:6px;border-radius:50%;background:var(--g);opacity:.8}
+.nwnav .wk{font-size:20px!important;font-weight:300!important;letter-spacing:-.01em}
+.nwnav .wk small{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:500!important}
+.nwimp{text-transform:lowercase;letter-spacing:0!important;font-size:11.5px!important;font-weight:600!important;border:none!important;padding:4px 9px!important;border-radius:999px!important}
+.nwimp::first-letter{text-transform:uppercase}
+.nwimp.hi{background:color-mix(in oklab,var(--g) 16%,transparent)!important;color:var(--g)!important}
+.nwimp.md{background:color-mix(in oklab,var(--txt) 7%,transparent)!important;color:var(--mut)!important}
+.nwdh .tg{text-transform:lowercase;letter-spacing:0!important;font-size:11.5px!important;font-weight:600!important;border-radius:999px!important;padding:4px 10px!important}
+.nwdh .tg::first-letter{text-transform:uppercase}
+.nwstrip{gap:8px!important}
+.nwstrip button{border:none!important;border-radius:14px!important;padding:10px 2px!important}
+.nwstrip button b{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:500!important}
+.nwstrip button span{font-size:22px!important;font-weight:300!important}
+.nwdaycard{border-radius:16px!important;margin-top:14px!important}
+.nwdh{padding:16px 20px!important;border-bottom:none!important;background:none!important}
+.nwdh h4{font-weight:600!important;letter-spacing:-.01em!important}
+.nwev{border-left:none!important;padding:12px 20px!important;position:relative}
+.nwev.hi::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--g);box-shadow:0 0 12px var(--g)}
+.nwev .tm{font-size:17px;font-weight:300;font-feature-settings:"tnum" 1}
+.nwnext,.nwsum{border-radius:16px!important;border-left-width:1px!important}
+.nwnext .k,.nwsum h3{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+.nwnext .cd{font-weight:300}
+html:not(.light) .nwstrip button{background:rgba(255,255,255,.035)!important}
+html:not(.light) .nwstrip button.today{background:#fff!important;color:#000!important}
+html:not(.light) .nwstrip button.today b,html:not(.light) .nwstrip button.today span{color:#000!important}
+html:not(.light) .nwdaycard,html:not(.light) .nwnext,html:not(.light) .nwsum{background:rgba(255,255,255,.028)!important;border-color:rgba(255,255,255,.06)!important}
+html:not(.light) .nwdaycard.today{border-color:rgba(84,168,255,.45)!important;box-shadow:0 20px 40px -24px rgba(84,168,255,.35)!important}
+html:not(.light) .nwev{border-top-color:rgba(255,255,255,.05)!important}
+html.light .nwstrip button{background:rgba(0,0,0,.035)!important}
+html.light .nwstrip button.today{background:#0b0d12!important;color:#fff!important}
+html.light .nwstrip button.today b,html.light .nwstrip button.today span{color:#fff!important}
+@media(max-width:600px){.rvcard>summary{padding:14px 16px!important}.rvb{padding:2px 16px 16px!important;font-size:14px}.nwstrip{gap:4px!important}.nwstrip button span{font-size:18px!important}.nwdh{padding:12px 14px!important}.nwev{padding:10px 14px!important}.nwev .tm{font-size:15px}.nwhero .hv small{font-size:16px}}
 </style>
 </head>
 <body>
@@ -2128,6 +2175,19 @@ var _nwAct=act;act=function(a,id){
   return _nwAct.apply(this,arguments)};
 var _nwTrade=tradeHTML;tradeHTML=function(t){var h=_nwTrade.apply(this,arguments),ev=newsNear(t);if(!ev.length||h.indexOf('<span class="tl">')<0)return h;return h.replace('<span class="tl">','<span class="nwflag" title="Opened within 30 min of: '+esc(ev.map(function(e){return e.title+" "+nwHM(e.time)}).join(", "))+'">📰 '+esc(ev[0].title)+(ev.length>1?" +"+(ev.length-1):"")+'</span><span class="tl">')};
 S.nwoff=0;nwSync();if(S.page==="news")nwRender();
+
+/* ===== Premium look for Reviews and News: hero cards ===== */
+function rvHero(){var w=document.getElementById("rvWrap");if(!w||!RV.list||!RV.list.length)return;var o=w.querySelector(".hero");if(o)o.remove();
+  var r=RV.list.slice().sort(function(a,b){return (b.date||0)-(a.date||0)})[0],sm=r.summary||"",m=sm.match(/([+\-\u2212]?\d+(?:\.\d+)?)R\s*$/),big=m?m[1].replace("-","\u2212"):"",rest=m?sm.slice(0,m.index).replace(/[\s\u00b7]+$/,""):sm;
+  var kind={weekly:"Weekly",weekend:"Weekend",monthly:"Monthly"}[r.kind]||"Latest";
+  w.insertAdjacentHTML("afterbegin",'<div class="hero rvhero"><div class="hl">Latest review · '+esc(kind)+' · '+esc(r.title||"")+'</div>'+(big?'<div class="hv"><span class="hvn">'+esc(big)+'</span><small>R</small></div>':'')+'<div class="hs">'+esc(rest)+'</div><div class="hpad"></div></div>')}
+function nwHero(){var w=document.getElementById("nwWrap");if(!w||!NW.loaded)return;var o=w.querySelector(".hero");if(o)o.remove();
+  var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));var a=d.getTime(),b=a+7*864e5,now=Date.now();
+  var wk=(NW.events||[]).filter(function(e){return e.time>=a&&e.time<b}),hi=wk.filter(function(e){return /high/i.test(e.impact)}).length,md=wk.length-hi,nx=(NW.events||[]).filter(function(e){return e.time>now})[0];
+  w.insertAdjacentHTML("afterbegin",'<div class="hero nwhero"><div class="hl">This week</div><div class="hv"><span class="hvn">'+hi+'</span><small>high-impact</small></div><div class="hs"><b>'+md+'</b> medium · '+(nx?'next: <b>'+esc(nx.title)+'</b> · '+esc(nwFmt(nx.time,{weekday:"short"}))+' '+esc(nwHM(nx.time)):'no more news this week')+'</div><div class="hpad"></div></div>')}
+var _rvRP=rvRender;rvRender=function(){_rvRP.apply(this,arguments);rvHero()};
+var _nwRP=nwRender;nwRender=function(){_nwRP.apply(this,arguments);nwHero()};
+if(S.page==="reviews")rvHero();if(S.page==="news")nwHero();
 </script>
 </body>
 </html>
