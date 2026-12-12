@@ -1414,7 +1414,7 @@ function renderJournal(){
    +'<div class="jfstats"><span class="jchip"><i>Trades</i>'+L.length+'</span><span class="jchip"><i>Win rate</i>'+(fa.wr===null?"—":fa.wr+"%")+'</span><span class="jchip"><i>R</i><b class="'+sgn(fa.r)+'">'+(fa.n?fmtR(fa.r):"—")+'</b></span><span class="jchip"><i>USDT</i><b class="'+sgn(fa.u)+'">'+(fa.n?fmtU(fa.u):"—")+'</b></span></div>'
    +(S.jview==="gallery"?galleryHTML(L):L.length?monthGroups(L):'<p class="jempty">'+(all.length?"No trades match.":"No trades yet. Tap + New trade to log your first one.")+'</p>');
 }
-var DP={id:"",y:0,m:0},JEXP="",JNEW="",enterT=0,JSYNC=false,JW="",rvT=0,jshotFor=null,PRESET_TAGS=["Early entry","Late entry","Moved stop","FOMO","Oversized","No plan","Exited early","Held too long"];
+var DP={id:"",y:0,m:0},JEXP="",JNEW="",enterT=0,JSYNC=false,JW="",rvT=0,jshotFor=null,PRESET_TAGS=["Early entry","Late entry","Moved stop","FOMO","Oversized","No plan","Exited early","Held too long","Change of bias","Greedy","Poor SL placement","Revenge trading","Bad entry time","Lost in LTF noise"];
 function allTags(){var o={};PRESET_TAGS.forEach(function(x){o[x]=1});(S.journal||[]).forEach(function(t){(t.tags||[]).forEach(function(x){o[x]=1})});return Object.keys(o)}
 function jAddTag(id,v){v=(v||"").trim();if(!v)return;var t=jfind(id);if(!t)return;var canon=allTags().filter(function(x){return x.toLowerCase()===v.toLowerCase()})[0]||v;t.tags=t.tags||[];if(t.tags.indexOf(canon)<0)t.tags.push(canon);save();renderJournal()}
 function syncCal(){var R=S.jrange;if(!R||R.mode==="all"||!R.key)return;var p=R.key.split("-");JM={y:+p[0],m:+p[1]-1};if(R.mode==="week")JW=S.jw=R.key;if(R.mode==="month")S.jmo=R.key}
