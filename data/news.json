@@ -178,7 +178,7 @@
    "forecast": "90K",
    "previous": "144K",
    "actual": "-6K",
-   "note": "Big miss: jobs fell (−6K vs +90K expected), October revised down to 144K."
+   "note": "Big miss: jobs fell (\u22126K vs +90K expected), October revised down to 144K."
   },
   {
    "id": "c-unemployment-rate-20261204",
@@ -233,7 +233,7 @@
    "forecast": "4.25%",
    "previous": "4.00%",
    "actual": "4.25%",
-   "note": "In line: 25 bp hike to 4.00–4.25% as expected; projections point to two more hikes in 2027."
+   "note": "In line: 25 bp hike to 4.00\u20134.25% as expected; projections point to two more hikes in 2027."
   },
   {
    "id": "ff-5f596d62bc",
@@ -314,6 +314,17 @@
    "note": "In line (3.7% vs 3.7%), unchanged from last month."
   },
   {
+   "id": "c-unemployment-claims-20261210",
+   "src": "claude",
+   "title": "Unemployment Claims",
+   "country": "USD",
+   "impact": "High",
+   "time": 1796909400000,
+   "previous": "181K",
+   "forecast": "",
+   "actual": "193K"
+  },
+  {
    "id": "ff-bf6a01548d",
    "src": "ff",
    "title": "FOMC Member Waller Speaks",
@@ -330,8 +341,8 @@
    "country": "USD",
    "impact": "Medium",
    "time": 1797341400000,
-   "forecast": "",
-   "previous": ""
+   "forecast": "10.3",
+   "previous": "7.8"
   },
   {
    "id": "ff-f0507782e4",
@@ -400,8 +411,8 @@
    "country": "USD",
    "impact": "High",
    "time": 1797514200000,
-   "forecast": "",
-   "previous": ""
+   "forecast": "197K",
+   "previous": "193K"
   },
   {
    "id": "ff-b28946c55b",
@@ -462,17 +473,215 @@
    "time": 1798032600000,
    "forecast": "",
    "previous": "0.2%"
+  },
+  {
+   "id": "c-new-home-sales-20261223",
+   "src": "claude",
+   "title": "New Home Sales",
+   "country": "USD",
+   "impact": "Medium",
+   "time": 1798038000000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-unemployment-claims-20261224",
+   "src": "claude",
+   "title": "Unemployment Claims",
+   "country": "USD",
+   "impact": "High",
+   "time": 1798119000000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-fomc-meeting-minutes-20261230",
+   "src": "claude",
+   "title": "FOMC Meeting Minutes",
+   "country": "USD",
+   "impact": "High",
+   "time": 1798657200000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-unemployment-claims-20261231",
+   "src": "claude",
+   "title": "Unemployment Claims",
+   "country": "USD",
+   "impact": "High",
+   "time": 1798723800000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-ism-manufacturing-pmi-20270104",
+   "src": "claude",
+   "title": "ISM Manufacturing PMI",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799074800000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-jolts-job-openings-20270105",
+   "src": "claude",
+   "title": "JOLTS Job Openings",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799161200000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-adp-non-farm-employment-change-20270106",
+   "src": "claude",
+   "title": "ADP Non-Farm Employment Change",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799241300000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-ism-services-pmi-20270106",
+   "src": "claude",
+   "title": "ISM Services PMI",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799247600000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-unemployment-claims-20270107",
+   "src": "claude",
+   "title": "Unemployment Claims",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799328600000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-non-farm-employment-change-20270108",
+   "src": "claude",
+   "title": "Non-Farm Employment Change",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799415000000,
+   "previous": "-6K",
+   "forecast": ""
+  },
+  {
+   "id": "c-unemployment-rate-20270108",
+   "src": "claude",
+   "title": "Unemployment Rate",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799415000000,
+   "previous": "4.0%",
+   "forecast": ""
+  },
+  {
+   "id": "c-average-hourly-earnings-m-m-20270108",
+   "src": "claude",
+   "title": "Average Hourly Earnings m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799415000000,
+   "previous": "0.2%",
+   "forecast": ""
+  },
+  {
+   "id": "c-cpi-m-m-20270113",
+   "src": "claude",
+   "title": "CPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799847000000,
+   "previous": "-0.1%",
+   "forecast": ""
+  },
+  {
+   "id": "c-core-cpi-m-m-20270113",
+   "src": "claude",
+   "title": "Core CPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799847000000,
+   "previous": "0.2%",
+   "forecast": ""
+  },
+  {
+   "id": "c-ppi-m-m-20270114",
+   "src": "claude",
+   "title": "PPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799933400000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-core-ppi-m-m-20270114",
+   "src": "claude",
+   "title": "Core PPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799933400000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-unemployment-claims-20270114",
+   "src": "claude",
+   "title": "Unemployment Claims",
+   "country": "USD",
+   "impact": "High",
+   "time": 1799933400000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-retail-sales-m-m-20270115",
+   "src": "claude",
+   "title": "Retail Sales m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1800019800000,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "id": "c-core-retail-sales-m-m-20270115",
+   "src": "claude",
+   "title": "Core Retail Sales m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1800019800000,
+   "forecast": "",
+   "previous": ""
   }
  ],
  "weeks": {
   "2026-11-23": {
    "summary": "GDP beat, core PCE in line",
-   "recap": "**Recap, Nov 23 – 27**\n- **GDP** came in hot at 4.3% vs 3.5% expected.\n- **Core PCE** was in line at 0.3% m/m, but the yearly rate climbed to 3.3%.\n- Thanksgiving on Thursday: thin markets for the rest of the week."
+   "recap": "**Recap, Nov 23 \u2013 27**\n- **GDP** came in hot at 4.3% vs 3.5% expected.\n- **Core PCE** was in line at 0.3% m/m, but the yearly rate climbed to 3.3%.\n- Thanksgiving on Thursday: thin markets for the rest of the week."
   },
   "2026-11-30": {
-   "summary": "NFP big miss (−6K), ISM strong",
-   "recap": "**Recap, Nov 30 – Dec 4**\n- **NFP** was a big miss: −6K jobs vs +90K expected, while unemployment fell to 4.0%.\n- **ISM** manufacturing (55.4) and services (55.8) both stayed strong, and JOLTS beat.\n- **Claims** were very low at 181K."
+   "summary": "NFP big miss (\u22126K), ISM strong",
+   "recap": "**Recap, Nov 30 \u2013 Dec 4**\n- **NFP** was a big miss: \u22126K jobs vs +90K expected, while unemployment fell to 4.0%.\n- **ISM** manufacturing (55.4) and services (55.8) both stayed strong, and JOLTS beat.\n- **Claims** were very low at 181K."
+  },
+  "2026-12-07": {
+   "summary": "Fed hiked to 4.25%, CPI in line",
+   "recap": "**Recap, Dec 7 \u2013 13**\n- **Fed** hiked 25 bp to 4.25% as expected, and most members see 2\u20133 more hikes in 2027. Markets now price another hike in January.\n- **CPI** was in line: headline \u22120.1% m/m (cheaper energy), core 0.2%, core y/y up to 2.9%.\n- **Claims** rose to 193K from 181K."
+  },
+  "2026-12-14": {
+   "summary": "PPI Tue, retail sales Wed, claims Thu",
+   "md": "**\ud83d\uddd3 Week ahead, Dec 14 \u2013 20**\n- **Mon:** nothing big.\n- **Tue 14:30:** PPI (forecast \u22120.2%) and core PPI (0.2%), plus Empire State.\n- **Wed 14:30:** retail sales (forecast 0.0%) and core retail sales (\u22120.1%). Flash PMIs at 15:45.\n- **Thu 14:30:** jobless claims (197K) and Philly Fed.\n- **Fri 16:00:** final UoM sentiment, a quiet one.\n- **Plan:** no new entries from 14:00 to 15:00 on Tue and Wed. Busiest morning is Wednesday."
   }
  },
- "updated": 1797142128911
+ "updated": 1797184117595
 }
