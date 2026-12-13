@@ -24,6 +24,18 @@
    },
    "summary": "Live: 2 trades · 50% win rate · +2.65R",
    "md": "**📊 Week Dec 7 – 11: Friday review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 2 trades closed, 1W / 1L, **+2.65R**\n- **Average win +3.0R, average loss −0.35R.**\n- **Still open:** BTC short (Range Deviation, 3 partials taken, runner to 44,710) and LIT short (S/R flip, about +1.1R locked, runner to 1.75).\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.61R**\n\n**🏆 Best trade:** GOLD long, Trend Continuation, **+3.0R**. You held it for 8 days, didn't move the stop to breakeven too early and sat through the FOMC dump because the daily still looked good.\n**💀 Worst trade:** BTC short, Range Deviation, **−0.35R** on Mon. You got in early with no written plan, and it stopped out.\n\n**Mistakes (live):**\n- **Early entry ×1:** −0.35R\n- **No plan ×1:** −0.35R\n\n**Mistakes (backtest):**\n- **Early entry, No plan and FOMO, all on one trade:** −0.61R (SOL short)\n\n**Models:**\n- **Trend Continuation:** 1 trade, +3.0R ✅\n- **Range Deviation:** 1 trade, −0.35R ❌\n\n**📰 News trades:** none. The BTC short was opened 40 minutes after the FOMC press conference, just outside the 30-minute window.\n\n**⚠ Rule breaks:** 1 trade with no plan (BTC short, Mon). No weekend trades and no trades taken after 2 losses.\n\n**🎯 Focus for next week:** wait for the LTF trigger (MSB + retrace) before you enter. Early entry showed up three times this week (BTC Mon, LIT, SOL demo), and your LIT add on the 1h MSB was the cleanest entry of the week."
+  },
+  {
+   "id": "weekend-2026-12-13",
+   "kind": "weekend",
+   "date": 1797188212129,
+   "title": "Week of Dec 7 – 13 (Sunday)",
+   "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+   },
+   "summary": "Live: 4 trades · 75% win rate · +8.15R · weekend: no trades",
+   "md": "**📊 Week Dec 7 – 13: Sunday review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 4 trades, 3W / 1L, **+8.15R**\n- **Weekend:** no new trades\n- **Full week:** 4 trades, 75% win rate, **+8.15R**. The weekend didn't change anything. Friday's review showed +2.65R because the BTC and LIT shorts were still open. You closed them Saturday morning for +5.5R, after taking most of the profit on Friday, so they count in the week.\n- **Average win +2.83R, average loss −0.35R.**\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.61R**\n\n**🏆 Best trade:** LIT short, S/R flip, **+3.0R**. You only added after a real 1h trigger (MSB, retrace, SFP) and took partials at the levels you had planned.\n**💀 Worst trade:** BTC short, Range Deviation, **−0.35R** on Mon. You got in early with no plan and got lost in the LTF noise.\n\n**Mistakes (live):**\n- **Early entry ×2:** −0.35R (the LIT short was early too, but it still won)\n- **No plan ×1:** −0.35R\n- **Lost in LTF noise ×1:** −0.35R\n\n**Mistakes (backtest):** Early entry, No plan and FOMO, all on the SOL short, −0.61R.\n\n**Models:**\n- **Trend Continuation:** 1 trade, +3.0R ✅ (GOLD long)\n- **S/R flip:** 1 trade, +3.0R ✅ (LIT short)\n- **Range Deviation:** 2 trades, +2.15R ✅ (BTC short +2.5R, BTC short −0.35R)\n\n**📰 News trades:** none. The BTC short came 40 minutes after the FOMC press conference, just outside the 30-minute window.\n\n**⚠ Rule breaks:** 1 trade with no plan (BTC short, Mon). No weekend trades and no trades taken after 2 losses.\n\n**🎯 Focus for next week:** do it the way you did the GOLD, BTC and LIT trades: an HTF thesis first, an LTF trigger before you enter, and partials at planned levels. Your only loss this week was the one trade that skipped all three."
   }
  ]
 }
