@@ -178,7 +178,7 @@
    "forecast": "90K",
    "previous": "144K",
    "actual": "-6K",
-   "note": "Big miss: jobs fell (\u22126K vs +90K expected), October revised down to 144K."
+   "note": "Big miss: jobs fell (−6K vs +90K expected), October revised down to 144K."
   },
   {
    "id": "c-unemployment-rate-20261204",
@@ -233,7 +233,7 @@
    "forecast": "4.25%",
    "previous": "4.00%",
    "actual": "4.25%",
-   "note": "In line: 25 bp hike to 4.00\u20134.25% as expected; projections point to two more hikes in 2027."
+   "note": "In line: 25 bp hike to 4.00–4.25% as expected; projections point to two more hikes in 2027."
   },
   {
    "id": "ff-5f596d62bc",
@@ -324,26 +324,6 @@
    "previous": ""
   },
   {
-   "id": "c-ppi-m-m-20261215",
-   "src": "claude",
-   "title": "PPI m/m",
-   "country": "USD",
-   "impact": "High",
-   "time": 1797341400000,
-   "forecast": "",
-   "previous": "0.3%"
-  },
-  {
-   "id": "c-core-ppi-m-m-20261215",
-   "src": "claude",
-   "title": "Core PPI m/m",
-   "country": "USD",
-   "impact": "High",
-   "time": 1797341400000,
-   "forecast": "",
-   "previous": ""
-  },
-  {
    "id": "c-empire-state-manufacturing-ind-20261215",
    "src": "claude",
    "title": "Empire State Manufacturing Index",
@@ -354,24 +334,44 @@
    "previous": ""
   },
   {
-   "id": "c-retail-sales-m-m-20261216",
-   "src": "claude",
-   "title": "Retail Sales m/m",
+   "id": "ff-f0507782e4",
+   "src": "ff",
+   "title": "Core PPI m/m",
    "country": "USD",
    "impact": "High",
-   "time": 1797427800000,
-   "forecast": "",
-   "previous": "0.2%"
+   "time": 1797341400000,
+   "forecast": "0.2%",
+   "previous": "0.3%"
   },
   {
-   "id": "c-core-retail-sales-m-m-20261216",
-   "src": "claude",
+   "id": "ff-5feba8e82d",
+   "src": "ff",
+   "title": "PPI m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1797341400000,
+   "forecast": "-0.2%",
+   "previous": "0.3%"
+  },
+  {
+   "id": "ff-5d8dd12ef1",
+   "src": "ff",
    "title": "Core Retail Sales m/m",
    "country": "USD",
    "impact": "High",
    "time": 1797427800000,
-   "forecast": "",
-   "previous": ""
+   "forecast": "-0.1%",
+   "previous": "0.6%"
+  },
+  {
+   "id": "ff-8686388aee",
+   "src": "ff",
+   "title": "Retail Sales m/m",
+   "country": "USD",
+   "impact": "High",
+   "time": 1797427800000,
+   "forecast": "0.0%",
+   "previous": "0.2%"
   },
   {
    "id": "c-flash-manufacturing-pmi-20261216",
@@ -404,24 +404,34 @@
    "previous": ""
   },
   {
-   "id": "c-philly-fed-manufacturing-index-20261217",
-   "src": "claude",
+   "id": "ff-b28946c55b",
+   "src": "ff",
    "title": "Philly Fed Manufacturing Index",
    "country": "USD",
    "impact": "Medium",
    "time": 1797514200000,
-   "forecast": "",
-   "previous": ""
+   "forecast": "11.8",
+   "previous": "6.3"
   },
   {
-   "id": "c-revised-uom-consumer-sentiment-20261218",
-   "src": "claude",
+   "id": "ff-2b3f0996e7",
+   "src": "ff",
    "title": "Revised UoM Consumer Sentiment",
    "country": "USD",
    "impact": "Medium",
    "time": 1797606000000,
-   "forecast": "",
+   "forecast": "55.8",
    "previous": "55.7"
+  },
+  {
+   "id": "ff-21acc0667a",
+   "src": "ff",
+   "title": "Revised UoM Inflation Expectations",
+   "country": "USD",
+   "impact": "Medium",
+   "time": 1797606000000,
+   "forecast": "",
+   "previous": "3.5%"
   },
   {
    "id": "c-core-pce-price-index-m-m-20261223",
@@ -457,12 +467,12 @@
  "weeks": {
   "2026-11-23": {
    "summary": "GDP beat, core PCE in line",
-   "recap": "**Recap, Nov 23 \u2013 27**\n- **GDP** came in hot at 4.3% vs 3.5% expected.\n- **Core PCE** was in line at 0.3% m/m, but the yearly rate climbed to 3.3%.\n- Thanksgiving on Thursday: thin markets for the rest of the week."
+   "recap": "**Recap, Nov 23 – 27**\n- **GDP** came in hot at 4.3% vs 3.5% expected.\n- **Core PCE** was in line at 0.3% m/m, but the yearly rate climbed to 3.3%.\n- Thanksgiving on Thursday: thin markets for the rest of the week."
   },
   "2026-11-30": {
-   "summary": "NFP big miss (\u22126K), ISM strong",
-   "recap": "**Recap, Nov 30 \u2013 Dec 4**\n- **NFP** was a big miss: \u22126K jobs vs +90K expected, while unemployment fell to 4.0%.\n- **ISM** manufacturing (55.4) and services (55.8) both stayed strong, and JOLTS beat.\n- **Claims** were very low at 181K."
+   "summary": "NFP big miss (−6K), ISM strong",
+   "recap": "**Recap, Nov 30 – Dec 4**\n- **NFP** was a big miss: −6K jobs vs +90K expected, while unemployment fell to 4.0%.\n- **ISM** manufacturing (55.4) and services (55.8) both stayed strong, and JOLTS beat.\n- **Claims** were very low at 181K."
   }
  },
- "updated": 1797021970681
+ "updated": 1797142128911
 }
