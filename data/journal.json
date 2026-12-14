@@ -1485,7 +1485,7 @@
           {
             "id": "lits1214n4",
             "ts": "14/12/2026, 15:52",
-            "t": "Plan: SL above the highs (~2.18). TP ~1.7534 (REQLs). If the 1h closes bad (back above the VAH / no rejection) close early. Best case the 4h closes as an SFP.",
+            "t": "Plan: SL above the highs (~2.18). TP ~1.7534 (REQLs). If the 1h closes bad (back above the VAH / no rejection) close early. Best case the 4h closes as an SFP. Tight stop on purpose: if price breaks out of this small range up, it likely takes the REQHs (~2.265) anyway, so invalidation sits above the highs and R:R is better. If the 4h closes strong above the range, look for a long on the retest.",
             "imgs": []
           },
           {
