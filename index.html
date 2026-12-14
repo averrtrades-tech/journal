@@ -816,6 +816,8 @@ body[data-page=backtest] #tbNew,body[data-page=data] #tbNew,body[data-page=news]
 #tabs .tab{padding:7px 6px;letter-spacing:.02em}
 .nwquick{gap:4px}.nwquick button{padding:7px 4px;align-items:center;text-align:center}.nwquick button b{font-size:9px;letter-spacing:.04em}.nwquick button span{font-size:11px;white-space:normal;line-height:1.25}.nwquick button i{display:none}
 }
+/* News on phone, simpler (Dec 14): one week label with arrows; no week chips, push legend or Week ahead card */
+@media(max-width:600px){.nwquick,.nwleg,.nwsum.nwahead{display:none!important}}
 /* discipline (Dec 2026) */
 .cclean{fill:none;stroke:var(--txt);stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round;opacity:.7}
 .jdisc{margin-bottom:14px}
@@ -2197,7 +2199,7 @@ function nwCalHTML(now){
   h+='<div class="nwquick">'+[[-2,"2 weeks ago"],[-1,"Last week"],[0,"This week"],[1,"Next week"],[2,"In 2 weeks"]].map(function(q){var k=nwAddDays(cur,q[0]*7),E=ALL.filter(function(e){return nwWeek(e.time)===k}),nh=E.filter(nwHigh).length;return '<button class="'+(q[0]===off?"on":"")+'" data-a="nw_go" data-id="'+q[0]+'"><b>'+q[1]+'</b><span>'+nwWeekLbl(k)+'</span><i>'+(E.length?nh+" high · "+(E.length-nh)+" med":"nothing yet")+'</i></button>'}).join("")+'</div>';
   h+='<div class="nwleg"><span><span class="nwimp hi">HIGH</span> push 30 min before</span><span><span class="nwimp md">MED</span> no push</span><span>Times in Ljubljana time · \u25B2 / \u25BC actual above / below forecast</span></div>';
   if(off===0){var nx=ALL.filter(function(e){return nwHigh(e)&&e.time>now})[0];if(nx)h+='<div class="nwnext"><div><div class="k">Next high-impact</div><div class="t">'+esc(nx.title)+'</div><div class="w">'+nwDay(nx.time)+' · '+nwHM(nx.time)+(nx.forecast?' · forecast '+esc(nx.forecast):"")+'</div></div><div class="cd" id="nwcd" data-t="'+nx.time+'">in '+nwLeft(nx.time)+'</div></div>'}
-  if(w.md)h+='<div class="nwsum">'+rvMd(w.md)+'</div>';
+  if(w.md)h+='<div class="nwsum nwahead">'+rvMd(w.md)+'</div>';
   if(w.recap)h+='<div class="nwsum">'+rvMd(w.recap)+'</div>';
   var days=[];for(var i=0;i<7;i++)days.push(nwAddDays(wk,i));
   var by={};L.forEach(function(e){(by[nwYMD(e.time)]=by[nwYMD(e.time)]||[]).push(e)});
