@@ -401,6 +401,10 @@ header{border-bottom:none;padding-bottom:0;margin-bottom:4px}
 .gimgs .none{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px}
 .gcap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .gcap .tp{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:13px}
+.gimgs{container-type:inline-size}
+.gimgs.one{grid-template-columns:1fr}
+.gimgs.one figure{aspect-ratio:32/10;height:calc((100cqw - 8px) * 5 / 16)}
+.gfoot{flex:1 0 100%;display:flex;align-items:center;gap:8px}
 .jwk{font-size:13px;min-width:190px;text-align:center}
 .jsum{margin:0 0 6px;font-family:var(--mono);font-weight:700}
 .jrv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
@@ -1372,7 +1376,7 @@ function galleryHTML(L){
   if(!T.length)return '<p class="jempty">Add entry or exit screenshots to your trades (List view) to see them here.</p>';
   return '<div class="gal">'+T.map(function(t){var s=t.shots||{},c=S.coins.filter(function(x){return x.sym===t.sym})[0];
     function im(slot,label){return s[slot]?'<figure><img src="'+s[slot]+'" alt="" data-a="j_shotzoom" data-id="'+t.id+'" data-n="'+slot+'"><figcaption>'+label+'</figcaption></figure>':'<figure class="none"><span>No '+label.toLowerCase()+'</span></figure>'}
-    return '<div class="gtile"><div class="gimgs">'+im("entry","Entry")+im("exit","Exit")+'</div><div class="gcap"><div class="logo">'+(c?logoHTML(c):esc(t.sym.slice(0,3)))+'</div><b>'+esc(t.sym)+'</b>'+chipsHTML(t)+'<span class="tl">'+fmtD(t.date)+'</span>'+resBadge(t)+'</div></div>'}).join("")+'</div>';
+    var one=!s.entry!==!s.exit;return '<div class="gtile"><div class="gimgs'+(one?' one':'')+'">'+(one?im(s.entry?"entry":"exit",s.entry?"Entry":"Exit"):im("entry","Entry")+im("exit","Exit"))+'</div><div class="gcap"><div class="logo">'+(c?logoHTML(c):esc(t.sym.slice(0,3)))+'</div><b>'+esc(t.sym)+'</b>'+chipsHTML(t)+'<div class="gfoot"><span class="tl">'+fmtD(t.date)+'</span>'+resBadge(t)+'</div></div></div>'}).join("")+'</div>';
 }
 function isDone(t){return t.result!=="Still open"}
 function inR(t,R){R=R||{mode:"all"};if(R.mode==="all")return true;if(R.mode==="week")return ymd(wkStart(t.date))===R.key;var d=new Date(t.date);return d.getFullYear()+"-"+pad2(d.getMonth()+1)===R.key}
