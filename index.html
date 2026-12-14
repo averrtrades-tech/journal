@@ -438,7 +438,6 @@ header{border-bottom:none;padding-bottom:0;margin-bottom:4px}
 @keyframes flashNew{0%{box-shadow:0 0 0 2px var(--g);background:color-mix(in oklab,var(--g) 24%,var(--card))}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .enter .jpanel,.enter .metric,.enter .tools,.enter .coin,.enter .trade{animation:fadeUp .45s ease both}
-.enter .metric:nth-child(2){animation-delay:.05s}.enter .metric:nth-child(3){animation-delay:.1s}.enter .metric:nth-child(4){animation-delay:.15s}
 @media(prefers-reduced-motion:reduce){.enter *,.trade.new{animation:none!important}}
 #jbar{position:fixed;left:0;right:0;top:0;z-index:40;display:none;padding:8px 20px 8px 28px;background:color-mix(in oklab,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
 #jbar.on{display:block}
@@ -1001,6 +1000,24 @@ html.light .nwstrip button.today b,html.light .nwstrip button.today span{color:#
   #topbar{-webkit-app-region:drag;app-region:drag;min-height:max(env(titlebar-area-height,33px),48px);padding-top:6px!important;padding-bottom:6px!important;padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 14px)!important}
   #topbar button,#topbar a,#topbar input,#topbar select,#topbar nav,#topbar .tlogo{-webkit-app-region:no-drag;app-region:no-drag}
 }
+/* ===== Motion (Dec 2026): short entrance animations that play when a page opens (never on the 2-min refresh).
+   --moe = time already passed since the page opened, so a re-render mid-animation continues instead of restarting. ===== */
+@keyframes mUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes mFade{from{opacity:0}}
+@keyframes mDraw{from{clip-path:inset(-20% 100% -20% -20%)}to{clip-path:inset(-20% -20% -20% -20%)}}
+@keyframes mFill{from{background-color:transparent;border-color:transparent;transform:scale(.9)}}
+@keyframes mRing{from{stroke-dasharray:0 300}}
+@keyframes mGlow{0%{box-shadow:0 0 0 1px rgba(84,168,255,0),0 0 0 0 rgba(84,168,255,0)}18%{box-shadow:0 0 0 1px rgba(84,168,255,.95),0 0 30px 4px rgba(84,168,255,.5)}100%{box-shadow:0 0 0 1px rgba(84,168,255,0),0 0 26px 2px rgba(84,168,255,0)}}
+.hero{animation:none}
+.enter .jpanel,.enter .metric,.enter .tools,.enter .coin,.enter .hero{animation:mUp .42s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 40ms - var(--moe,0ms))}
+.enter .trade,.enter .btt,.enter .rvcard,.enter .nwdaycard,.enter .gal>*{animation:mUp .42s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 35ms + 60ms - var(--moe,0ms))}
+.enter .chartsvg .cline,.enter .chartsvg .carea,.enter .chartsvg .cclean,.enter .chartsvg .cdd,.enter .hero svg{animation:mDraw .5s cubic-bezier(.35,.6,.25,1) backwards;animation-delay:calc(80ms - var(--moe,0ms))}
+.enter .chartsvg .cdot,.enter .chartsvg .cring,.enter .chartsvg .clab,.enter .chartsvg .cguide{animation:mFade .3s ease backwards;animation-delay:calc(380ms - var(--moe,0ms))}
+.enter .cal .cday.has,.enter .cal .cwk{animation:mFill .38s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 8ms + 100ms - var(--moe,0ms))}
+.enter .darc{animation:mRing .5s cubic-bezier(.3,.7,.2,1) backwards;animation-delay:calc(120ms - var(--moe,0ms))}
+.trade.mglow,.btt.mglow,.trade.mglow.crow{animation:mGlow 1.6s ease-out}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:ease}
+@media(prefers-reduced-motion:reduce){.enter *,.mglow,.hero{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -1808,7 +1825,7 @@ function act(a,id,nid){
   if(a==="fs"){S.fs=parseFloat(id)||1;applyView();save();return}
   if(a==="menu"){document.getElementById("side").classList.toggle("open");return}
   if(a==="newtrade"){var nw=document.getElementById("jnew");if(S.page!=="journal"){setPage("journal");nw.classList.add("open")}else nw.classList.toggle("open");tbNewLbl();if(nw.classList.contains("open")){nw.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var c=document.getElementById("jf-coin");if(c)c.focus({preventScroll:true})},300)}return}
-  if(a==="page"){closeOpen();setPage(id);return}
+  if(a==="page"){closeOpen();if(id===S.page){setPage(id);return}moSwap(function(){setPage(id)});return}
   if(a==="rv_kind"){S.rvkind=id;save();rvRender();return}
   if(a==="bt_freset"){S.btfilter={};save();btRender();return}
   if(a==="bt_zoom"){var zt=BT.trades.filter(function(x){return x.id===id})[0],zs=zt&&(zt.shots||{})[nid];if(zs){document.getElementById("lbimg").src=zs;document.getElementById("lb").classList.add("on")}return}
@@ -1976,7 +1993,7 @@ function btSync(){
   fetch("data/backtest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(r.status===404)return {trades:[]};if(!r.ok)throw 0;return r.json()}).then(function(d){
     var l=(d&&Array.isArray(d.trades)?d.trades:[]).filter(function(t){return t&&t.id&&typeof t.date==="number"}).map(function(t){var o={};for(var k in t)o[k]=t[k];o.type=o.type||"";o.model=o.model||"";o.tags=o.tags||[];o.result=o.result||"Still open";return o});
     BT.raw=l;l=btApply(l);
-    var before=JSON.stringify(BT.trades);BT.trades=l;BT.start=+d.startBalance||100000;BT.updated=d.updated||0;BT.loaded=true;
+    var before=JSON.stringify(BT.trades),bprev=BT.trades;if(typeof moGlow==="function"&&BT.loaded&&bprev&&bprev.length)moGlow(moChanged(bprev,l));BT.trades=l;BT.start=+d.startBalance||100000;BT.updated=d.updated||0;BT.loaded=true;
     if(S.page==="backtest"&&JSON.stringify(l)!==before)renderJournal();else if(S.page==="backtest")btRender();
   }).catch(function(){BT.loaded=true;if(S.page==="backtest")btRender()}).then(function(){BT.busy=false});
 }
@@ -2037,8 +2054,8 @@ function repoSync(){
     var byId={};inc.forEach(function(t){if(t&&t.id)byId[t.id]=t});
     var out=[];(S.journal||[]).forEach(function(t){if(byId[t.id]){out.push(byId[t.id]);delete byId[t.id]}else if(!prev[t.id])out.push(t)});
     Object.keys(byId).forEach(function(id){out.push(byId[id])});
-    S.journal=out;S.repoIds=inc.map(function(t){return t.id});migrate();
-    if(JSON.stringify(S.journal)!==before){save();renderJournal()}else save();
+    var bj=JSON.parse(before||"[]");S.journal=out;S.repoIds=inc.map(function(t){return t.id});migrate();
+    if(JSON.stringify(S.journal)!==before){if(typeof moGlow==="function"&&bj.length)moGlow(moChanged(bj,S.journal));save();renderJournal()}else save();
   }).catch(function(){}).then(function(){repoBusy=false});
 }
 setInterval(repoSync,120000);
@@ -2242,6 +2259,61 @@ function nwHero(){var w=document.getElementById("nwWrap");if(!w||!NW.loaded)retu
 var _rvRP=rvRender;rvRender=function(){_rvRP.apply(this,arguments);rvHero()};
 var _nwRP=nwRender;nwRender=function(){_nwRP.apply(this,arguments);nwHero()};
 if(S.page==="reviews")rvHero();if(S.page==="news")nwHero();
+/* ===== Motion (Dec 2026): page-open animations, count-ups, glow on synced trades, crossfade between pages, press feedback.
+   Everything is skipped when the device asks for reduced motion. ===== */
+var MO={t0:performance.now(),glow:{},rm:window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false},gT:0};
+function moRM(){return !!MO.rm.matches}
+function moIn(){var w=document.querySelector(".wrap");return !!(w&&w.classList.contains("enter"))&&!moRM()}
+var _moPE=playEnter;playEnter=function(){MO.t0=performance.now();MO.fresh=true;var w=document.querySelector(".wrap");if(w)w.style.setProperty("--moe","0ms");_moPE();clearTimeout(enterT);enterT=setTimeout(function(){if(w)w.classList.remove("enter")},1000)};
+(function(){var w=document.querySelector(".wrap");if(w&&w.classList.contains("enter")){clearTimeout(enterT);enterT=setTimeout(function(){w.classList.remove("enter")},1000)}})();
+/* the old count-up would fight the page-open count-up, so it only runs outside the opening moment */
+var _moAN=animNum;animNum=function(el,txt){if(moIn()){el.textContent=txt;return}return _moAN(el,txt)};
+var MO_RX=/^([+\-−]?)(\$?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(%|R)?$/;
+function moCount(el){
+  var txt=(el.textContent||"").trim(),m=MO_RX.exec(txt);if(!m)return;
+  var com=m[3].indexOf(",")>=0,dec=m[4]?m[4].length-1:0,to=parseFloat(m[3].replace(/,/g,"")+(m[4]||""));if(!(to>0))return;
+  var fmt=function(v){return m[1]+m[2]+(com?v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec))+(m[5]||"")};
+  var t0=MO.t0+80,dur=520;
+  function step(t){if(!el.isConnected)return;var k=Math.max(0,Math.min(1,(t-t0)/dur));if(k<1){el.textContent=fmt(to*(1-Math.pow(1-k,3)));requestAnimationFrame(step)}else el.textContent=txt}
+  if(performance.now()-t0<dur){el.textContent=fmt(0);requestAnimationFrame(step)}
+}
+var MO_NUM=".hvn,.metric strong,.dnum,.pt1,.jchip b,.qsv";
+var MO_STAG=[".jpanel",".metric",".trade",".btt",".rvcard",".nwdaycard",".gal>*"];
+function moVis(el){return el.getClientRects().length>0}
+function moAfter(){
+  if(moIn()){
+    var w=document.querySelector(".wrap");
+    if(MO.fresh){MO.fresh=false;MO.t0=performance.now();clearTimeout(enterT);enterT=setTimeout(function(){w.classList.remove("enter")},1000)} /* start the clock once the page is drawn */w.style.setProperty("--moe",Math.max(0,performance.now()-MO.t0).toFixed(0)+"ms");
+    MO_STAG.forEach(function(sel){var i=0;[].forEach.call(w.querySelectorAll(sel),function(el){if(!moVis(el))return;var r=el.getBoundingClientRect();el.style.setProperty("--i",r.top>innerHeight?8:Math.min(i++,8))})});
+    var c=0;[].forEach.call(w.querySelectorAll(".cal>*"),function(el){if(el.classList.contains("cday")||el.classList.contains("cwk"))el.style.setProperty("--i",c);c++});
+    [].forEach.call(w.querySelectorAll(MO_NUM),function(el){if(moVis(el))moCount(el)});
+  }
+  moGlowApply();
+}
+/* glow: trades that changed in the last sync light up once, the next time they are on screen */
+function moGlow(ids){if(!ids||!ids.length||ids.length>6)return;ids.forEach(function(id){MO.glow[id]=1})}
+function moGlowApply(){
+  var ids=Object.keys(MO.glow);if(!ids.length||moRM()){if(moRM())MO.glow={};return}
+  if(moIn()){clearTimeout(MO.gT);MO.gT=setTimeout(moGlowApply,1050);return}
+  ids.forEach(function(id){var els=[].filter.call(document.querySelectorAll('[data-tid="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]'),moVis);if(!els.length)return;delete MO.glow[id];
+    els.forEach(function(el){el.classList.remove("mglow");void el.offsetWidth;el.classList.add("mglow");setTimeout(function(){el.classList.remove("mglow")},1700)})});
+}
+function moChanged(before,after){var o={},ch=[];(before||[]).forEach(function(t){if(t&&t.id)o[t.id]=JSON.stringify(t)});(after||[]).forEach(function(t){if(t&&t.id&&o[t.id]!==JSON.stringify(t))ch.push(t.id)});return ch}
+var _moRJ=renderJournal;renderJournal=function(){var r=_moRJ.apply(this,arguments);moAfter();return r};
+var _moBR=btRender;btRender=function(){var r=_moBR.apply(this,arguments);moAfter();return r};
+var _moRV=rvRender;rvRender=function(){var r=_moRV.apply(this,arguments);moAfter();return r};
+var _moNW=nwRender;nwRender=function(){var r=_moNW.apply(this,arguments);moAfter();return r};
+/* crossfade between pages (browsers without View Transitions just switch) */
+function moSwap(fn){if(moRM()||!document.startViewTransition){fn();return}try{document.startViewTransition(fn)}catch(e){fn()}}
+/* press feedback on touch screens */
+var MO_PRESS="button,.tab,.side-item,.trade.crow,.btt>summary,.rvcard>summary,.cday.has,.cwk,.metric";
+document.addEventListener("pointerdown",function(e){
+  if(e.pointerType!=="touch"||moRM()||!e.target.closest)return;var el=e.target.closest(MO_PRESS);if(!el||el.disabled||!el.animate)return;
+  var big=!el.matches("button,.tab,.side-item"),a=el.animate([{scale:"1"},{scale:big?".985":".94"}],{duration:110,easing:"ease-out",fill:"forwards"});
+  var up=function(){removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true);try{a.reverse();a.onfinish=function(){a.cancel()}}catch(x){a.cancel()}};
+  addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true);
+},{passive:true});
+moAfter();
 </script>
 <script>
 /* Installable app: register the service worker (it never caches trade data). */
