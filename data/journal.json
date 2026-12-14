@@ -1498,7 +1498,7 @@
             "id": "lits1214n6",
             "ts": "14/12/2026, 16:10",
             "imgs": [],
-            "t": "Update (16:10): the 1h closed but not as bearish as I wanted, and the next hourly candle pumped, so I'm in drawdown. If I had waited for the 1h close I wouldn't have entered; I'd have waited for the 4h close to see if it SFPs. Why I went early: clear invalidation, and waiting for the breakdown might have meant no retest or half the R:R. Mistakes: Early entry + FOMO."
+            "t": "Update (16:10): the 1h closed but not as bearish as I wanted, and the next hourly candle pumped, so I'm in drawdown. If I had waited for the 1h close I wouldn't have entered; I'd have waited for the 4h close to see if it SFPs. Why I went early: clear invalidation, and waiting for the breakdown might have meant no retest or half the R:R. Mistake: Early entry (FOMO removed: entered on plan, not chasing)."
           },
           {
             "id": "lits1214n7",
@@ -1529,7 +1529,6 @@
         ],
         "tags": [
           "Early entry",
-          "FOMO",
           "Change of bias"
         ],
         "shots": {
