@@ -1642,6 +1642,12 @@
             "imgs": []
           },
           {
+            "id": "btcl1215n10",
+            "ts": "15/12/2026, 16:00",
+            "t": "Invalidation: if a 4h or 12h candle closes below 43k, I close early instead of waiting for the full SL. LIT eval runner: I know it's the opposite bet, but LIT is weak and most of the profit is already banked, so it doesn't matter if it runs or not.",
+            "imgs": []
+          },
+          {
             "id": "btcl1215n8",
             "ts": "15/12/2026, 15:55",
             "t": "Watch: Retail Sales Wed 16 Dec 14:30 and Unemployment Claims Thu 17 Dec 14:30 (Ljubljana). Triple witching Fri 18 Dec. The LIT short eval runner (lits1214) is still open and is the opposite bet to this long.",
