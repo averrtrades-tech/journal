@@ -2472,7 +2472,8 @@ var OT=(function(){
       var cross=function(x){return up?x.c>lv:x.c<lv},br=-1;for(var i=C.length-1;i>=1;i--){if(cross(C[i])&&!cross(C[i-1])){br=i;break}}
       var p=priceOf(nm),need=nm+" "+(p?fp(p,dp(p)):"")+" · needs a "+tfn+" close "+(up?"above ":"below ")+fl(lv);
       if(br<0||C[br].t+TFMS[r.tf]<=since-864e5*2){o.d=need;return o}
-      for(var k=br+1;k<C.length;k++){if(!cross(C[k])){o.d=need+" (last break at "+hm(C[br].t+TFMS[r.tf])+" failed)";return o}
+      for(var k0=br+1;k0<C.length;k0++)if(!cross(C[k0])){o.d=need+" (last break at "+hm(C[br].t+TFMS[r.tf])+" failed)";return o}
+      for(var k=br+1;k<C.length;k++){
         if(up?C[k].l<=lv*1.003:C[k].h>=lv*.997){o.st="hit";o.tag="Hit";o.d="broke at "+hm(C[br].t+TFMS[r.tf])+", retest held at "+hm(C[k].t+TFMS[r.tf]);return o}}
       o.st="part";o.tag="1 of 2";o.d=tfn+" closed "+(up?"above":"below")+" "+fl(lv)+" · waiting for the retest";return o}
     if(r.type==="sfp"){
