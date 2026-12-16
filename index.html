@@ -1049,7 +1049,12 @@ html.light .otc{background:#fff;border:1px solid rgba(31,111,214,.14);box-shadow
 .ottf button{font:500 11.5px Inter,sans-serif;color:var(--mut);background:none;border:0;padding:3px 10px;border-radius:999px;cursor:pointer}
 .ottf button.on{background:var(--txt);color:var(--bg)}
 .otcv{position:relative;height:300px}
-.otbox{position:absolute;pointer-events:none;z-index:2}
+.otbox{position:absolute;pointer-events:none}
+.otpos{position:absolute;z-index:3;cursor:grab;touch-action:none}.otpos.drag{cursor:grabbing}
+.otpl{position:absolute;inset:0;pointer-events:none}.otpl b{position:absolute;left:0;right:0;height:0}
+.oth{position:absolute;top:0;bottom:0;width:10px;cursor:ew-resize}.oth.l{left:-5px}.oth.r{right:-5px}
+.oth:after{content:"";position:absolute;left:3px;top:50%;width:4px;height:22px;margin-top:-11px;border-radius:2px;background:var(--txt);opacity:.0;transition:opacity .15s}
+.otpos:hover .oth:after,.otpos.drag .oth:after{opacity:.75}.otpos.cutr .oth.r{right:0}.otpos.cutl .oth.l{left:0}
 .otbox.rw{background:linear-gradient(0deg,rgba(84,168,255,.04),rgba(84,168,255,.2))}
 .otbox.rk{background:repeating-linear-gradient(135deg,rgba(143,152,166,.14) 0 1px,transparent 1px 6px),rgba(143,152,166,.07)}
 .otmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px}
@@ -2579,15 +2584,33 @@ var OT=(function(){
       var cs=ch.addCandlestickSeries({upColor:up,downColor:"rgba(0,0,0,0)",borderUpColor:up,borderDownColor:dn,wickUpColor:up,wickDownColor:dn,priceLineColor:up,
         autoscaleInfoProvider:function(orig){var r=orig();if(!r||!r.priceRange)return r;var v=[P.sl,P.entry].concat((P.tp||[]).slice(0,1));r.priceRange.minValue=Math.min.apply(null,[r.priceRange.minValue].concat(v));r.priceRange.maxValue=Math.max.apply(null,[r.priceRange.maxValue].concat(v));return r}});
       cs.setData(A.map(function(c){return {time:c.t/1000,open:c.o,high:c.h,low:c.l,close:c.c}}));
-      var pl=function(v,c,s,tt){cs.createPriceLine({price:+v,color:c,lineWidth:1,lineStyle:s,axisLabelVisible:true,title:tt})};
+      var PL=[],pl=function(v,c,s,tt){cs.createPriceLine({price:+v,color:c,lineWidth:1,lineStyle:s,lineVisible:false,axisLabelVisible:true,title:tt});PL.push({v:+v,c:c,s:s})};
       pl(P.entry,lt?"#22262e":"#e8edf5",0,"Entry");pl(P.sl,dn,0,"SL");ladder(t).forEach(function(x){if(!x.tp)pl(x.price,up,1,"P"+x.k.slice(8)+" "+x.pct+"% · "+fR(x.cum))});(P.tp||[]).forEach(function(v,i){pl(v,up,0,(P.tp.length>1?"TP"+(i+1):"TP"))});
       [fullExit(P)].filter(Boolean).forEach(function(r){pl(r.below!=null?r.below:r.above,mut,2,"Full exit")});
       var op=(+P.opened||+t.date)/1000,mk=A.filter(function(c){return c.t/1000<=op}).pop();
       if(mk)cs.setMarkers([{time:mk.t/1000,position:isL(t)?"belowBar":"aboveBar",color:lt?"#22262e":"#fff",shape:isL(t)?"arrowUp":"arrowDown",text:"Entry"}]);
-      var rw=document.createElement("div"),rk=document.createElement("div");rw.className="otbox rw";rk.className="otbox rk";el.appendChild(rw);el.appendChild(rk);
-      var box=function(){var x=ch.timeScale().timeToCoordinate(mk?mk.t/1000:op),w=el.clientWidth-ch.priceScale("right").width();if(x==null)x=0;x=Math.max(0,x);
-        var ye=cs.priceToCoordinate(P.entry),ys=cs.priceToCoordinate(P.sl),yt=cs.priceToCoordinate(tp||P.entry);if(ye==null||ys==null||yt==null)return;
-        [[rw,yt,ye],[rk,ye,ys]].forEach(function(b){var y1=Math.min(b[1],b[2]),y2=Math.max(b[1],b[2]);b[0].style.cssText="left:"+x+"px;width:"+Math.max(0,w-x)+"px;top:"+y1+"px;height:"+(y2-y1)+"px"})};
+      /* position box: like TradingView's long/short tool. Lines live inside the box; labels stay on the price scale.
+         Drag the box to move it in time, drag its left/right edge to resize. Saved per trade in this browser (S.otpos). */
+      var TF=TFMS[tf],t0=A[0].t,lg=function(ms){return (ms-t0)/TF},ms=function(L){return t0+Math.round(L)*TF};
+      var pos=el.appendChild(document.createElement("div"));pos.className="otpos";
+      pos.innerHTML='<div class="otbox rw"></div><div class="otbox rk"></div><div class="otpl"></div><i class="oth l"></i><i class="oth r"></i>';
+      var rw=pos.children[0],rk=pos.children[1],lines=pos.children[2];
+      lines.innerHTML=PL.map(function(l){return '<b style="border-top:1px '+(l.s===2?'dashed':l.s===1?'dotted':'solid')+' '+l.c+'"></b>'}).join("");
+      S.otpos=S.otpos||{};var st=function(){var d=S.otpos[id];var a0=mk?mk.t:op*1e3;return d&&d.a&&d.b>d.a?d:{a:a0,b:Math.max(A[A.length-1].t+5*TF,a0+20*TF)}};
+      var box=function(){var d=st(),ts=ch.timeScale(),x1=ts.logicalToCoordinate(lg(d.a)),x2=ts.logicalToCoordinate(lg(d.b)),w=el.clientWidth-ch.priceScale("right").width();
+        var ye=cs.priceToCoordinate(P.entry),ys=cs.priceToCoordinate(P.sl),yt=cs.priceToCoordinate(tp||P.entry);if(x1==null||x2==null||ye==null||ys==null||yt==null)return;
+        var L=Math.max(0,Math.min(x1,w)),R=Math.max(0,Math.min(x2,w)),top=Math.min(yt,ys),bot=Math.max(yt,ys);
+        pos.style.cssText="left:"+L+"px;width:"+Math.max(0,R-L)+"px;top:"+top+"px;height:"+(bot-top)+"px";pos.classList.toggle("cutl",x1<0);pos.classList.toggle("cutr",x2>w);
+        [[rw,yt,ye],[rk,ye,ys]].forEach(function(b){var y1=Math.min(b[1],b[2]),y2=Math.max(b[1],b[2]);b[0].style.cssText="left:0;right:0;top:"+(y1-top)+"px;height:"+(y2-y1)+"px"});
+        PL.forEach(function(l,i){var y=cs.priceToCoordinate(l.v),e=lines.children[i];if(e)e.style.cssText+=";top:"+(y==null?-9:y-top)+"px"})};
+      var drag=null;pos.addEventListener("pointerdown",function(e){var k=e.target.classList.contains("l")?"l":e.target.classList.contains("r")?"r":"m",d=st();
+        var ts=ch.timeScale(),w=el.clientWidth-ch.priceScale("right").width();if(k==="r"&&ts.logicalToCoordinate(lg(d.b))>w)d={a:d.a,b:ms(ts.coordinateToLogical(w))};if(k==="l"&&ts.logicalToCoordinate(lg(d.a))<0)d={a:ms(ts.coordinateToLogical(0)),b:d.b};
+        drag={k:k,x:e.clientX,a:d.a,b:d.b,L0:ts.coordinateToLogical(0)};pos.setPointerCapture(e.pointerId);pos.classList.add("drag");e.preventDefault();e.stopPropagation()});
+      pos.addEventListener("pointermove",function(e){if(!drag)return;var ts=ch.timeScale(),dl=ts.coordinateToLogical(e.clientX-drag.x)-drag.L0;if(dl==null||isNaN(dl))return;dl=Math.round(dl);
+        var a=drag.a,b=drag.b;if(drag.k==="m"){a+=dl*TF;b+=dl*TF}else if(drag.k==="l")a=Math.min(a+dl*TF,b-2*TF);else b=Math.max(b+dl*TF,a+2*TF);S.otpos[id]={a:a,b:b};box()});
+      var end=function(){if(!drag)return;drag=null;pos.classList.remove("drag");try{save()}catch(x){}};
+      pos.addEventListener("pointerup",end);pos.addEventListener("pointercancel",end);
+      pos.addEventListener("dblclick",function(){delete S.otpos[id];box();end()});
       ch.timeScale().subscribeVisibleLogicalRangeChange(function(){requestAnimationFrame(box)});
       ch.timeScale().setVisibleLogicalRange({from:Math.max(0,A.length-(el.clientWidth<500?60:110)),to:A.length+6});
       setTimeout(box,60);if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(box)}).observe(el);
