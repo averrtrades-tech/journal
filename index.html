@@ -2515,9 +2515,9 @@ var OT=(function(){
   function accts(t){var P=t.plan;return (P.accts&&P.accts.length?P.accts:[{name:"Position",risk:+P.risk||0}]).map(function(a){return {name:a.name,risk:+a.risk||0,entry:+a.entry||+P.entry,sl:+a.sl||+P.sl}})}
   function aR(t,a,p){var u=Math.abs(a.entry-a.sl);return u?(isL(t)?p-a.entry:a.entry-p)/u:0}
   function cardHTML(t){var P=t.plan,id=t.id,c=S.coins.filter(function(x){return x.sym===t.sym})[0],lg=c?logoHTML(c):esc(t.sym.slice(0,3)),tf=tfSel[id]||"60",d=dp(P.entry);
-    var ex=fullExit(P),LD=ladder(t),xl=ex?(ex.below!=null?+ex.below:+ex.above):null;
+    var ex=fullExit(P),xl=ex?(ex.below!=null?+ex.below:+ex.above):null;
     var lv=function(k,v,r,cls){return '<div class="otlv'+(cls?' '+cls:'')+'"><span>'+k+'</span><b>'+fp(v,d)+'</b><em>'+(r==null?'':fR(r).replace(".00",""))+'</em></div>'};
-    var levels=lv("Entry",P.entry,null,"en")+lv("Stop loss",P.sl,-1,"sl")+(LD.length?LD.map(function(x){return '<div class="otlv '+(x.tp?'tp':'pt')+'"><span>'+(x.tp?'Take profit':x.k)+' <i>'+(x.tp?'rest ':'')+x.pct+'%</i></span><b>'+fp(x.price,d)+'</b><em>'+fR(x.r).replace(".00","")+'</em></div><div class="otcum">'+(x.tp?'Total if TP hits':'Banked after this')+' <b>'+fR(x.cum)+'</b></div>'}).join(""):(P.tp||[]).map(function(v,i){return lv((P.tp.length>1?"TP"+(i+1):"Take profit"),v,rOf(t,v),"tp")}).join(""))+(xl!=null?lv("Full exit",xl,rOf(t,xl),"xl"):"");
+    var levels=lv("Entry",P.entry,null,"en")+lv("Stop loss",P.sl,-1,"sl")+(P.tp||[]).map(function(v,i){return lv((P.tp.length>1?"TP"+(i+1):"Take profit"),v,rOf(t,v),"tp")}).join("")+(xl!=null?lv("Full exit",xl,rOf(t,xl),"xl"):"");
     var acc=accts(t).map(function(a,i){return '<div class="otac"><div class="n"><b>'+esc(a.name)+'</b><span>$'+a.risk+' risk</span></div><div class="m"><div class="v" data-k="ar'+i+'">–</div><div class="sub" data-k="au'+i+'"></div></div></div>'}).join("");
     return '<section class="otc" data-ot="'+id+'"><div class="otmain"><div class="otleft">'
       +'<div class="otsym"><div class="logo">'+lg+'</div><div><h4>'+esc(t.sym)+'<span class="otpill'+(isL(t)?' long':'')+'">'+esc(t.dir||"Long")+'</span>'+(t.model?'<span class="otpill">'+esc(t.model)+'</span>':'')+'</h4><div class="otmeta">Opened '+fmtD(+P.opened||t.date)+' · logged 1R</div></div></div>'
@@ -2530,7 +2530,7 @@ var OT=(function(){
       +'<div data-k="lk"></div><div class="otft"><span data-k="up"></span><button class="sm ghost" data-otopen="'+id+'">Open in journal</button></div></section>'}
   function barHTML(t,p){var P=t.plan,tp=+(P.tp&&P.tp[0])||P.entry,L=isL(t),lo=L?P.sl:tp,hi=L?tp:P.sl,sp=hi-lo||1,pos=function(v){return Math.max(0,Math.min(100,(v-lo)/sp*100))},
       e=pos(P.entry),d=dp(P.entry),tpR=rOf(t,tp),h='';
-    var ex=fullExit(P),LD=ladder(t),xl=ex?(ex.below!=null?+ex.below:+ex.above):null;
+    var ex=fullExit(P),xl=ex?(ex.below!=null?+ex.below:+ex.above):null;
     h+='<div class="tr"><div class="rk" style="'+(L?'width:'+e+'%':'left:'+e+'%;right:0')+'"></div><div class="rw" style="'+(L?'left:'+e+'%':'left:0;right:auto;width:'+e+'%')+'"></div>';
     if(p!=null){var a=pos(p),inP=rOf(t,p)>=0;h+='<div class="fl'+(inP?' up':'')+'" style="left:'+Math.min(a,e)+'%;width:'+Math.abs(a-e)+'%"></div>'}h+='</div>';
     h+='<div class="mk" style="left:0"></div><div class="mk en" style="left:'+e+'%"></div><div class="mk" style="left:calc(100% - 1px)"></div>';
@@ -2556,7 +2556,7 @@ var OT=(function(){
         autoscaleInfoProvider:function(orig){var r=orig();if(!r||!r.priceRange)return r;var v=[P.sl,P.entry].concat((P.tp||[]).slice(0,1));r.priceRange.minValue=Math.min.apply(null,[r.priceRange.minValue].concat(v));r.priceRange.maxValue=Math.max.apply(null,[r.priceRange.maxValue].concat(v));return r}});
       cs.setData(A.map(function(c){return {time:c.t/1000,open:c.o,high:c.h,low:c.l,close:c.c}}));
       var pl=function(v,c,s,tt){cs.createPriceLine({price:+v,color:c,lineWidth:1,lineStyle:s,axisLabelVisible:true,title:tt})};
-      pl(P.entry,lt?"#22262e":"#e8edf5",0,"Entry");pl(P.sl,dn,0,"SL");var LD=ladder(t);if(LD.length)LD.forEach(function(x){pl(x.price,up,x.tp?0:1,(x.tp?"TP rest "+x.pct+"%":"P"+x.k.slice(8)+" "+x.pct+"%")+" · "+fR(x.cum)+(x.tp?" total":""))});else (P.tp||[]).forEach(function(v,i){pl(v,up,0,(P.tp.length>1?"TP"+(i+1):"TP"))});
+      pl(P.entry,lt?"#22262e":"#e8edf5",0,"Entry");pl(P.sl,dn,0,"SL");ladder(t).forEach(function(x){if(!x.tp)pl(x.price,up,1,"P"+x.k.slice(8)+" "+x.pct+"% · "+fR(x.cum))});(P.tp||[]).forEach(function(v,i){pl(v,up,0,(P.tp.length>1?"TP"+(i+1):"TP"))});
       [fullExit(P)].filter(Boolean).forEach(function(r){pl(r.below!=null?r.below:r.above,mut,2,"Full exit")});
       var op=(+P.opened||+t.date)/1000,mk=A.filter(function(c){return c.t/1000<=op}).pop();
       if(mk)cs.setMarkers([{time:mk.t/1000,position:isL(t)?"belowBar":"aboveBar",color:lt?"#22262e":"#fff",shape:isL(t)?"arrowUp":"arrowDown",text:"Entry"}]);
