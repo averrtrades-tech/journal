@@ -1103,6 +1103,19 @@ html.light .otbar .nw i{background:var(--upc);box-shadow:0 0 10px var(--upc)}
  .otlk{flex-wrap:wrap}.otlk .t{flex-basis:calc(100% - 10px)}.otlk .rr{text-align:left}
  .otft button{margin-left:0;width:100%}
 }
+.otmain{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;align-items:stretch}
+.otleft{display:flex;flex-direction:column;gap:16px;min-width:0}
+.otmain .otch{margin-top:0;display:flex;flex-direction:column}.otmain .otcv{flex:1;min-height:360px;height:auto}
+.otpx .k{color:var(--mut);font-size:12px}.otpx .v{font-size:40px;font-weight:200;letter-spacing:-.03em;line-height:1.1;font-feature-settings:"tnum" 1}.otpx .sub{color:var(--mut);font-size:12px}
+.otlvs{display:grid;gap:2px;border-radius:14px;background:rgba(127,140,160,.06);padding:6px 14px}
+.otlv{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:13px;border-top:1px solid rgba(127,140,160,.1)}.otlv:first-child{border-top:0}
+.otlv span{color:var(--mut);flex:1}.otlv b{font-weight:500;font-feature-settings:"tnum" 1}.otlv em{font-style:normal;color:var(--mut);font-size:11.5px;width:52px;text-align:right}
+.otlv.tp b{color:var(--upc)}.otlv.en b{color:var(--txt)}
+.otacs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.otac{border-radius:14px;background:rgba(127,140,160,.06);padding:12px 14px}
+.otac .n{display:flex;align-items:baseline;gap:6px;font-size:12.5px}.otac .n b{font-weight:600}.otac .n span{color:var(--mut);font-size:11.5px;margin-left:auto}
+.otac .v{font-size:26px;font-weight:200;letter-spacing:-.02em;margin-top:4px;font-feature-settings:"tnum" 1}.otac .sub{color:var(--mut);font-size:11.5px}
+@media(max-width:900px){.otmain{grid-template-columns:1fr}.otmain .otcv{min-height:240px}.otpx .v{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.otlive{animation:none}.otbar .nw{transition:none}}
 </style>
 </head>
@@ -2493,11 +2506,19 @@ var OT=(function(){
   /* --- html --- */
   function rowsHTML(t,list,exit){return (list||[]).map(function(r){var e=evalRule(t,Object.assign({exit:exit},r));
     return '<div class="otr"><div class="otst '+e.st+'"></div><div class="t">'+esc(e.label)+'<div class="d">'+esc(e.d)+'</div></div><span class="ottag '+e.st+'">'+esc(e.tag)+'</span></div>'}).join("")}
-  function cardHTML(t){var P=t.plan,id=t.id,c=S.coins.filter(function(x){return x.sym===t.sym})[0],lg=c?logoHTML(c):esc(t.sym.slice(0,3)),tf=tfSel[id]||"60";
-    return '<section class="otc" data-ot="'+id+'"><div class="ottop"><div class="otsym"><div class="logo">'+lg+'</div><div><h4>'+esc(t.sym)+'<span class="otpill'+(isL(t)?' long':'')+'">'+esc(t.dir||"Long")+'</span>'+(t.model?'<span class="otpill">'+esc(t.model)+'</span>':'')+'</h4>'
-      +'<div class="otmeta">Opened '+fmtD(+P.opened||t.date)+(P.accounts?' · '+esc(P.accounts):'')+' · logged 1R</div></div></div>'
-      +'<div class="otnums"><div><div class="k"><span class="otlive"></span>Price</div><div class="v" data-k="p">–</div><div class="sub" data-k="pc"></div></div><div><div class="k">Live R</div><div class="v" data-k="r">–</div><div class="sub" data-k="ru"></div></div><div><div class="k">To TP</div><div class="v" data-k="tp">–</div><div class="sub">target '+fp(P.tp&&P.tp[0],dp(P.entry))+'</div></div></div></div>'
-      +'<div class="otch"><div class="otchh"><b>'+esc(bsym(P.symbol||t.sym))+'</b><span class="otpill">Bybit perp</span><div class="ottf">'+["15","60","240","720"].map(function(x){return '<button data-ottf="'+x+'" data-id="'+id+'"'+(x===tf?' class="on"':'')+'>'+TFN[x]+'</button>'}).join("")+'</div></div><div class="otcv" id="otcv-'+id+'"><div class="otmsg">Loading chart…</div></div></div>'
+  function accts(t){var P=t.plan;return (P.accts&&P.accts.length?P.accts:[{name:"Position",risk:+P.risk||0}]).map(function(a){return {name:a.name,risk:+a.risk||0,entry:+a.entry||+P.entry,sl:+a.sl||+P.sl}})}
+  function aR(t,a,p){var u=Math.abs(a.entry-a.sl);return u?(isL(t)?p-a.entry:a.entry-p)/u:0}
+  function cardHTML(t){var P=t.plan,id=t.id,c=S.coins.filter(function(x){return x.sym===t.sym})[0],lg=c?logoHTML(c):esc(t.sym.slice(0,3)),tf=tfSel[id]||"60",d=dp(P.entry);
+    var ex=(P.exit||[]).filter(function(r){return r.type==="close"&&!r.sym})[0],xl=ex?(ex.below!=null?+ex.below:+ex.above):null;
+    var lv=function(k,v,r,cls){return '<div class="otlv'+(cls?' '+cls:'')+'"><span>'+k+'</span><b>'+fp(v,d)+'</b><em>'+(r==null?'':fR(r).replace(".00",""))+'</em></div>'};
+    var levels=lv("Entry",P.entry,null,"en")+lv("Stop loss",P.sl,-1,"sl")+(P.tp||[]).map(function(v,i){return lv((P.tp.length>1?"TP"+(i+1):"Take profit"),v,rOf(t,v),"tp")}).join("")+(xl!=null?lv("Exit line",xl,rOf(t,xl),"xl"):"");
+    var acc=accts(t).map(function(a,i){return '<div class="otac"><div class="n"><b>'+esc(a.name)+'</b><span>$'+a.risk+' risk</span></div><div class="m"><div class="v" data-k="ar'+i+'">–</div><div class="sub" data-k="au'+i+'"></div></div></div>'}).join("");
+    return '<section class="otc" data-ot="'+id+'"><div class="otmain"><div class="otleft">'
+      +'<div class="otsym"><div class="logo">'+lg+'</div><div><h4>'+esc(t.sym)+'<span class="otpill'+(isL(t)?' long':'')+'">'+esc(t.dir||"Long")+'</span>'+(t.model?'<span class="otpill">'+esc(t.model)+'</span>':'')+'</h4><div class="otmeta">Opened '+fmtD(+P.opened||t.date)+' · logged 1R</div></div></div>'
+      +'<div class="otpx"><div class="k"><span class="otlive"></span>Price</div><div class="v" data-k="p">–</div><div class="sub"><span data-k="pc"></span> · <span data-k="tp"></span></div></div>'
+      +'<div class="otlvs">'+levels+'</div>'
+      +'<div class="otacs">'+acc+'</div></div>'
+      +'<div class="otch"><div class="otchh"><b>'+esc(bsym(P.symbol||t.sym))+'</b><span class="otpill">Bybit perp</span><div class="ottf">'+["15","60","240","720"].map(function(x){return '<button data-ottf="'+x+'" data-id="'+id+'"'+(x===tf?' class="on"':'')+'>'+TFN[x]+'</button>'}).join("")+'</div></div><div class="otcv" id="otcv-'+id+'"><div class="otmsg">Loading chart…</div></div></div></div>'
       +'<div class="otbar" data-k="bar"></div>'
       +'<div class="otgrid"><div class="otb" data-k="ex"></div><div class="otb" data-k="ad"></div><div class="otb"><h5>Runner plan</h5>'+(P.runner||[]).map(function(x){return '<div class="otr"><div class="otst dot"></div><div class="t">'+esc(x)+'</div></div>'}).join("")+'</div></div>'
       +'<div data-k="lk"></div><div class="otft"><span data-k="up"></span><button class="sm ghost" data-otopen="'+id+'">Open in journal</button></div></section>'}
@@ -2547,9 +2568,9 @@ var OT=(function(){
     var dot=c.querySelector(".otlive");if(dot)dot.classList.toggle("off",!WSOK);
     if(p==null){q("bar").innerHTML=barHTML(t,null);return}
     var r=rOf(t,p),tp=+(P.tp&&P.tp[0])||P.entry,pc=(p/P.entry-1)*100;
-    q("p").textContent=fp(p,dp(P.entry));q("pc").textContent=(pc>=0?"+":"−")+Math.abs(pc).toFixed(2)+"% from entry";
-    q("r").textContent=fR(r);q("r").style.color=r>=0?"var(--upc)":"";q("ru").textContent=P.risk?"≈ "+(r>=0?"+":"−")+"$"+Math.round(Math.abs(r*P.risk))+" of $"+P.risk+" risk":"";
-    q("tp").textContent=fR(rOf(t,tp)-r);q("bar").innerHTML=barHTML(t,p);if(CH[t.id]&&CH[t.id].box)CH[t.id].box()}
+    q("p").textContent=fp(p,dp(P.entry));q("pc").textContent=(pc>=0?"+":"−")+Math.abs(pc).toFixed(2)+"% from entry";q("tp").textContent=fR(rOf(t,tp)-r)+" to TP";
+    accts(t).forEach(function(a,i){var ar=aR(t,a,p),v=q("ar"+i),u=q("au"+i);if(!v)return;v.textContent=fR(ar);v.style.color=ar>=0?"var(--upc)":"";u.textContent=(ar>=0?"+":"−")+"$"+Math.abs(ar*a.risk).toFixed(2)+" · at TP +$"+Math.round(aR(t,a,tp)*a.risk)});
+    q("bar").innerHTML=barHTML(t,p);if(CH[t.id]&&CH[t.id].box)CH[t.id].box()}
   function conds(t){var c=document.querySelector('.otc[data-ot="'+t.id+'"]');if(!c)return;var P=t.plan,ex=c.querySelector('[data-k="ex"]'),ad=c.querySelector('[data-k="ad"]');
     var eh=(P.exit||[]).map(function(r){return evalRule(t,Object.assign({exit:true},r))}).filter(function(e){return e.st==="hit"}).length,
         ah=(P.add||[]).map(function(r){return evalRule(t,r)}).filter(function(e){return e.st==="hit"}).length;

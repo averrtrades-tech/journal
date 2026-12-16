@@ -1760,6 +1760,16 @@
             "Mindset: treat this position as already stopped out",
             "TP1 55,000 · TP2 58,000 · TP3 60,000",
             "Add 100% only on a 46k flip with volume, then retest"
+          ],
+          "accts": [
+            {
+              "name": "Funded",
+              "risk": 50
+            },
+            {
+              "name": "Eval",
+              "risk": 100
+            }
           ]
         }
       },
@@ -1937,6 +1947,16 @@
             "Add only on continuation with high volume, after a BTC trigger",
             "After an add: trail the SL hard under each new 1h higher low",
             "Main target 2.7833 (range highs + 12h demand 2.75-2.78)"
+          ],
+          "accts": [
+            {
+              "name": "Funded",
+              "risk": 50
+            },
+            {
+              "name": "Eval",
+              "risk": 100
+            }
           ]
         }
       }
