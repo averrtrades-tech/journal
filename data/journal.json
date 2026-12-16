@@ -1718,7 +1718,50 @@
             "imgs": []
           }
         ],
-        "shots": {}
+        "shots": {},
+        "plan": {
+          "entry": 45000,
+          "sl": 40150,
+          "tp": [
+            55000,
+            58000,
+            60000
+          ],
+          "opened": 1797346500000,
+          "risk": 150,
+          "accounts": "Funded $50 + Eval $100",
+          "exit": [
+            {
+              "type": "close",
+              "tf": "240",
+              "below": 43000
+            },
+            {
+              "type": "close",
+              "tf": "720",
+              "below": 43000
+            }
+          ],
+          "add": [
+            {
+              "type": "flip",
+              "tf": "60",
+              "above": 46000,
+              "label": "1h flips 46k with strength (close above + retest)"
+            },
+            {
+              "type": "flip",
+              "tf": "240",
+              "above": 46000,
+              "label": "4h flips 46k (close above + retest)"
+            }
+          ],
+          "runner": [
+            "Mindset: treat this position as already stopped out",
+            "TP1 55,000 · TP2 58,000 · TP3 60,000",
+            "Add 100% only on a 46k flip with volume, then retest"
+          ]
+        }
       },
       {
         "sym": "LIT",
@@ -1846,7 +1889,56 @@
             "t": "UPDATE mindset: confidence in this week's plan is fading. Conflict between intuition (setup is good, too early to sweep the low) and the data (closes below my level, OI/funding say longs are piling in). Not sure whether holding is conviction or refusing to admit I'm wrong.",
             "imgs": []
           }
-        ]
+        ],
+        "plan": {
+          "entry": 2.1797,
+          "sl": 1.8953,
+          "tp": [
+            2.7833
+          ],
+          "opened": 1797416400000,
+          "risk": 150,
+          "accounts": "Funded $50 + Eval $100",
+          "exit": [
+            {
+              "type": "close",
+              "tf": "60",
+              "below": 2.12
+            },
+            {
+              "type": "close",
+              "tf": "240",
+              "below": 2.12
+            },
+            {
+              "type": "close",
+              "tf": "720",
+              "below": 2.12
+            }
+          ],
+          "add": [
+            {
+              "type": "sfp",
+              "sym": "BTC",
+              "tf": "240",
+              "side": "low",
+              "bos": "60",
+              "label": "BTC 4h SFP, then 1h BoS"
+            },
+            {
+              "type": "flip",
+              "sym": "BTC",
+              "tf": "240",
+              "above": 46000,
+              "label": "BTC flips 46k (4h close above + retest)"
+            }
+          ],
+          "runner": [
+            "Add only on continuation with high volume, after a BTC trigger",
+            "After an add: trail the SL hard under each new 1h higher low",
+            "Main target 2.7833 (range highs + 12h demand 2.75-2.78)"
+          ]
+        }
       }
     ],
     "reviews": {
