@@ -387,7 +387,9 @@
    "impact": "High",
    "time": 1797427800000,
    "forecast": "0.0%",
-   "previous": "0.2%"
+   "previous": "0.2%",
+   "actual": "0.0%",
+   "note": "In line (0.0% vs 0.0%). Cheaper gasoline held the headline down, but spending outside gas stations was solid."
   },
   {
    "id": "c-flash-manufacturing-pmi-20261216",
@@ -688,5 +690,5 @@
    "md": "**\ud83d\uddd3 Week ahead, Dec 14 \u2013 20**\n- **Mon:** nothing big.\n- **Tue 14:30:** PPI (forecast \u22120.2%) and core PPI (0.2%), plus Empire State.\n- **Wed 14:30:** retail sales (forecast 0.0%) and core retail sales (\u22120.1%). Flash PMIs at 15:45.\n- **Thu 14:30:** jobless claims (197K) and Philly Fed.\n- **Fri 16:00:** final UoM sentiment, a quiet one.\n- **Plan:** no new entries from 14:00 to 15:00 on Tue and Wed. Busiest morning is Wednesday."
   }
  },
- "updated": 1797371107126
+ "updated": 1797457522818
 }
