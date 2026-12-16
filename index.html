@@ -1202,7 +1202,7 @@ function uid(){return Math.random().toString(36).slice(2,9)}
 function load(){
   var r=null,why="";
   try{r=localStorage.getItem(K)}catch(e){why="Browser storage is unavailable here (private mode or blocked), so nothing can be saved. Use Export backup to keep your data."}
-  if(r){try{S=JSON.parse(r)}catch(e){S=null}
+  if(r){try{S=JSON.parse(r)}catch(e){S=null}lsTs=(S&&S._ts)||0;
     if(!S||!Array.isArray(S.coins)){try{localStorage.setItem(K+".corrupt."+Date.now(),r)}catch(x){}S=null;why="Your saved data could not be read, so a fresh workspace was started. The unreadable copy was kept in this browser under \u201c"+K+".corrupt\u201d."}}
   try{var dr=JSON.parse(localStorage.getItem(K+".drafts")||"null");if(dr){drafts=dr.a||{};jdraft=dr.j||{}}}catch(e){}
   if(!S||!S.coins)S={coins:[]};
@@ -1212,7 +1212,31 @@ function load(){
   delete S.cats;save();
   if(why)warn(true,null,why,true);
 }
-function save(){try{localStorage.setItem(K,JSON.stringify(S));warn(false);showSaved();persistDrafts()}catch(e){warn(true,e)}}
+/* Storage: the full workspace (with every trade screenshot) is far bigger than localStorage's ~5 MB limit,
+   so it lives in IndexedDB (hundreds of MB allowed). localStorage keeps only a small copy without the
+   repo trades (those come back from data/journal.json on every open), so the page can draw instantly. */
+var IDB={db:null,ready:false,wT:0,busy:false,again:false},lsTs=0;
+function idbOpen(){return new Promise(function(res,rej){if(!window.indexedDB)return rej(new Error("no IndexedDB"));var q=indexedDB.open("coinNotesDB",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)};q.onblocked=function(){rej(new Error("blocked"))}})}
+function idbDo(mode,fn){return new Promise(function(res,rej){if(!IDB.db)return rej(new Error("no IndexedDB"));var tx=IDB.db.transaction("kv",mode),st=tx.objectStore("kv"),q=fn(st);tx.oncomplete=function(){res(q&&q.result)};tx.onerror=tx.onabort=function(){rej(tx.error||new Error("IndexedDB write failed"))}})}
+function idbGet(k){return idbDo("readonly",function(st){return st.get(k)})}
+function idbPut(k,v){return idbDo("readwrite",function(st){return st.put(v,k)})}
+function liteState(){var ids={};(S.repoIds||[]).forEach(function(i){ids[i]=1});var o=Object.assign({},S);o.journal=(S.journal||[]).filter(function(t){return !ids[t.id]});return o}
+function idbFlush(){if(!IDB.ready||!IDB.db)return;if(IDB.busy){IDB.again=true;return}IDB.busy=true;var snap;try{snap=JSON.parse(JSON.stringify(S))}catch(e){IDB.busy=false;return}
+  idbPut(K,snap).then(function(){IDB.err=null;if(!IDB.lsOk)warn(false)},function(e){IDB.err=e;if(!IDB.lsOk)warn(true,e)}).then(function(){IDB.busy=false;if(IDB.again){IDB.again=false;idbFlush()}})}
+function save(){S._ts=Date.now();IDB.lsOk=false;var err=null;if(IDB.booted&&!IDB.ready)IDB.dirty=true;
+  try{localStorage.setItem(K,JSON.stringify(liteState()));IDB.lsOk=true}catch(e){err=e}
+  clearTimeout(IDB.wT);IDB.wT=setTimeout(idbFlush,250);
+  if(IDB.lsOk||(IDB.db&&!IDB.err)||!IDB.ready){warn(false);showSaved()}else warn(true,err);
+  persistDrafts()}
+function idbBoot(){
+  IDB.booted=true;var done=false,finish=function(){if(done)return;done=true;IDB.ready=true;idbFlush();repoSync()};
+  setTimeout(finish,4000);
+  idbOpen().then(function(db){IDB.db=db;
+    try{var pv=localStorage.getItem(K+".prev");if(pv){idbPut(K+".prev",pv).then(function(){try{localStorage.removeItem(K+".prev")}catch(e){}})}}catch(e){}
+    return idbGet(K)}).then(function(full){
+    if(done)return;
+    if(full&&Array.isArray(full.coins)&&(full._ts||0)>=lsTs&&!IDB.dirty){var pg=S.page;S=full;migrate();try{render();applyView();setPage(S.page||pg||"analysis");renderJournal()}catch(e){}}
+  }).catch(function(){}).then(finish)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function coin(id){return S.coins.filter(function(c){return c.id===id})[0]}
 function ask(msg,fn){pending=fn;document.getElementById("mmsg").textContent=msg;document.getElementById("modal").classList.add("on")}
@@ -2039,7 +2063,7 @@ document.addEventListener("input",function(e){var t=e.target;if(t.id&&t.id.index
 function focusDraft(id){var t=document.getElementById("nt-"+id);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
 var warnT=0,dT=0,flashT=0,lastSavedAt=0,stickyW=false;
 function warn(on,e,msg,sticky){var b=document.getElementById("warn");if(!b)return;clearTimeout(warnT);if(!on){if(stickyW)return;b.style.display="none";return}
-  b.textContent=msg||(e&&e.name==="QuotaExceededError"?"Browser storage is full, so your latest change wasn\u2019t saved. Delete some images or notes, then export a backup.":"Could not save your latest change"+(e&&e.message?" ("+e.message+")":"")+". Export a backup now so nothing is lost.");
+  b.textContent=msg||(e&&e.name==="QuotaExceededError"?"Browser storage is full, so your latest change wasn\u2019t saved. Export a backup now, then free some disk space on this device.":"Could not save your latest change"+(e&&e.message?" ("+e.message+")":"")+". Export a backup now so nothing is lost.");
   stickyW=!!(msg&&sticky);if(stickyW){b.textContent+=" (Click to dismiss.)";b.style.cursor="pointer";b.onclick=function(){stickyW=false;b.style.display="none"}}
   b.style.display="block";if(msg&&!sticky)warnT=setTimeout(function(){b.style.display="none"},9000)}
 function tfmt(ms){var d=new Date(ms);return pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds())}
@@ -2079,7 +2103,7 @@ document.getElementById("backupfile").addEventListener("change",function(e){
     if(parsed&&typeof parsed.formatVersion==="number"&&parsed.formatVersion>1){bmsg("Backup was made by a newer version · no data changed",1);return}
     if(!validBackupState(incoming)){bmsg("Invalid backup · no data changed",1);return}
     ask("Restore this backup and replace the current coin list and notes? Export your current data first if you want to keep a separate copy.",function(){
-      try{localStorage.setItem(K+".prev",JSON.stringify(S))}catch(err){}
+      try{var pj=JSON.stringify(S);if(IDB.db)idbPut(K+".prev",pj).catch(function(){});else localStorage.setItem(K+".prev",pj)}catch(err){}
       S=incoming;(S.journal||[]).forEach(function(t){if(!t.id)t.id=uid();if(typeof t.date!=="number")t.date=Date.now()});migrate();
       S.coins.forEach(function(c){if(!c.id)c.id=uid();if(!Array.isArray(c.notes))c.notes=[];if(typeof c.cat!=="string")c.cat=c.cat||"";if(typeof c.img!=="string")c.img=""});
       if(parsed&&parsed.logoCache){try{localStorage.setItem(LK,parsed.logoCache)}catch(err){}}
@@ -2088,7 +2112,7 @@ document.getElementById("backupfile").addEventListener("change",function(e){
     });
   };reader.readAsText(file);
 });
-primeCache();load();render();applyView();jformInit();setPage(S.page||"analysis");renderJournal();
+primeCache();load();render();applyView();jformInit();setPage(S.page||"analysis");renderJournal();idbBoot();
 /* ===== Backtest: Bybit demo trades from data/backtest.json (written by the alerts server). Read-only here, never mixed with real trades ===== */
 function btSync(){
   if(BT.busy||location.protocol==="file:")return;BT.busy=true;
@@ -2148,7 +2172,7 @@ if(S.page==="backtest")btSync();
 /* ===== Repo sync: trades in data/journal.json (the GitHub repo) are the source of truth ===== */
 var REPO_URL="data/journal.json",repoBusy=false;
 function repoSync(){
-  if(repoBusy||location.protocol==="file:")return;repoBusy=true;
+  if(repoBusy||location.protocol==="file:"||!IDB.ready)return;repoBusy=true;
   fetch(REPO_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var inc=d&&d.state&&Array.isArray(d.state.journal)?d.state.journal:(d&&Array.isArray(d.journal)?d.journal:null);if(!inc)return;
     if(jedit)return; /* don't disturb an open edit; next poll will catch up */
