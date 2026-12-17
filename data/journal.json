@@ -2098,6 +2098,12 @@
             "ts": "17/12/2026, 16:13",
             "t": "Add plan: if we get a PROPER breakout of the 15m triangle (close above the trendline / ~66.8, not just a wick), add another $25 funded + $50 eval (doubles the position back to 1R total).",
             "imgs": []
+          },
+          {
+            "id": "hypel1217n13",
+            "ts": "17/12/2026, 18:30",
+            "t": "ADD: added +100% on both accounts after a strong 30m close above the triangle (the confirmed breakout I was waiting for). Risk now Funded $50 + Eval $100 = normal full 1R. Add price: (to fill in).",
+            "imgs": []
           }
         ],
         "shots": {
@@ -2112,7 +2118,7 @@
             75
           ],
           "opened": 1797519798475,
-          "accounts": "Funded $25 + Eval $50 (half risk)",
+          "accounts": "Funded $50 + Eval $100 (half at entry + 100% add)",
           "exit": [
             {
               "type": "close",
@@ -2121,28 +2127,21 @@
               "label": "1h close back below 64.8 (triangle low)"
             }
           ],
-          "add": [
-            {
-              "type": "close",
-              "tf": "60",
-              "above": 66.8,
-              "label": "Proper breakout: 1h close above the triangle top (~66.8) → add $25 funded + $50 eval"
-            }
-          ],
+          "add": [],
           "runner": [
             "Model: 12h VAH flip, 15m compression break entry",
-            "TP1 72 · TP2 75",
-            "Add only on a confirmed break, not a wick into the trendline"
+            "Added +100% on a strong 30m close (breakout confirmed)",
+            "TP1 72 · TP2 75"
           ],
-          "risk": 75,
+          "risk": 150,
           "accts": [
             {
               "name": "Funded",
-              "risk": 25
+              "risk": 50
             },
             {
               "name": "Eval",
-              "risk": 50
+              "risk": 100
             }
           ]
         }
