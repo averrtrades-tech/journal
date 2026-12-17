@@ -2152,9 +2152,9 @@
         "type": "Scalp",
         "dir": "Short",
         "model": "No plan",
-        "result": "Still open",
-        "r": null,
-        "usdt": null,
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
         "date": 1797521460000,
         "id": "enas1217",
         "tags": [
@@ -2201,6 +2201,24 @@
             "id": "enas1217n5",
             "ts": "17/12/2026, 16:31",
             "t": "Plan: entry 0.11788, SL 0.11985 (above the spike high / range high). 1R = 0.00197. TP 0.11437 (~1.8R, target ~2R). If there's no strength, maybe hold for 3R (0.11197) or 4R (~0.1100). Will decide live.",
+            "imgs": []
+          },
+          {
+            "id": "enas1217n6",
+            "ts": "17/12/2026, 18:29",
+            "t": "Exit: closed at breakeven (~0.11788). BTC was grinding up and looked ready to break 46k, so there was no reason to keep a short hedge against my longs.",
+            "imgs": []
+          },
+          {
+            "id": "enas1217n7",
+            "ts": "17/12/2026, 18:29",
+            "t": "Review. Right: cut it at BE once the reason to hold (risk-off move) was gone, didn't let a revenge trade turn into a loss. Wrong: it should never have been opened: revenge after the HYPE mistake, 1m entry, no plan, a 'hedge' that just fought my own longs.",
+            "imgs": []
+          },
+          {
+            "id": "enas1217n8",
+            "ts": "17/12/2026, 18:29",
+            "t": "Lesson: a hedge is not a reason to trade. If my longs need protecting, reduce or stop them out. After a mistake: close the app for 30 minutes, no new trades.",
             "imgs": []
           }
         ],
