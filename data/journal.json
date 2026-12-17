@@ -2012,12 +2012,15 @@
         "usdt": null,
         "date": 1797519798475,
         "id": "hypel1217",
-        "tags": [],
+        "tags": [
+          "FOMO",
+          "Early entry"
+        ],
         "notes": [
           {
             "id": "hypel1217n0",
             "ts": "17/12/2026, 16:02",
-            "t": "Accounts: (waiting for details: which accounts + risk each). Logged once as 1R.",
+            "t": "Accounts: taken on both Breakout accounts at HALF risk (0.5R). Funded: $25 risk. 10k evaluation: $50 risk. Logged once; R counted on this trade's own stop (-1R on this entry = -0.5R of normal size).",
             "imgs": []
           },
           {
@@ -2051,6 +2054,12 @@
             "ts": "17/12/2026, 16:02",
             "t": "Invalidation: a 15m/1h close back inside and below the triangle low (~64.8) means the compression broke the wrong way.",
             "imgs": []
+          },
+          {
+            "id": "hypel1217n6",
+            "ts": "17/12/2026, 16:07",
+            "t": "Self-review: tagged FOMO + Early entry (my own call). I bought the push into the top of the 15m triangle before a confirmed break. Half size was the right response to a lower-quality entry.",
+            "imgs": []
           }
         ],
         "shots": {
@@ -2062,7 +2071,7 @@
           "sl": 64.613,
           "tp": [],
           "opened": 1797519798475,
-          "accounts": "pending",
+          "accounts": "Funded $25 + Eval $50 (half risk)",
           "exit": [
             {
               "type": "close",
@@ -2075,6 +2084,17 @@
           "runner": [
             "Model: 12h VAH flip, 15m compression break entry",
             "TP not confirmed yet"
+          ],
+          "risk": 75,
+          "accts": [
+            {
+              "name": "Funded",
+              "risk": 25
+            },
+            {
+              "name": "Eval",
+              "risk": 50
+            }
           ]
         }
       }
