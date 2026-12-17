@@ -419,7 +419,9 @@
    "impact": "High",
    "time": 1797514200000,
    "forecast": "197K",
-   "previous": "193K"
+   "previous": "193K",
+   "actual": "181K",
+   "note": "Lower than expected (181K vs 197K), the labour market still looks tight."
   },
   {
    "id": "ff-b28946c55b",
@@ -429,7 +431,8 @@
    "impact": "Medium",
    "time": 1797514200000,
    "forecast": "12.3",
-   "previous": "6.3"
+   "previous": "6.3",
+   "actual": "2.3"
   },
   {
    "id": "ff-2b3f0996e7",
@@ -690,5 +693,5 @@
    "md": "**\ud83d\uddd3 Week ahead, Dec 14 \u2013 20**\n- **Mon:** nothing big.\n- **Tue 14:30:** PPI (forecast \u22120.2%) and core PPI (0.2%), plus Empire State.\n- **Wed 14:30:** retail sales (forecast 0.0%) and core retail sales (\u22120.1%). Flash PMIs at 15:45.\n- **Thu 14:30:** jobless claims (197K) and Philly Fed.\n- **Fri 16:00:** final UoM sentiment, a quiet one.\n- **Plan:** no new entries from 14:00 to 15:00 on Tue and Wed. Busiest morning is Wednesday."
   }
  },
- "updated": 1797457522818
+ "updated": 1797543918939
 }
