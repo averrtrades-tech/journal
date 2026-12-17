@@ -2151,7 +2151,7 @@
         "sym": "ENA",
         "type": "Scalp",
         "dir": "Short",
-        "model": "Range Deviation",
+        "model": "No plan",
         "result": "Still open",
         "r": null,
         "usdt": null,
@@ -2159,13 +2159,14 @@
         "id": "enas1217",
         "tags": [
           "Revenge trading",
-          "No plan"
+          "No plan",
+          "Overtrading"
         ],
         "notes": [
           {
             "id": "enas1217n0",
             "ts": "17/12/2026, 16:31",
-            "t": "Account: not given yet (ask). Taken as a HEDGE against my 3 open longs (BTC, LIT, HYPE).",
+            "t": "Account: FUNDED only, $20 risk (target $40 to $60, 2R to 3R). Not taken on the eval. Taken as a HEDGE against my 3 open longs (BTC, LIT, HYPE).",
             "imgs": []
           },
           {
@@ -2177,7 +2178,7 @@
           {
             "id": "enas1217n2",
             "ts": "17/12/2026, 16:31",
-            "t": "State of mind: entered right after the HYPE mistake, anxious and angry. Wanted to click buttons. No real reason to take this trade. My own tags: Revenge trading, No plan, overtrading.",
+            "t": "State of mind: entered right after the HYPE mistake, anxious and angry. Wanted to click buttons. No real reason to take this trade. My own tags: Revenge trading, No plan, Overtrading. Model logged as \"No plan\": no real setup behind it.",
             "imgs": []
           },
           {
@@ -2210,13 +2211,20 @@
             0.11437
           ],
           "opened": 1797521460000,
-          "accounts": "Not given yet (hedge vs BTC/LIT/HYPE longs)",
+          "accounts": "Funded $20 (hedge vs BTC/LIT/HYPE longs)",
           "exit": [],
           "add": [],
           "runner": [
             "Scalp hedge vs BTC/LIT/HYPE longs",
             "Maybe hold for 3R (0.11197) / 4R (~0.1100) if no strength",
             "Unplanned revenge trade: keep it small, no adds"
+          ],
+          "risk": 20,
+          "accts": [
+            {
+              "name": "Funded",
+              "risk": 20
+            }
           ]
         }
       }
