@@ -2150,7 +2150,11 @@
               "risk": 100
             }
           ]
-        }
+        },
+        "models": [
+          "VAH/VAL flip",
+          "Breakout"
+        ]
       },
       {
         "sym": "ENA",

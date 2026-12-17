@@ -1404,13 +1404,18 @@ function stamp(ms){var d=ms?new Date(ms):new Date();return fmtD(d.getTime())+", 
 function weekLabel(d){var e=new Date(d.getTime());e.setDate(e.getDate()+6);return fmtD(d.getTime()).slice(0,5)+" – "+fmtD(e.getTime())}
 function ymd(ms){var d=new Date(ms);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 function opt(l,v){return l.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join("")}
+function mods(t){var l=(t&&Array.isArray(t.models)&&t.models.length)?t.models:(t&&t.model?[t.model]:[]);return l.filter(function(x,i){return x&&l.indexOf(x)===i})}
+function modLabel(t){return mods(t).join(" → ")}
+function hasMod(t,m){return mods(t).indexOf(m)>=0}
+function modSel(p,k,v,lab,hide){return '<select id="'+p+k+'" class="jmodx" title="'+lab+'"'+(hide?' style="display:none"':'')+'><option value="">'+lab+'</option>'+opt(MODELS,v)+'</select>'}
 function jfields(p,t){t=t||{};
   return '<div class="dpwrap"><input id="'+p+'date" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" value="'+fmtD(t.date||Date.now())+'"></div><input id="'+p+'coin" list="jcoins" placeholder="Coin" maxlength="30" autocomplete="off" value="'+esc(t.sym||"")+'">'
-   +'<select id="'+p+'type">'+opt(TYPES,t.type)+'</select><select id="'+p+'dir">'+opt(DIRS,t.dir)+'</select><select id="'+p+'model">'+opt(MODELS,t.model)+'</select><select id="'+p+'res">'+opt(RES,t.result)+'</select>'
+   +'<select id="'+p+'type">'+opt(TYPES,t.type)+'</select><select id="'+p+'dir">'+opt(DIRS,t.dir)+'</select><select id="'+p+'model" title="Setup model (higher timeframe)">'+opt(MODELS,mods(t)[0]||t.model)+'</select>'+modSel(p,"model2",mods(t)[1],"+ Entry model")+modSel(p,"model3",mods(t)[2],"+ 3rd model",!mods(t)[1])+'<select id="'+p+'res">'+opt(RES,t.result)+'</select>'
    +'<input id="'+p+'r" type="number" step="any" placeholder="R" value="'+(t.r!=null?t.r:"")+'"><input id="'+p+'usdt" type="number" step="any" placeholder="USDT" value="'+(t.usdt!=null?t.usdt:"")+'">'}
 function jread(p){var g=function(k){return document.getElementById(p+k)},res=g("res").value;
   function sg(x){x=parseFloat(x);if(isNaN(x))return null;return res==="Win"?Math.abs(x):res==="Loss"?-Math.abs(x):x}
-  return {sym:g("coin").value.trim().toUpperCase(),type:g("type").value,dir:g("dir").value,model:g("model").value,result:res,r:sg(g("r").value),usdt:sg(g("usdt").value),date:parseD(g("date").value)}}
+  var ml=[g("model").value,g("model2")?g("model2").value:"",g("model3")?g("model3").value:""].filter(function(x,i,a){return x&&a.indexOf(x)===i});
+  var o={sym:g("coin").value.trim().toUpperCase(),type:g("type").value,dir:g("dir").value,model:ml[0]||"",result:res,r:sg(g("r").value),usdt:sg(g("usdt").value),date:parseD(g("date").value)};if(ml.length>1)o.models=ml;return o}
 function jformInit(){document.getElementById("jform").innerHTML=jfields("jf-",{})+'<button data-a="j_add">Add trade</button>'}
 function jmsg(t){var e=document.getElementById("jmsg");if(e)e.textContent=t}
 function fmtR(v){v=Math.round(v*100)/100;return (v>0?"+":"")+v+"R"}
@@ -1486,12 +1491,12 @@ var tipEl=document.getElementById("tip");
 function hideTip(){if(tipEl)tipEl.hidden=true}
 document.addEventListener("mouseover",function(e){var c=e.target.closest&&e.target.closest(".cday.has");if(!c){hideTip();return}
   var k=c.getAttribute("data-id"),L=JL().filter(function(t){return ymd(t.date)===k}),h='<b>'+k.split("-").reverse().join("/")+'</b>';
-  L.slice(0,8).forEach(function(t){var v=[];if(t.r!=null)v.push(fmtR(t.r));if(t.usdt!=null)v.push(fmtU(t.usdt));h+='<div><b>'+esc(t.sym)+'</b> '+esc([t.dir,t.model].filter(Boolean).join(" · "))+' · <span class="'+(t.result==="Win"?"up":t.result==="Loss"?"dn":"")+'">'+esc(t.result)+(v.length?" "+v.join(" "):"")+'</span></div>'});
+  L.slice(0,8).forEach(function(t){var v=[];if(t.r!=null)v.push(fmtR(t.r));if(t.usdt!=null)v.push(fmtU(t.usdt));h+='<div><b>'+esc(t.sym)+'</b> '+esc([t.dir,modLabel(t)].filter(Boolean).join(" · "))+' · <span class="'+(t.result==="Win"?"up":t.result==="Loss"?"dn":"")+'">'+esc(t.result)+(v.length?" "+v.join(" "):"")+'</span></div>'});
   if(L.length>8)h+='<div class="tl">+'+(L.length-8)+' more</div>';
   tipEl.innerHTML=h;tipEl.hidden=false;var r=c.getBoundingClientRect(),w=tipEl.offsetWidth;tipEl.style.left=Math.max(8,Math.min(r.right+8,innerWidth-w-8))+"px";tipEl.style.top=Math.max(8,Math.min(r.top,innerHeight-tipEl.offsetHeight-8))+"px"});
 addEventListener("scroll",hideTip,true);
 function resBadge(t){var val=[];if(t.r!=null)val.push(fmtR(t.r));if(t.usdt!=null)val.push(fmtU(t.usdt));return '<span class="tp '+(t.result==="Win"?"up":t.result==="Loss"?"dn":"")+'">'+esc(t.result.toUpperCase())+(val.length?" · "+val.join(" · "):"")+'</span>'}
-function chipsHTML(t){return [t.type,t.dir,t.model].filter(Boolean).map(function(x){return '<span class="tchip">'+esc(x)+'</span>'}).join("")}
+function chipsHTML(t){return [t.type,t.dir,modLabel(t)].filter(Boolean).map(function(x){return '<span class="tchip">'+esc(x)+'</span>'}).join("")}
 function shotSlot(t,slot,label){var im=(t.shots||{})[slot],at=' data-id="'+t.id+'" data-n="'+slot+'"',k=' tabindex="0" data-tid="'+t.id+'" data-slot="'+slot+'"';return im?'<div class="shot has"'+k+' title="Click, then Ctrl+V to replace"><img src="'+im+'" alt="" data-a="j_shotzoom"'+at+'><span>'+label+'</span><button data-a="j_shotdel"'+at+' title="Remove">✕</button></div>':'<div class="shot"'+k+'><span class="s1">+ '+label+' screenshot</span><span class="s2">Press Ctrl+V to paste</span></div>'}
 function tradeHTML(t){
   var i=t.id;
@@ -1529,7 +1534,7 @@ function periods(mode){var g={};[].concat(JL(),[{date:Date.now()}]).forEach(func
 function periodSelect(id,R){R=R||S.jrange;var ps=periods(R.mode);return '<select id="'+id+'" class="jsel">'+ps.map(function(p){return '<option value="'+p[0]+'"'+(p[0]===R.key?' selected':'')+'>'+esc(p[1])+'</option>'}).join("")+'</select>'}
 function updBar(){var pj=document.getElementById("pgD"),r=document.getElementById("jrange"),b=document.getElementById("jbar");if(!b)return;b.classList.toggle("on",!!(pj&&!pj.hidden&&r&&r.getBoundingClientRect().bottom<0))}
 addEventListener("scroll",updBar,{passive:true});
-function passF(t){var F=S.jfilter||{};return (!F.model||t.model===F.model)&&(!F.dir||t.dir===F.dir)&&(!F.type||t.type===F.type)&&(!F.res||t.result===F.res)}
+function passF(t){var F=S.jfilter||{};return (!F.model||hasMod(t,F.model))&&(!F.dir||t.dir===F.dir)&&(!F.type||t.type===F.type)&&(!F.res||t.result===F.res)}
 function quickHTML(R,act,kid,bare){
   R=R||(S.jqr=S.jqr||{mode:"all",key:""});act=act||"j_qmode";kid=kid||"jqkey";
   if(R.mode!=="all"){var ps=periods(R.mode);if(!ps.some(function(p){return p[0]===R.key}))R.key=ps[0][0]}
@@ -1598,7 +1603,7 @@ document.addEventListener("drop",function(e){var s=e.target.closest&&e.target.cl
 function breakdownHTML(){
   var mode=S.jbreak||"model",D=done().filter(inRange),g={};
   function add(k,t){(g[k]=g[k]||[]).push(t)}
-  D.forEach(function(t){if(mode==="model")add(t.model||"—",t);else if(mode==="type")add(t.type||"—",t);else if(mode==="dir")add(t.dir,t);else{var tg=t.tags||[];if(!tg.length)add("No mistake tags",t);else tg.forEach(function(x){add(x,t)})}});
+  D.forEach(function(t){if(mode==="model"){var ms=mods(t);if(!ms.length)add("—",t);else ms.forEach(function(x){add(x,t)})}else if(mode==="type")add(t.type||"—",t);else if(mode==="dir")add(t.dir,t);else{var tg=t.tags||[];if(!tg.length)add("No mistake tags",t);else tg.forEach(function(x){add(x,t)})}});
   var mx=rmax(Object.keys(g).map(function(k){return agg(g[k]).r}));var rows=Object.keys(g).map(function(k){return {k:k,a:agg(g[k])}}).sort(function(x,y){return (y.a.r-x.a.r)||(y.a.u-x.a.u)}).map(function(o){var a=o.a;return '<tr><td>'+esc(o.k)+'</td><td>'+a.n+'</td><td>'+a.wr+'%</td><td class="'+sgn(a.r)+'">'+fmtR(a.r/a.n)+'</td><td class="'+sgn(a.r)+' rb"'+rbw(a.r,mx)+'>'+fmtR(a.r)+'</td><td class="'+sgn(a.u)+'">'+fmtU(a.u)+'</td></tr>'}).join("");
   return '<section class="jpanel"><div class="jph"><h3>Breakdown <span class="jsub">· '+esc(rangeLabel())+'</span></h3>'+tabs("j_brk",mode,[["model","Model"],["type","Type"],["dir","Direction"],["tag","Mistakes"]])+'</div>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Group</th><th>Trades</th><th>Win</th><th>Avg R</th><th>R</th><th>USDT</th></tr>'+rows+'</table></div>':'<p class="jempty">No closed trades in this period.</p>')+'</section>';
 }
@@ -1610,7 +1615,7 @@ function reviewHTML(){
   if(S.page==="backtest")key="bt:"+key;
   var a=agg(T),rv=(S.reviews||{})[key]||{};
   var best=T.slice().sort(function(x,y){return ((y.usdt||0)-(x.usdt||0))||((y.r||0)-(x.r||0))})[0],worst=T.slice().sort(function(x,y){return ((x.usdt||0)-(y.usdt||0))||((x.r||0)-(y.r||0))})[0];
-  var mm={},tg={};T.forEach(function(t){if(t.model)mm[t.model]=(mm[t.model]||0)+(t.r||0);(t.tags||[]).forEach(function(x){tg[x]=(tg[x]||0)+1})});
+  var mm={},tg={};T.forEach(function(t){mods(t).forEach(function(x){mm[x]=(mm[x]||0)+(t.r||0)});(t.tags||[]).forEach(function(x){tg[x]=(tg[x]||0)+1})});
   var topm=Object.keys(mm).sort(function(x,y){return mm[y]-mm[x]})[0],topt=Object.keys(tg).sort(function(x,y){return tg[y]-tg[x]})[0];
   var val=function(t){return esc(t.sym)+" "+(t.usdt!=null?fmtU(t.usdt):fmtR(t.r||0))},hi=function(l,v,c){return '<span class="jhc '+c+'"><i>'+l+'</i><b>'+v+'</b></span>'};
   var tn=function(t){var v=t.usdt!=null?t.usdt:(t.r||0);return v>0?"up":v<0?"dn":"mis"};
@@ -1910,7 +1915,7 @@ function jFocus(id){var t=document.getElementById("jn-"+id);if(t){t.focus();t.se
 function jAddImages(id,files){var fs=[].filter.call(files,function(f){return /^image\//.test(f.type)});if(!fs.length)return;Promise.all(fs.map(function(f){return shrink(f,900)})).then(function(a){jpend[id]=(jpend[id]||[]).concat(a.filter(Boolean));renderJournal();jFocus(id)})}
 function jAct(a,id,nid){
   var t;
-  if(a==="add"){var d=jread("jf-");if(!d.sym){jmsg("Enter a coin first.");return}if(d.date===null){jmsg("Enter the date as DD/MM/YYYY.");return}jmsg("");d.id=uid();d.notes=[];S.journal=S.journal||[];S.journal.push(d);JNEW=d.id;JEXP="";setTimeout(function(){JNEW=""},50);["coin","r","usdt"].forEach(function(k){document.getElementById("jf-"+k).value=""});document.getElementById("jnew").classList.remove("open");tbNewLbl();JM={y:new Date(d.date).getFullYear(),m:new Date(d.date).getMonth()}}
+  if(a==="add"){var d=jread("jf-");if(!d.sym){jmsg("Enter a coin first.");return}if(d.date===null){jmsg("Enter the date as DD/MM/YYYY.");return}jmsg("");d.id=uid();d.notes=[];S.journal=S.journal||[];S.journal.push(d);JNEW=d.id;JEXP="";setTimeout(function(){JNEW=""},50);["coin","r","usdt","model2","model3"].forEach(function(k){var el=document.getElementById("jf-"+k);if(el)el.value=""});var m3=document.getElementById("jf-model3");if(m3)m3.style.display="none";document.getElementById("jnew").classList.remove("open");tbNewLbl();JM={y:new Date(d.date).getFullYear(),m:new Date(d.date).getMonth()}}
   else if(a==="perf"){S.jperf=id}
   else if(a==="rmode"){S.jrange={mode:id,key:""};JSYNC=true}
   else if(a==="qmode"){S.jqr={mode:id,key:""}}
@@ -1932,7 +1937,7 @@ function jAct(a,id,nid){
   else if(a==="edit"){jedit=id;JEXP=id}
   else if(a==="exp"){Object.keys(jopen).forEach(function(k){if(jopen[k])jAutosave(k)});jopen={};JEXP=(JEXP===id?"":id)}
   else if(a==="editcancel"){jedit=null}
-  else if(a==="editsave"){t=jfind(id);var d2=jread("je-");if(!d2.sym||d2.date===null){var de=document.getElementById("je-date");if(de&&d2.date===null)de.style.borderColor="var(--dnc)";return}Object.assign(t,d2);jedit=null}
+  else if(a==="editsave"){t=jfind(id);var d2=jread("je-");if(!d2.sym||d2.date===null){var de=document.getElementById("je-date");if(de&&d2.date===null)de.style.borderColor="var(--dnc)";return}Object.assign(t,d2);if(!d2.models)delete t.models;jedit=null}
   else if(a==="del"){snap("Trade deleted.");S.journal=(S.journal||[]).filter(function(x){return x.id!==id})}
   else if(a==="notes"){var was=jopen[id];Object.keys(jopen).forEach(function(k){if(jopen[k])jAutosave(k)});jopen={};if(!was)jopen[id]=true}
   else if(a==="note"){jAutosave(id);jopen={};save();renderJournal();return}
@@ -1943,6 +1948,7 @@ function jAct(a,id,nid){
   save();renderJournal();
 }
 document.addEventListener("input",function(e){var t=e.target;if(t.id&&t.id.indexOf("jn-")===0)jdraft[t.id.slice(3)]=t.value;if(t.id==="jf-date"||t.id==="je-date"){t.style.borderColor="";var d=t.value.replace(/\D/g,"").slice(0,8),o=d;if(d.length>4)o=d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4);else if(d.length>2)o=d.slice(0,2)+"/"+d.slice(2);t.value=o}});
+document.addEventListener("change",function(e){var t=e.target;if(t.id&&/model2$/.test(t.id)){var m3=document.getElementById(t.id.replace(/2$/,"3"));if(m3){m3.style.display=t.value?"":"none";if(!t.value)m3.value=""}}});
 document.addEventListener("change",function(e){var t=e.target;if(t.id==="jrkey"||t.id==="jrkey2"){S.jrange.key=t.value;JSYNC=true;save();renderJournal()}else if(t.id==="jqkey"){S.jqr.key=t.value;save();renderJournal()}else if(t.getAttribute&&t.getAttribute("data-tag")){jAddTag(t.getAttribute("data-tag"),t.value)}else if(t.getAttribute&&t.getAttribute("data-f")){S.jfilter=S.jfilter||{};S.jfilter[t.getAttribute("data-f")]=t.value;save();renderJournal()}});
 document.addEventListener("paste",function(e){var t=e.target;if(!(t.id&&t.id.indexOf("jn-")===0))return;var fs=[];[].forEach.call((e.clipboardData&&e.clipboardData.items)||[],function(it){if(it.kind==="file"&&/^image\//.test(it.type))fs.push(it.getAsFile())});if(fs.length){e.preventDefault();jAddImages(t.id.slice(3),fs)}});
 document.addEventListener("dragover",function(e){var t=e.target;if(t.id&&t.id.indexOf("jn-")===0)e.preventDefault()});
@@ -2131,8 +2137,8 @@ function btSync(){
 setInterval(function(){if(S.page==="backtest")btSync()},120000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.page==="backtest")btSync()});
 /* Model / type you pick on a demo trade are kept in this browser (S.btedits) and win over the file. */
-function btApply(l){var E=S.btedits||{};return l.map(function(t){var e=E[t.id]||{},o={};for(var k in t)o[k]=t[k];if(MODEL_RENAME[o.model])o.model=MODEL_RENAME[o.model];if(e.model)o.model=e.model;if(e.type)o.type=e.type;if(Array.isArray(e.tags))o.tags=e.tags;return o})}
-function btPass(t){var F=S.btfilter||{};return (!F.model||t.model===F.model)&&(!F.dir||t.dir===F.dir)&&(!F.type||t.type===F.type)&&(!F.res||t.result===F.res)}
+function btApply(l){var E=S.btedits||{};return l.map(function(t){var e=E[t.id]||{},o={};for(var k in t)o[k]=t[k];if(MODEL_RENAME[o.model])o.model=MODEL_RENAME[o.model];var ml=mods(o).slice();if(e.model)ml[0]=e.model;if(e.model2!==undefined)ml=[ml[0]].concat(e.model2&&e.model2!==ml[0]?[e.model2]:[]);o.model=ml[0]||"";if(ml.length>1)o.models=ml;else delete o.models;if(e.type)o.type=e.type;if(Array.isArray(e.tags))o.tags=e.tags;return o})}
+function btPass(t){var F=S.btfilter||{};return (!F.model||hasMod(t,F.model))&&(!F.dir||t.dir===F.dir)&&(!F.type||t.type===F.type)&&(!F.res||t.result===F.res)}
 BT.open={};
 document.addEventListener("change",function(e){var t=e.target;if(!t.getAttribute)return;
   if(t.getAttribute("data-bf")){S.btfilter=S.btfilter||{};S.btfilter[t.getAttribute("data-bf")]=t.value;save();btRender()}
@@ -2164,8 +2170,8 @@ function btRender(){
    +(T.length?T.map(function(t){
     var c=t.result==="Win"?"up":t.result==="Loss"?"dn":"",rv=t.review||{},has=rv.right||rv.wrong||rv.lesson;
     var v=[];if(t.r!=null)v.push('<b class="'+sgn(t.r)+'">'+fmtR(t.r)+'</b>');if(t.usdt!=null)v.push('<span class="'+sgn(t.usdt)+'">'+fmtU(t.usdt)+'</span>');
-    return '<details class="btt" data-tid="'+esc(t.id)+'"'+(BT.open[t.id]?' open':'')+'><summary><span class="btd btdate">'+fmtD(t.date)+'</span><span class="bts"><b>'+esc(t.sym)+'</b><span class="btd">'+esc(t.dir||"")+'</span>'+(t.model?'<span class="btd">· '+esc(t.model)+'</span>':'')+'</span><span>'+v.join(" ")+'</span><span class="btpill '+c+'">'+esc(t.result)+'</span></summary><div class="btbody">'
-     +'<div class="btset">'+bset(t,"model","Set model",MODELS)+bset(t,"type","Swing or scalp",TYPES)+bset({id:t.id},"tag","+ Add mistake",PRESET_TAGS.filter(function(x){return (t.tags||[]).indexOf(x)<0}))+'</div>'
+    return '<details class="btt" data-tid="'+esc(t.id)+'"'+(BT.open[t.id]?' open':'')+'><summary><span class="btd btdate">'+fmtD(t.date)+'</span><span class="bts"><b>'+esc(t.sym)+'</b><span class="btd">'+esc(t.dir||"")+'</span>'+(t.model?'<span class="btd">· '+esc(modLabel(t))+'</span>':'')+'</span><span>'+v.join(" ")+'</span><span class="btpill '+c+'">'+esc(t.result)+'</span></summary><div class="btbody">'
+     +'<div class="btset">'+bset(t,"model","Set model",MODELS)+bset({id:t.id,model2:mods(t)[1]},"model2","+ Entry model",MODELS)+bset(t,"type","Swing or scalp",TYPES)+bset({id:t.id},"tag","+ Add mistake",PRESET_TAGS.filter(function(x){return (t.tags||[]).indexOf(x)<0}))+'</div>'
      +'<div class="btkv"><div><span>Entry</span>'+btNum(t.entry)+'</div><div><span>Exit</span>'+btNum(t.exit)+'</div><div><span>Stop</span>'+btNum(t.sl)+'</div><div><span>Size</span>'+btNum(t.qty)+'</div><div><span>Risk</span>'+(t.risk!=null?"$"+btNum(t.risk,2)+(t.riskFrom==="fixed"?" (no stop found)":""):"—")+'</div><div><span>Leverage</span>'+(t.lev?t.lev+"x":"—")+'</div><div><span>Held</span>'+btDur(t.date-(t.open||t.date))+'</div><div><span>Fees</span>'+(t.fees!=null?"$"+btNum(Math.abs(t.fees),2):"—")+'</div></div>'
      +(t.notes?'<p class="btnote"><i>Your notes</i>'+esc(typeof t.notes==="string"?t.notes:(t.notes||[]).map(function(n){return n.t||""}).join(" "))+'</p>':'')
      +(t.shots&&(t.shots.entry||t.shots.exit)?'<div class="btshots">'+["entry","exit"].filter(function(k){return t.shots[k]}).map(function(k){return '<img src="'+t.shots[k]+'" alt="'+k+' screenshot" data-a="bt_zoom" data-id="'+esc(t.id)+'" data-n="'+k+'">'}).join("")+'</div>':'')
@@ -2549,7 +2555,7 @@ var OT=(function(){
     var levels=lv("Entry",P.entry,null,"en")+lv("Stop loss",P.sl,-1,"sl")+(P.tp||[]).map(function(v,i){return lv((P.tp.length>1?"TP"+(i+1):"Take profit"),v,rOf(t,v),"tp")}).join("")+(xl!=null?lv("Full exit",xl,rOf(t,xl),"xl"):"");
     var acc=accts(t).map(function(a,i){return '<div class="otac"><div class="n"><b>'+esc(a.name)+'</b><span>$'+a.risk+' risk</span></div><div class="m"><div class="v" data-k="ar'+i+'">–</div><div class="sub" data-k="au'+i+'"></div></div></div>'}).join("");
     return '<section class="otc" data-ot="'+id+'"><div class="otmain"><div class="otleft">'
-      +'<div class="otsym"><div class="logo">'+lg+'</div><div><h4>'+esc(t.sym)+'<span class="otpill'+(isL(t)?' long':'')+'">'+esc(t.dir||"Long")+'</span>'+(t.model?'<span class="otpill">'+esc(t.model)+'</span>':'')+'</h4><div class="otmeta">Opened '+fmtD(+P.opened||t.date)+' · logged 1R</div></div></div>'
+      +'<div class="otsym"><div class="logo">'+lg+'</div><div><h4>'+esc(t.sym)+'<span class="otpill'+(isL(t)?' long':'')+'">'+esc(t.dir||"Long")+'</span>'+(t.model?'<span class="otpill">'+esc(modLabel(t))+'</span>':'')+'</h4><div class="otmeta">Opened '+fmtD(+P.opened||t.date)+' · logged 1R</div></div></div>'
       +'<div class="otpx"><div class="k"><span class="otlive"></span>Price</div><div class="v" data-k="p">–</div><div class="sub"><span data-k="pc"></span> · <span data-k="tp"></span></div></div>'
       +'<div class="otlvs">'+levels+'</div>'
       +'<div class="otacs">'+acc+'</div></div>'
@@ -2631,7 +2637,7 @@ var OT=(function(){
     ad.innerHTML='<h5>Add if<span>'+ah+' of '+(P.add||[]).length+' met</span></h5>'+rowsHTML(t,P.add,false)+(ah&&!eh?'<div class="otal add"><b>Add to position:</b> an add condition is met. Check the chart before adding.</div>':'');
     c.querySelector('[data-k="lk"]').innerHTML=linkedHTML(t);c.querySelector('[data-k="up"]').textContent="Conditions checked "+hm(Date.now())+" on closed Bybit candles · price live from Bybit"}
   function paint(){var w=document.getElementById("otWrap");if(!w)return;var L=open(),em=document.getElementById("otEmpty");if(em)em.hidden=!!L.length;
-    var s=L.map(function(t){return t.id+":"+JSON.stringify(t.plan)+t.sym+t.dir+t.model}).join("|")+"|"+JSON.stringify(tfSel);
+    var s=L.map(function(t){return t.id+":"+JSON.stringify(t.plan)+t.sym+t.dir+modLabel(t)}).join("|")+"|"+JSON.stringify(tfSel);
     if(!L.length){if(sig){w.innerHTML="";sig="";Object.keys(CH).forEach(function(k){try{CH[k].ch.remove()}catch(x){}});CH={};wsSync()}return}
     if(s!==sig){sig=s;w.innerHTML='<div class="ots"><h3>Open trades</h3><span class="s">'+L.length+' open · live from Bybit</span></div>'+L.map(cardHTML).join("");CH={};wsSync();
       if(!timer)timer=setInterval(function(){if(S.page==="open")refresh()},60000);refresh()}
