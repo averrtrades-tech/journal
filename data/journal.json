@@ -1931,7 +1931,7 @@
             "id": "litl1216n20",
             "ts": "16/12/2026, 21:30",
             "imgs": [],
-            "t": "SL TRAILED: moved the stop from 1.8953 to 2.05-2.07 (under the recent 4h low). Worst case now ~-0.45R instead of -1R. 1R is still measured from the original 1.8953 stop."
+            "t": "SL TRAILED: moved the stop from 1.8953 to 2.05 (under the recent 4h low ~2.065). Worst case on the runner now ~-0.46R on that half. 1R is still measured from the original 1.8953 stop."
           }
         ],
         "plan": {
@@ -1978,7 +1978,7 @@
             }
           ],
           "runner": [
-            "STOP TRAILED to 2.05-2.07 (under the recent low). Original SL 1.8953 kept only to measure 1R.",
+            "STOP TRAILED to 2.05 (under the recent low). Original SL 1.8953 kept only to measure 1R.",
             "Add only on continuation with high volume, after a BTC trigger",
             "After an add: trail the SL hard under each new 1h higher low",
             "Main target 2.7833 (range highs + 12h demand 2.75-2.78)"
