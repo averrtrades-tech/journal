@@ -1918,6 +1918,12 @@
             "ts": "16/12/2026, 21:20",
             "t": "Rule check (honest): the written exit rule was 'close early on a 1h/4h close below 2.12'. That 4h close printed and I held. It worked out this time, but it was a broken rule, not a plan. Either keep the rule and follow it next time, or rewrite it (e.g. '12h close below 2.12') BEFORE the next trade.",
             "imgs": []
+          },
+          {
+            "id": "litl1216n19",
+            "ts": "17/12/2026, 06:00",
+            "imgs": [],
+            "t": "PARTIAL: took 50% at ~2.58 (~+1.4R on that half, ~+0.7R banked). Reason: trading into supply after ~6h without a retrace, and BTC made a break of structure. Expect a possible retrace to retest support before higher, which would drag LIT down. Rest (50%) still open toward 2.7833. Charts to be added later."
           }
         ],
         "plan": {
@@ -1976,6 +1982,13 @@
             {
               "name": "Eval",
               "risk": 100
+            }
+          ],
+          "partials": [
+            {
+              "price": 2.58,
+              "pct": 50,
+              "ts": 1797483600000
             }
           ]
         }
