@@ -2102,7 +2102,13 @@
           {
             "id": "hypel1217n13",
             "ts": "17/12/2026, 18:30",
-            "t": "ADD: added +100% on both accounts after a strong 30m close above the triangle (the confirmed breakout I was waiting for). Risk now Funded $50 + Eval $100 = normal full 1R. Add price: (to fill in).",
+            "t": "ADD: added +100% on both accounts after a strong 30m close above the triangle (the confirmed breakout I was waiting for). Risk now Funded $50 + Eval $100 = normal full 1R. Average entry after the add: 66.5.",
+            "imgs": []
+          },
+          {
+            "id": "hypel1217n14",
+            "ts": "17/12/2026, 18:31",
+            "t": "FINAL PLAN (after add): avg entry 66.5, SL 64.45, TP1 73 (~3.2R), TP2 75 (~4.1R). 1R = 2.05. Risk Funded $50 + Eval $100.",
             "imgs": []
           }
         ],
@@ -2111,10 +2117,10 @@
           "exit": null
         },
         "plan": {
-          "entry": 66.4,
-          "sl": 64.6,
+          "entry": 66.5,
+          "sl": 64.45,
           "tp": [
-            72,
+            73,
             75
           ],
           "opened": 1797519798475,
@@ -2131,7 +2137,7 @@
           "runner": [
             "Model: 12h VAH flip, 15m compression break entry",
             "Added +100% on a strong 30m close (breakout confirmed)",
-            "TP1 72 · TP2 75"
+            "TP1 73 · TP2 75"
           ],
           "risk": 150,
           "accts": [
