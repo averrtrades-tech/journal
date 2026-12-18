@@ -2829,7 +2829,7 @@ rlChkInit();rlPaint();rlSync();
 function shRR(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
 var _shL;function shLogo(){if(!_shL){_shL=new Image();_shL.src="icons/logo.png"}return _shL}
 function shareCanvas(){
-  var R=S.jqr||{mode:"all",key:""},bt=S.page==="backtest",all=JL().filter(function(t){return inR(t,R)}),T=all.filter(isDone).sort(function(a,b){return a.date-b.date});
+  var R=(S.page==="journal"?S.jqr:S.jrange)||{mode:"all",key:""},bt=S.page==="backtest",all=JL().filter(function(t){return inR(t,R)}),T=all.filter(isDone).sort(function(a,b){return a.date-b.date});
   var lbl=R.mode==="all"?"All time":((periods(R.mode).filter(function(p){return p[0]===R.key})[0]||[,""])[1]);
   var c=0,v=[0].concat(T.map(function(t){c+=t.r||0;return c})),w=0,l=0,best=null,sw=0,sl=0;
   T.forEach(function(t){if(t.result==="Win"){w++;sw+=t.r||0}else if(t.result==="Loss"){l++;sl+=Math.abs(t.r||0)}if(best===null||(t.r||0)>best)best=t.r||0});
