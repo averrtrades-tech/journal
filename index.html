@@ -1207,6 +1207,13 @@ body.rlcooling #topbar{border-bottom-color:rgba(255,138,107,.25)!important}
   .rlcool{padding:22px 18px}.rlcool .tm{font-size:60px}.rlcool .ring{width:80px;height:80px}.rlcool .big{gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.rlcool .rarc{transition:none}}
+/* Share image for X (Dec 2026) */
+.hero .hshare{position:absolute;top:22px;right:24px;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(84,168,255,.35);background:rgba(84,168,255,.1);color:#e9f1ff;font:500 13px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.hero .hshare.on{font-size:12px;padding:0 14px}
+.hero .hshare:hover{background:rgba(84,168,255,.2);border-color:rgba(84,168,255,.6)}
+.hero .hshare svg{display:block;width:16px;height:16px;margin:0;animation:none}
+html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);background:rgba(31,111,214,.08)}
+@media(max-width:640px){.hero .hshare{top:16px;right:14px;min-width:36px;height:36px;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -2382,7 +2389,7 @@ function heroHTML(gid){
   var bt=S.page==="backtest",all=JL(),T=all.filter(isDone).sort(function(a,b){return a.date-b.date}),c=0,v=[0].concat(T.map(function(t){c+=t.r||0;return c})),w=T.filter(function(t){return t.result==="Win"}).length,open=all.length-T.length;
   var W=1000,H=120,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pts=v.map(function(y,i){return (v.length>1?i/(v.length-1)*W:0).toFixed(1)+","+(H-8-(y-mn)/((mx-mn)||1)*(H-24)).toFixed(1)}).join(" ");
   var num=Math.round(c*100)/100,big=(num>0?"+":"")+num;
-  return '<div class="hero"><div class="hl">'+(bt?"Backtest · total R":"Total R · all time")+'</div><div class="hv"><span class="hvn">'+big+'</span><small>R</small></div><div class="hs"><b>'+all.length+'</b> '+(all.length===1?"trade":"trades")+' · <b>'+(T.length?Math.round(w/T.length*100):0)+'%</b> win rate · <b>'+open+'</b> open</div>'
+  return '<div class="hero">'+(gid==="hgD"?'<button class="hshare" title="Copy image for X" aria-label="Copy image for X">'+xIco()+'</button>':'')+'<div class="hl">'+(bt?"Backtest · total R":"Total R · all time")+'</div><div class="hv"><span class="hvn">'+big+'</span><small>R</small></div><div class="hs"><b>'+all.length+'</b> '+(all.length===1?"trade":"trades")+' · <b>'+(T.length?Math.round(w/T.length*100):0)+'%</b> win rate · <b>'+open+'</b> open</div>'
    +(T.length>1?'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54a8ff" stop-opacity=".35"/><stop offset="1" stop-color="#54a8ff" stop-opacity="0"/></linearGradient></defs><polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="url(#'+gid+')"/><polyline points="'+pts+'" fill="none" stroke="#54a8ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'+heroTL(T):'<div class="hpad"></div>')+'</div>';
 }
 /* hero line has a starting 0 point before the first trade, so trade k sits at (k+1)/T.length */
@@ -2818,6 +2825,64 @@ function rlSync(){if(location.protocol==="file:")return;fetch("data/rules.json?t
 setInterval(function(){if(S&&(S.rlCool||document.body.classList.contains("rlcooling")))rlCoolPaint()},1000);
 setInterval(rlSync,300000);
 rlChkInit();rlPaint();rlSync();
+/* ===== Share image (X / Twitter): 1080x1350 portrait card, copied to clipboard ===== */
+function shRR(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+var _shL;function shLogo(){if(!_shL){_shL=new Image();_shL.src="icons/logo.png"}return _shL}
+function shareCanvas(){
+  var R=S.jqr||{mode:"all",key:""},bt=S.page==="backtest",all=JL().filter(function(t){return inR(t,R)}),T=all.filter(isDone).sort(function(a,b){return a.date-b.date});
+  var lbl=R.mode==="all"?"All time":((periods(R.mode).filter(function(p){return p[0]===R.key})[0]||[,""])[1]);
+  var c=0,v=[0].concat(T.map(function(t){c+=t.r||0;return c})),w=0,l=0,best=null,sw=0,sl=0;
+  T.forEach(function(t){if(t.result==="Win"){w++;sw+=t.r||0}else if(t.result==="Loss"){l++;sl+=Math.abs(t.r||0)}if(best===null||(t.r||0)>best)best=t.r||0});
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d"),F="Inter,system-ui,sans-serif",BL="#54a8ff";
+  /* background: black, blue bloom, grain */
+  x.fillStyle="#05070b";x.fillRect(0,0,W,H);
+  var g=x.createRadialGradient(W*.82,H*.12,0,W*.82,H*.12,700);g.addColorStop(0,"rgba(84,168,255,.28)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W*.1,H*.78,0,W*.1,H*.78,600);g.addColorStop(0,"rgba(84,168,255,.12)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  var id=x.getImageData(0,0,W,H),d=id.data;for(var i=0;i<d.length;i+=4){var n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0);
+  var P=84;
+  /* header: logo + label */
+  var lg=shLogo();if(lg&&lg.complete&&lg.naturalWidth){var lh=180,lw=lg.naturalWidth/lg.naturalHeight*lh;x.drawImage(lg,P-14,P-56,lw,lh)}
+  x.textBaseline="alphabetic";x.textAlign="right";x.fillStyle="rgba(255,255,255,.55)";x.font="500 30px "+F;x.fillText((bt?"Backtest · ":"")+lbl,W-P,P+40);x.textAlign="left";
+  /* big total R */
+  var num=Math.round(c*100)/100,big=(num>0?"+":"")+num;
+  x.fillStyle="rgba(255,255,255,.6)";x.font="400 32px "+F;x.fillText("Total R",P,262);
+  x.save();x.shadowColor="rgba(84,168,255,.55)";x.shadowBlur=60;x.fillStyle="#fff";x.font="200 200px "+F;x.fillText(big,P-8,430);x.restore();
+  var bw=x.measureText?(x.font="200 200px "+F,x.measureText(big).width):0;x.fillStyle=BL;x.font="300 84px "+F;x.fillText("R",P+bw+8,430);
+  x.fillStyle="rgba(255,255,255,.72)";x.font="400 34px "+F;x.fillText(T.length+(T.length===1?" trade":" trades")+"  ·  "+w+" W  ·  "+l+" L"+((T.length-w-l)?"  ·  "+(T.length-w-l)+" BE":""),P,500);
+  /* equity curve */
+  var cy0=560,ch=340,cx0=0,cw=W-P;
+  if(v.length>1){var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pt=v.map(function(y,i){return [cx0+i/(v.length-1)*cw,cy0+ch-14-(y-mn)/((mx-mn)||1)*(ch-40)]});
+    g=x.createLinearGradient(0,cy0,0,cy0+ch);g.addColorStop(0,"rgba(84,168,255,.38)");g.addColorStop(1,"rgba(84,168,255,0)");
+    x.beginPath();x.moveTo(cx0,cy0+ch);pt.forEach(function(p){x.lineTo(p[0],p[1])});x.lineTo(cx0+cw,cy0+ch);x.closePath();x.fillStyle=g;x.fill();
+    x.save();x.shadowColor="rgba(84,168,255,.9)";x.shadowBlur=24;x.beginPath();pt.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.strokeStyle=BL;x.lineWidth=5;x.lineJoin="round";x.stroke();x.restore();
+    var e=pt[pt.length-1];x.save();x.shadowColor=BL;x.shadowBlur=30;x.fillStyle="#fff";x.beginPath();x.arc(e[0],e[1],9,0,7);x.fill();x.restore();
+    if(mn<0&&mx>0){var zy=cy0+ch-14-(0-mn)/(mx-mn)*(ch-40);x.setLineDash([8,10]);x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=2;x.beginPath();x.moveTo(0,zy);x.lineTo(W-P,zy);x.stroke();x.setLineDash([])}
+    var f=function(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};x.fillStyle="rgba(255,255,255,.45)";x.font="400 26px "+F;x.fillText(f(T[0].date),P,cy0+ch+44);x.textAlign="right";x.fillText(f(T[T.length-1].date),W-P,cy0+ch+44);x.textAlign="left"}
+  /* stat tiles */
+  var ty=990,th=150,gap=24,tw=(W-2*P-2*gap)/3,pf=sl?(sw/sl):null,tiles=[["Win rate",T.length?Math.round(w/T.length*100)+"%":"—"],["Best trade",best===null?"—":fmtR(best)],["Avg per trade",T.length?fmtR(c/T.length):"—"]];
+  tiles.forEach(function(s,i){var X=P+i*(tw+gap);shRR(x,X,ty,tw,th,26);x.fillStyle="rgba(255,255,255,.045)";x.fill();x.strokeStyle="rgba(84,168,255,.18)";x.lineWidth=2;x.stroke();
+    x.fillStyle="rgba(255,255,255,.55)";x.font="400 26px "+F;x.fillText(s[0],X+28,ty+50);x.fillStyle="#fff";x.font="300 56px "+F;x.fillText(s[1],X+28,ty+118)});
+  /* last trades bead strip */
+  var L=T.slice(-20),by=1250,sp=(W-2*P)/20,bs=Math.min(30,sp-12);
+  x.fillStyle="rgba(255,255,255,.45)";x.font="400 24px "+F;x.fillText("Last "+L.length+" trades",P,by-48);
+  L.forEach(function(t,i){var X=P+i*sp+sp/2;x.save();if(t.result==="Win"){x.shadowColor=BL;x.shadowBlur=18;x.fillStyle=BL}else if(t.result==="Loss"){x.fillStyle="#5b6472"}else{x.fillStyle="rgba(255,255,255,.75)"}x.beginPath();x.arc(X,by,bs/2,0,7);x.fill();x.restore()});
+  x.textAlign="right";x.fillStyle="rgba(255,255,255,.35)";x.font="400 24px "+F;x.fillText(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),W-P,by-48);x.textAlign="left";
+  return cv;
+}
+function shareCopy(btn){
+  var cv=shareCanvas();
+  function done(t){if(btn){btn.textContent=t;btn.classList.add("on");clearTimeout(btn._t);btn._t=setTimeout(function(){btn.innerHTML=xIco();btn.classList.remove("on")},2200)}}
+  function fallback(blob){var f=new File([blob],"journal.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){done("Shared")},function(){})}
+    else{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="journal-"+new Date().toISOString().slice(0,10)+".png";document.body.appendChild(a);a.click();a.remove();done("Saved image")}}
+  var bp=new Promise(function(res){cv.toBlob(res,"image/png")});
+  if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({"image/png":bp})]).then(function(){done("✓ Copied")},function(){bp.then(fallback)})
+  }else bp.then(fallback);
+}
+function xIco(){return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".hshare");if(b){e.preventDefault();shareCopy(b)}});
+shLogo();
 </script>
 <script>
 /* Installable app: register the service worker (it never caches trade data). */
