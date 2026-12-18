@@ -442,7 +442,8 @@
    "impact": "Medium",
    "time": 1797606000000,
    "forecast": "55.8",
-   "previous": "55.7"
+   "previous": "55.7",
+   "actual": "56.4"
   },
   {
    "id": "ff-21acc0667a",
@@ -452,7 +453,8 @@
    "impact": "Medium",
    "time": 1797606000000,
    "forecast": "",
-   "previous": "3.5%"
+   "previous": "3.5%",
+   "actual": "3.5%"
   },
   {
    "id": "c-core-pce-price-index-m-m-20261223",
@@ -693,5 +695,5 @@
    "md": "**\ud83d\uddd3 Week ahead, Dec 14 \u2013 20**\n- **Mon:** nothing big.\n- **Tue 14:30:** PPI (forecast \u22120.2%) and core PPI (0.2%), plus Empire State.\n- **Wed 14:30:** retail sales (forecast 0.0%) and core retail sales (\u22120.1%). Flash PMIs at 15:45.\n- **Thu 14:30:** jobless claims (197K) and Philly Fed.\n- **Fri 16:00:** final UoM sentiment, a quiet one.\n- **Plan:** no new entries from 14:00 to 15:00 on Tue and Wed. Busiest morning is Wednesday."
   }
  },
- "updated": 1797543918939
+ "updated": 1797630306284
 }
