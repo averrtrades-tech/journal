@@ -1123,13 +1123,98 @@ html.light .otbar .nw i{background:var(--upc);box-shadow:0 0 10px var(--upc)}
 .otcum{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);padding:0 0 5px;margin-top:-3px}.otcum b{font-weight:500;color:var(--upc)}
 @media(max-width:900px){.otmain{grid-template-columns:1fr}.otmain .otcv{min-height:240px}.otpx .v{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.otlive{animation:none}.otbar .nw{transition:none}}
+/* ===== Rules page, pinned strip, pre-trade check, cool-down (Dec 2026) ===== */
+:root{--rlw:#ff8a6b}
+.rlstrip{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;background:linear-gradient(90deg,rgba(84,168,255,.10),rgba(84,168,255,.03));border:1px solid rgba(84,168,255,.18);margin:0 0 16px;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.rlstrip:hover{border-color:rgba(84,168,255,.35)}
+.rlstrip .lab{font-size:12px;font-weight:600;color:var(--upc);white-space:nowrap}
+.rlstrip .lab::before{content:"📌";margin-right:6px}
+.rlstrip.cool .lab::before{content:"🔒"}
+.rlstrip .rls{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.rlstrip .rls::-webkit-scrollbar{display:none}
+.rlstrip .r{font-size:12.5px;color:var(--txt);opacity:.85;white-space:nowrap;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.05)}
+.rlstrip .r b{font-weight:600;margin-right:6px;opacity:1}
+.rlstrip .more{font-size:12px;color:var(--mut);white-space:nowrap}
+.rlstrip.cool{background:linear-gradient(90deg,rgba(255,138,107,.12),rgba(255,138,107,.03));border-color:rgba(255,138,107,.3)}
+.rlstrip.cool .lab{color:#ffb39e}
+body[data-page="data"] #rlStrip{display:none}
+/* rules page */
+.rlhero{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;padding-bottom:24px!important}
+.rlhero .weeks{display:flex;gap:8px;margin-left:auto;align-items:flex-end}
+.rlhero .wk{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.rlhero .wk i{display:block;width:30px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,rgba(143,152,166,.55),rgba(143,152,166,.15))}
+.rlhero .wk.now i{background:linear-gradient(180deg,#54a8ff,rgba(84,168,255,.2));box-shadow:0 0 16px rgba(84,168,255,.45)}
+.rlhero .wk b{color:var(--txt);font-weight:500;opacity:.85}
+.rlg .gh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin:16px 0 8px}
+.rlg:first-of-type .gh{margin-top:4px}
+.rlg .gh .ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(84,168,255,.12);color:var(--upc);font-size:12px}
+.rlg .gh em{font-style:normal;color:var(--mut);font-weight:400}
+.rlrule{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.028);margin-bottom:7px;position:relative;overflow:hidden}
+html.light .rlrule{background:rgba(0,0,0,.025)}
+.rlrule .n{font-size:12px;color:var(--mut);width:18px;flex:none}
+.rlrule .tx{flex:1;min-width:0}
+.rlrule .t{font-size:14px;font-weight:500;line-height:1.35}
+.rlrule .w{font-size:12px;color:var(--mut);margin-top:3px}
+.rlrule .w span{color:var(--txt);opacity:.75}
+.rlrule .pin{font-size:11px;color:var(--upc);background:rgba(84,168,255,.1);padding:2px 7px;border-radius:6px;margin-left:6px;font-weight:500;vertical-align:1px;white-space:nowrap}
+.rlrule .bk{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;width:118px}
+.rlrule .bk .c{font-size:13px;font-weight:600;white-space:nowrap}
+.rlrule .bk .c small{font-weight:400;color:var(--mut);font-size:11.5px}
+.rlrule .bk .c.rem{color:var(--mut);font-weight:400;font-size:12px}
+.rlrule .bk .bar{width:100%;height:4px;border-radius:3px;background:rgba(127,127,127,.15);overflow:hidden}
+.rlrule .bk .bar i{display:block;height:100%;border-radius:3px;background:repeating-linear-gradient(135deg,#8f98a6 0 3px,#5c6470 3px 6px)}
+.rlrule .cost{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.rlrule.hot::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--rlw);box-shadow:0 0 10px var(--rlw)}
+.rlrule.hot .bk .c{color:var(--rlw)}
+.rlrule.hot .bk .bar i{background:linear-gradient(90deg,#ff8a6b,#ffb39e)}
+.rlrule.clean .bk .c{color:var(--upc)}
+/* pre-trade check (New trade form) */
+#rlChkW{grid-column:1/-1;width:100%}
+.rlchk{margin:6px 0 12px}
+.rlch{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px;flex-wrap:wrap}
+.rlch b{font-size:14px;font-weight:600}.rlch span{font-size:12px;color:var(--mut)}
+.rlchk .ck{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.028);margin-bottom:6px;font-size:13.5px;line-height:1.35;cursor:pointer;outline:1px solid rgba(255,138,107,.22);transition:background .15s,outline-color .15s}
+html.light .rlchk .ck{background:rgba(0,0,0,.025)}
+.rlchk .ck input{position:absolute;opacity:0;width:0;height:0}
+.rlchk .ck .box{width:19px;height:19px;border-radius:6px;flex:none;border:1.5px solid var(--rlw);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.rlchk .ck .tx em{display:block;font-style:normal;font-size:11.5px;color:var(--rlw);margin-top:3px}
+.rlchk .ck:has(input:checked){outline-color:transparent}
+.rlchk .ck input:checked+.box{background:var(--txt);border-color:var(--txt)}
+.rlchk .ck input:checked+.box::after{content:"✓";color:var(--bg);font-weight:700}
+.rlchk .ck input:checked~.tx em{display:none}
+.rlchk .ck input:focus-visible+.box{box-shadow:0 0 0 2px var(--upc)}
+/* cool-down */
+.rlcool{position:relative;border-radius:22px;padding:28px 30px 24px;margin-bottom:16px;overflow:hidden;background:radial-gradient(600px 260px at 20% 0%,rgba(255,110,80,.28),transparent 70%),linear-gradient(180deg,#1c0d0a,#0a0605);border:1px solid rgba(255,138,107,.35);box-shadow:0 30px 70px -30px rgba(255,110,80,.45),inset 0 1px 0 rgba(255,255,255,.06);color:#f3d7cf}
+.rlcool .ctop{display:flex;align-items:center;gap:10px;font-size:13px;color:#ffb39e;font-weight:600}
+.rlcool .lock{width:26px;height:26px;border-radius:8px;background:rgba(255,138,107,.18);display:grid;place-items:center}
+.rlcool .big{display:flex;align-items:center;gap:30px;margin-top:10px}
+.rlcool .tm{font-size:80px;font-weight:200;letter-spacing:-.04em;color:#fff;line-height:1;font-feature-settings:"tnum" 1}
+.rlcool .tm small{font-size:22px;color:#ffb39e;margin-left:8px;font-weight:300;letter-spacing:0}
+.rlcool .ring{width:110px;height:110px;flex:none}
+.rlcool .rtr{stroke:rgba(255,255,255,.08)}.rlcool .rarc{stroke:var(--rlw);filter:drop-shadow(0 0 8px #ff8a6b);transition:stroke-dasharray 1s linear}
+.rlcool .why{font-size:15px;max-width:620px;line-height:1.45;margin:14px 0 0}
+.rlcool .why b{color:#fff}
+.rlcool .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.rlcool .acts button{background:rgba(255,255,255,.08)!important;color:#f3d7cf!important;border:none!important}
+.rlcool .acts button.dis{opacity:.45;cursor:not-allowed}
+html:not(.light) body.rlcooling{background:linear-gradient(180deg,rgba(255,110,80,.16),transparent 260px) no-repeat,radial-gradient(1100px 520px at 50% -220px,rgba(255,110,80,.12),transparent 70%) no-repeat,#000!important}
+body.rlcooling #topbar{border-bottom-color:rgba(255,138,107,.25)!important}
+#tbNew.locked{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){
+  .rlstrip{padding:8px 10px;gap:8px}.rlstrip .more{display:none}
+  .rlhero{display:block}.rlhero .weeks{margin:16px 0 0}.rlhero .wk i{width:24px}
+  .rlrule{padding:11px 12px;gap:10px}.rlrule .t{font-size:13.5px}.rlrule .bk{width:78px}.rlrule .cost{display:none}
+  .rlcool{padding:22px 18px}.rlcool .tm{font-size:60px}.rlcool .ring{width:80px;height:80px}.rlcool .big{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){.rlcool .rarc{transition:none}}
 </style>
 </head>
 <body>
 <div class="mist" id="mist"></div>
-<aside id="side" aria-label="Menu"><div class="side-in"><div class="side-t">MENU</div><button class="side-item on" data-a="page" data-id="analysis">Analysis</button><button class="side-item" data-a="page" data-id="open">Open Trades</button><button class="side-item" data-a="page" data-id="journal">Journal</button><button class="side-item" data-a="page" data-id="dashboard">Dashboard</button><button class="side-item" data-a="page" data-id="backtest">Backtest</button><button class="side-item" data-a="page" data-id="reviews">Reviews</button><button class="side-item" data-a="page" data-id="news">News</button><button class="side-item" data-a="page" data-id="data">Data</button><div class="side-t" style="margin-top:16px">DATA</div><button class="side-item" data-a="exportBackup">Export backup</button><button class="side-item" data-a="importBackup">Restore backup</button><div class="side-t" style="margin-top:16px">VIEW</div><button class="side-item" id="themeBtn" data-a="theme">Light theme</button><div class="fsrow"><span>Text size</span><button data-a="fs" data-id="0.92">A−</button><button data-a="fs" data-id="1">A</button><button data-a="fs" data-id="1.15">A+</button></div></div></aside>
+<aside id="side" aria-label="Menu"><div class="side-in"><div class="side-t">MENU</div><button class="side-item on" data-a="page" data-id="analysis">Analysis</button><button class="side-item" data-a="page" data-id="open">Open Trades</button><button class="side-item" data-a="page" data-id="journal">Journal</button><button class="side-item" data-a="page" data-id="dashboard">Dashboard</button><button class="side-item" data-a="page" data-id="backtest">Backtest</button><button class="side-item" data-a="page" data-id="reviews">Reviews</button><button class="side-item" data-a="page" data-id="news">News</button><button class="side-item" data-a="page" data-id="rules">Rules</button><button class="side-item" data-a="page" data-id="data">Data</button><div class="side-t" style="margin-top:16px">DATA</div><button class="side-item" data-a="exportBackup">Export backup</button><button class="side-item" data-a="importBackup">Restore backup</button><div class="side-t" style="margin-top:16px">VIEW</div><button class="side-item" id="themeBtn" data-a="theme">Light theme</button><div class="fsrow"><span>Text size</span><button data-a="fs" data-id="0.92">A−</button><button data-a="fs" data-id="1">A</button><button data-a="fs" data-id="1.15">A+</button></div></div></aside>
 <div class="wrap">
-  <header id="topbar"><button id="menubtn" data-a="menu" aria-label="Menu">☰</button><span class="tlogo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEcAAABgCAYAAABPGW+RAAAS6UlEQVR42u1beXRV1bn/7b3PdIfkBjIKQUIYDTKIyFRQSBALKlQUFQQEpLQ4FRyW9LXa11Z95QF1wFcH6gBYsLUgFLEq0CoqAgIKQgtCCIQpIdNN7nDuPefsvd8fN0SiUHJDEhLlW+uslXtyhu/8zu8b93eAi3JRLspFuSiNKlLKiyCcBRhfXY+l3ydQDheZ2QAiF5lzmqzfvDtn9Tuf9pRSpkspdSklu8gcAL97etG1RwsLvBlt2kWqdymEEP69BkdK6Xno509MdKmqYxguR9dq/qV8r33O86+t6XfPA7+YqhlGyKneF7UAE9AJIZXfW3Duf+SJiZ9t/udI3fD4Bec1LNE1wAVE47nWdwqcO6bfP89fdrK7qhllQvBa5nP8+BGDEFL8vQNn1frdOTdPmL7WcWwfY2pQSlELmEjEVEbmDSiO97otHpx7H3pi4isvzV9CCIloivItYADAsW0WL2taPDjjJt/7bMHBvf/NKCsDAM5lLWAoY06wotJ714Sbttbn+kpLBeaGW6Z+Egj4s1VFPSikVL6Z1akqcwTnSqtL2pTWNa/5prCWBsrKjUe7lJcVHxKcp6uqcoQQCEKIzSiNMKYEGGMmU1hUV/WwEEJ59JG7367vvVqUWU2+51fTX3r60X1SSi+h1C+ENM52rCMsY0he7q7zuV+LMavrb52xrLy0aLzj2CAEEUAqADnrG6eMOWOGDzwvcFoEc/JGTzzBVHW8FY2AAJDy7C+VEOrYwvEseOLRt873vs0aHCll8nU3/1h6E1tnWJEICCXnPEcIx0hqlZIfT5nQ4sCZ8sD/jhs9+cFS3e2BbUVBKK0roMqCx+e80RA6NEtwrh33kyWVlZV/ASS444CQuqhJuMPtpKHDb3yzofRodg550MgJpi+5rRENV0EKCUIIztW3o4Q4Ugpd0zz5024fvqOhdGlWzMm79T7ZpkN3I2qGAEJACKm7f+LCu3TR079sSH2aBXOm/3r5kKLCvRs13QXLDIBSCiFEHc8mXAjuS8to83p9M+FmmyFfffO9zxKmvEAZA7ciIASAFJBSAKdt8tQmBAApKCVhRmgIABRNKfnTH5+Z1dC6XVCz6nPtHYH0Dt3vE5zHHC+NT52YLxLeMbfd9fPG0O+CmdXgcbPkJdk9YIcqAMQcL2Q8b5U4gPB5vElvThlzfplwszGrcil9nx3RIqntusAOV4FWp7w4gxmdzawIkRYIsSihgVVvLLqxsXRtUrMaNOHRn06c/aI/MaUNLDMIQuv7bogjhUjp3WfA7MbUt8nMKmf4lG3JWTlXwo7AsSJglAHCib+kgAQlxOsyXH978pd3/70xdSZNAczlN9wts6+8DjxcAXAHVHJQCBDhgAgbkjuQwomBxW1AOBDCAar3Sx77LRwbgjsAJN5f/brS0KG7yZnT987/kenZPWEFy8BA4na8tesmAVU3kJyc/FBjA9OoPmfQw8uHDJr1mkzOvgJWyH8e/qWmoISq6eAO37T0hbkL1qxZ02/NmjX96nLuggULbmo24GSNmLGMGYkbjVYZsM0ACDt/glJKEY1EcUWPy55etmyZVFV1y/Llyz8513nPPPPMjT6fb+XmzZvljBkzll1Qn5OZN01m5U4FsUKgTgQKBJiwwYQDKpxqP+PE5XMEt6EoCnTdNecnE0b8Li9vOObOnTt+zpy6tyYOHjwo27Zti7Vr1w4aO3bsp03OnEvHPy4zr5sJHg0Bgsed8Z5NVE1HMBDYmdPOXZaXNxy2bcd9jYKCAmiahq1bt25qUrN6UErPpfcukSl9b4A0K8EYA2P0VDsBjBLQ0yrs2D4KRmmt/YQQMEbBGAWlFJTGflMAG1a/9oOKioquUsZMrLzcnxGPjpqmQUoJwzCaLlop1//XvaseW7dQv7QHSkpOQpcSmnCgwUGSQRCK2hBWBC4q4VFj0SocseDYNohwoDMBQ6EAIYhELFhmuDr/EZDcBrct6ApB7ujJe3M6Z2USEgPxRFngqTHjZ/RTFNWvuhK+crvcfq/HU5lxSYeiEWNvOrbrow0px498lZ7epl3Z9Ak3HNuyZSsIIXC53TUO/lwtkXqBM3HSpCPdOmZlhuDBZ63zsNsvkMbDuHt4Z3gUgEmBqGVhxccHMKL3peiY7sX+whJs2lUAImz07pyJK7u1BYHE53vysXNvASAc9O/VFZd1bANIgWNFJVAoQXpKErZs24ltn+/K1A1XjQ6G4UJplaV365g+s1uXTpBCoKCgALxqP3a88yreX78+MuiaG0ccLzyYvuGjPcEEndSw87TSiTeoWa1YsVIuXbIk89+pQzF44oN4+6d9cF2WGyeCHKGogx9fk4VpQ7MBAfhNC1Wmhf5dLsHh4kpwIfCTHw3E3PtH40hxBY6d9OPJ2bdjyo+uAecchcdP4gd9e+C20XkYOWwgDh89gZtG5WLerx9Cx6x2MM1IjR5cCBApjfz8Alw3fBim3nkHbrxhFPbvP4C7pt2J1xe/Ymzb9N5TV/0gLz8UDNSLBHGBM+nOO3ePHXsTDpUEsaIA+PtnX0FXKR7OzQIjwD/2liFsOuBCoqQyAtN2EI44OHC8ArsOFqNv17a4eVgP+AMmNmzdiw+27UVlMIxbRw3C5V3a40DhCRSVlINzgb35h/DPj7dh74FDYIxiUL8rYFm1HbEUPMniysqjx06Ac46dO3dh8asvJX25ew90XccVvXteOXJI98OmE2p8cDIyMrtbDocAkOTW4HWpkABSEjSkelQELAdhm4NRgvbpXjiOwCWtPDCjDqQE2qe3gpQSXEp43ToSXDo4F5BSokNmOighUFUFjFHomgavxwVGCRzO4XIZ3048CBwpnQxVVcEYg2EYeOQ3f+xHGYPjOPB43E2TIau59/0+Y8gd0BSG1h4dQsY6DQSAkBKUEFRFHBRVxqiflmAAEkj1uVAWMCGqawZCSM05QkqccrAEtasKKSWEkPB63FAYg2HoZxuudk4/Rze8EV9iIhRFgcvlqvX/RqmtUofeKY3cyfjopIS94TDCtqh5qK/DMxB1BMqCFgAgyaNBUSgSXRoOF5WBEQJ52uMTQvAfg4WUoIzir2vWo5UvATu/3APD0OvQGYwqLy16GT5fIr744gukZ1/ZMSUtIwKEGx6cjHG/kgn9b4GMBLC9sBzr9pVASIBCwuG1H9YREkcqzBigPgMulSHRo6G00ozlPbLmuWFGLQgKcC5qTOtMJcN7//wUdjQCx7GDV/XO8Z5LX8exFaK3Gt2p3837ElI6J+3YsrH9tdeOzke0AcGRUuLSu1+WRqcBEKGKWOFICK7J8uGWXmlw6QyZPr0mqTv15EUVMbNKdKlI8RpQKEF5MAKFfr3+pDCKblkZ0CjQ2ucBYxSaqpwRIK/HDWloCAT83rpOnhcdOTjo/RXPdfS6E0pT0tOKG9Ss2t/2mykdfr72VSP7KohQOShTYNoC3VLceHNKDxACDP/D5xjRpTUGd0yCkBKQMdM6Wu1z3LqKFJ8LtiNQFbZqMmYA0BSGwb07gXOOtz/8AgQS+UeKoKkqvvn8QggIziFE3fscTFGDuuH2K6oaPcez87jASc2dtkHtNSIXVIEwqwCqgBAC0xYY2S0ZboPhs4JKfF4UxJAsXy17VxhFaVUUkBIeQ0FWqhdCSgQjNhglNcwIRSwseutjRE0TEDaE48CtURiaCika+bsEWeMGonExp90tc2bpfcflSmEDlglU92BO+U2PwSAloCsULrV2XSQlwChBaTCKUJTDYyjomJaIikAUDhcgqF1DJXoMWIzArVNAcEQjJkIBq9G7kvEUw7WOFJ7Up4iqAVYEILR6VeDrTYhY6JVA9RuWtXwUI0Bl2EZJtWl1apuEynAEnPNY91eeCueA7TjQVYYnfzYOf3jsLgzq3RXhqAXKGrdzG42Y9QMnengXIAWI7gZR9W9vp5hEaOw3U2uyMaJqUHQdpqQoC8dSi5zMJFSYAlTVwRQNiqLWFHxM0aCoGnwJHiR6XTB09ZwfidUaKiDxgUhIzKwtK8bO559/Xq5bt05Onjx5b53AKf1gMTGK/3U13/fBrTj4yWix78OxYt+HY8m/353kFBdcHd71d3DOESneD1F+6Oqidc9DSgk7UAqxc9VM+/i+3HA40H/P5nWQUqJVgobtq57bk54zsGv7PmM7bnt3MQghCFaWI7NNWn8lUnZrKBCbMfJXhWJmKnEaw0itsB4MhWIJpJAQnIMSKKdcw6lzuGPXuArKmBM1wwY0wIyYsY5AOBbShw4diuHDhyM1NbVrnR3yl/PGf3S2g3dNugNs5jQkujX4nxv/kfeemTEWQGDX0t++cOq4A7/8BQgZB9M0sfbNxZfjzcU1L/A3jz4iL23XDk/d324rgK0vz70fx4sr8Pm/C8AYrWGWEBK248T+lgK6ruPAwUJs2rIDg/r3gcswABo+DAgPqW7cCyHQOq1dWXnxAYVS5liRiGfwsDE7+udkfnX06FH4/X7Mmzcvc/78+QiFQgDwHxtncdVWi5f+iSxatAitk1Mwf8Hv5eW9+qC0tBRcCPx05t01jD90uPBoWVkZdu/efabErutfV6zA8mXL5MrVb8tNuw7jsWffQHllEMMG9ESrpAT4q4Lo3CETPS/rBDMSrWEQYxRPzn8OK//2LqZOvh1X5HQY361j5mhfUgLKKyrQq+fl2PbBn9cm+NL2maGq9MF5Y3ZsWLN05NIlS+TOnTuxcOHCqYSQYwBQXl6OsrIymKZ5YdetziRz/++1Yf86Zv2jpKwSBA4UEgv/RDhw7CgURmCZJsLhWMtViFg/2Y5GAaru8RikO4SAEDxIKYkojB2jBDAM91bN483v0rnLjjmzfryu2uR89ZkRvGDg9My7I5Dd62ovtYOQQkBwG9yxAMcGkQ4cboMKDgLx9aIetyE5h5QChNF8RplfZbSSMhpUGat0uT35wuFGnwED3nlgxtndQ52TyQsBzH0v785RVXW2dKKxIQERGxagkGBEgpJYlU9OGzA4fZBASulQQkAJOCEQBCCMEiG4nTT2tkkvTL995GcNoecFAUfz+k56k1Ig7CgIvjFhIURdh5eClJAopTRECXEAKI89ufDB3Ks67G0xy8HfWh4ec88fUtt3hx32gxIKyPNZ1SUOIHUAzoplL0+oz2dDF2Q5+GySnNl1Zmy87XxvTRwphZcSWrnqz69e09DANDk4PUZMke6kNHBuxZ3hfiPbjQjBM1RN37P6L6/kNZa+TWZWtz/9ac9g0UHYkSAIYQBEva4jpQRTmNcwjOWrl780oTF1bjLmHN7+/k7KYg2t+nEmVvxquoEEr++pxgamycDpPnLGspTsXnAioXr5mljdRKCoOlonp9/316ULH2gKvZvErNK69BvPa9ogPG5gKGOQQqJTTq9Rz/yqcUfdmhScbj+cId2tLwEPxlYg4pnqElJAUVRYkRB+++KL7fu2JoVNGUAatXy47vH1fUQ0tJ3YETAZ33wOdyyoioJAxUmsX/XqBSlzGtXnlORv304UNZbtIj7GaIYLZcVHLhgwjQpO9ojpq1t36gvHDMXRt41FJN1wo/RE4b6N7yy7YMA0KjhpPfNGCyta58+CTkUkVTdQcfLY8o1vL+mGCyyNAk72qHulKzkT3IkCdWCNlAKMMVDKEA0HHtqwsvFzmAsSra6Ys3Kgy+WDY1aB1SF0SyGgqAYsswrZOZcPemZ23YYZWyQ4kZIjmzwdUyHtMHCO0C0Eh264UVV6DO++9riXEBJCM5IGNau03GkbErsMBK/DRx9ScBjuBJQc+QrvLX6CNDdgGpw5yVeNyRV2JNanOdsytJSQkDDcCTi080NsfecVgmYqDcac1OtnSzW1PaQdOWs7QkoBUApVc+HAjvX5zRmYBmNOm4dWDvS0bgMRroqtrwt+RjNSFA3gFo7v3z7/8/eWPoxmLg3DHH/RJqIa1ZGJnBkYzQ0rEoRjmaO2rHy22QPTIMxpNXTaBs9lgyFCldWsqT2CJ7kD1ZWAwIkD+OCFWUZdRj++M8zxDRibK63oGfyMhBQcmicJJV9tw4cvziYtCZjzZk7KqJ9JLTULTqgClH498xeLSIDm9qFw81v415qFBC1Q6g1O51nLh4jUDuBmVXVOI2siEqEUiuLGgXWLIgUfLHOhhUq9zcoMlm8kmlErMknBwVQdgEThx28sbcnA1Js5KblTP3F1GwIRrqwZjZOcQzG8sCuOI1x8YOzBd198Cy1c6gWO96qxg6QdjfWET0UkTxLCh7/Ao89O8k5uhqVAk5hV2g2zpJrW4etMWHAwb2sEvlyP/Qsnk+8KMHEzp8fDy4eEk7JiI7jVg9nMnYSKDxej5G/zCL5jEhdzKsrLNlLNBXAbhKkgqgsnV/3uOwlMXOBk/HDmS65uQ8BDfhDDC+FYqPjHokX+j//0nQQmLrNiujdfOhaYNxl2SQG4v3hE2XvPr8NFiUn3+14blnHtjL9cROKiXJT/JP8PKQrzP7g26xAAAAAASUVORK5CYII=" alt="aver(r)."></span><nav id="tabs" aria-label="Pages"><button class="tab" data-a="page" data-id="analysis">Analysis</button><button class="tab" data-a="page" data-id="open">Open Trades</button><button class="tab" data-a="page" data-id="journal">Journal</button><button class="tab" data-a="page" data-id="dashboard">Dashboard</button><button class="tab" data-a="page" data-id="backtest">Backtest</button><button class="tab" data-a="page" data-id="reviews">Reviews</button><button class="tab" data-a="page" data-id="news">News</button></nav><span id="tbR" class="tbr"></span><button id="tbNew" data-a="newtrade">+ New trade</button></header>
+  <header id="topbar"><button id="menubtn" data-a="menu" aria-label="Menu">☰</button><span class="tlogo"><img src="data:image/png;base64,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" alt="aver(r)."></span><nav id="tabs" aria-label="Pages"><button class="tab" data-a="page" data-id="analysis">Analysis</button><button class="tab" data-a="page" data-id="open">Open Trades</button><button class="tab" data-a="page" data-id="journal">Journal</button><button class="tab" data-a="page" data-id="dashboard">Dashboard</button><button class="tab" data-a="page" data-id="backtest">Backtest</button><button class="tab" data-a="page" data-id="reviews">Reviews</button><button class="tab" data-a="page" data-id="news">News</button><button class="tab" data-a="page" data-id="rules">Rules</button></nav><span id="tbR" class="tbr"></span><button id="tbNew" data-a="newtrade">+ New trade</button></header>
+  <div id="rlStrip"></div><div id="rlCool"></div>
   <div id="pgA">
   <div class="dash-metrics jmetrics" aria-label="Research dashboard">
     <div class="metric"><span>Tracked assets</span><strong id="dashCoins">—</strong></div>
@@ -1164,6 +1249,7 @@ html.light .otbar .nw i{background:var(--upc);box-shadow:0 0 10px var(--upc)}
   <div id="pgO" hidden><div id="otWrap"></div><div id="otEmpty" class="jpanel" hidden><p class="hint" style="margin:0">No open trades with a plan right now. When Claude logs an open trade with its entry, SL, TP and rules, it shows up here with a live chart.</p></div></div>
   <div id="pgR" hidden><div id="rvWrap"></div></div>
   <div id="pgN" hidden><div id="nwWrap"></div></div>
+  <div id="pgL" hidden><div id="rlWrap"></div></div>
   <div id="pgM" hidden>
     <section class="jpanel"><div class="jph"><h3>Market read</h3><div class="dact"><button class="sm ghost" data-a="d_refresh">↻ Refresh</button><button class="sm ghost" data-a="d_reset">Reset live stats</button></div></div><div id="dTop"></div><div id="dSrc" class="dsrc"></div></section>
     <section class="jpanel"><div class="jph"><h3>Derivatives positioning <span class="jsub">· funding per 8h · open interest in USD</span></h3><div class="dact"><input id="dAdd" placeholder="Add coin (e.g. TAO)" maxlength="10" autocomplete="off"><button class="sm" data-a="d_addcoin">+ Add</button></div></div><div class="jtags" id="dWl" style="margin-bottom:12px"></div><div class="jscroll" id="dPos"></div></section>
@@ -1376,7 +1462,7 @@ function animNum(el,txt){
 function playEnter(){var w=document.querySelector(".wrap");if(!w)return;w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(enterT);enterT=setTimeout(function(){w.classList.remove("enter")},900)}
 function applyView(){var l=S.theme==="light";var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",l?"#f4f6f9":"#000000");document.documentElement.classList.toggle("light",l);document.documentElement.style.setProperty("--fs",S.fs||1);var b=document.getElementById("themeBtn");if(b)b.textContent=l?"Dark theme":"Light theme";[].forEach.call(document.querySelectorAll(".fsrow button"),function(x){x.classList.toggle("on",parseFloat(x.getAttribute("data-id"))===(S.fs||1))})}
 function setPage(p){
-  if(["open","journal","dashboard","backtest","reviews","news","data"].indexOf(p)<0)p="analysis";
+  if(["open","journal","dashboard","backtest","reviews","news","rules","data"].indexOf(p)<0)p="analysis";
   S.page=p;
   document.getElementById("pgA").hidden=p!=="analysis";
   document.getElementById("pgJ").hidden=p!=="journal";
@@ -1385,8 +1471,9 @@ function setPage(p){
   document.getElementById("pgR").hidden=p!=="reviews";
   document.getElementById("pgO").hidden=p!=="open";if(p==="open"&&typeof OT!=="undefined")OT.paint();
   document.getElementById("pgN").hidden=p!=="news";
+  document.getElementById("pgL").hidden=p!=="rules";
   [].forEach.call(document.querySelectorAll(".side-item,#tabs .tab"),function(b){b.classList.toggle("on",b.getAttribute("data-id")===p)});document.body.setAttribute("data-page",p);tbUpd();
-  document.title={open:"Open Trades",journal:"Journal",dashboard:"Dashboard",backtest:"Backtest",reviews:"Reviews",news:"News",data:"Data"}[p]||"Analysis";document.body.classList.toggle("pj",p==="journal");
+  document.title={open:"Open Trades",journal:"Journal",dashboard:"Dashboard",backtest:"Backtest",reviews:"Reviews",news:"News",rules:"Rules",data:"Data"}[p]||"Analysis";document.body.classList.toggle("pj",p==="journal");
   document.getElementById("side").classList.remove("open");
   dVis=p==="data";
   save();window.scrollTo(0,0);playEnter();updBar();
@@ -1394,6 +1481,7 @@ function setPage(p){
   if(p==="data")dEnter();
   if(p==="reviews"){rvRender();rvSync()}
   if(p==="news"){nwRender();nwSync()}
+  if(p==="rules"&&typeof rlRender==="function"){rlRender();rlCoolPaint()}
 }
 var TYPES=["Swing","Scalp"],DIRS=["Long","Short"],MODELS=["Three drives into MSB","Range Deviation","Trend Continuation","Breakout","VAH/VAL flip","S/R flip","No plan"],MODEL_RENAME={"3 Drives MSB":"Three drives into MSB","S/R Flip":"S/R flip"},RES=["Win","Loss","Breakeven","Still open"],DNAMES=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 var JM=(function(){var d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})(),JD="",jedit=null,jopen={},jdraft={},jpend={},jimgFor=null;
@@ -1915,7 +2003,7 @@ function jFocus(id){var t=document.getElementById("jn-"+id);if(t){t.focus();t.se
 function jAddImages(id,files){var fs=[].filter.call(files,function(f){return /^image\//.test(f.type)});if(!fs.length)return;Promise.all(fs.map(function(f){return shrink(f,900)})).then(function(a){jpend[id]=(jpend[id]||[]).concat(a.filter(Boolean));renderJournal();jFocus(id)})}
 function jAct(a,id,nid){
   var t;
-  if(a==="add"){var d=jread("jf-");if(!d.sym){jmsg("Enter a coin first.");return}if(d.date===null){jmsg("Enter the date as DD/MM/YYYY.");return}jmsg("");d.id=uid();d.notes=[];S.journal=S.journal||[];S.journal.push(d);JNEW=d.id;JEXP="";setTimeout(function(){JNEW=""},50);["coin","r","usdt","model2","model3"].forEach(function(k){var el=document.getElementById("jf-"+k);if(el)el.value=""});var m3=document.getElementById("jf-model3");if(m3)m3.style.display="none";document.getElementById("jnew").classList.remove("open");tbNewLbl();JM={y:new Date(d.date).getFullYear(),m:new Date(d.date).getMonth()}}
+  if(a==="add"){if(typeof rlCoolBlock==="function"&&rlCoolBlock())return;var d=jread("jf-");if(!d.sym){jmsg("Enter a coin first.");return}if(d.date===null){jmsg("Enter the date as DD/MM/YYYY.");return}jmsg("");if(typeof rlApplyCheck==="function")rlApplyCheck(d);d.id=uid();d.notes=[];S.journal=S.journal||[];S.journal.push(d);JNEW=d.id;JEXP="";setTimeout(function(){JNEW=""},50);["coin","r","usdt","model2","model3"].forEach(function(k){var el=document.getElementById("jf-"+k);if(el)el.value=""});var m3=document.getElementById("jf-model3");if(m3)m3.style.display="none";document.getElementById("jnew").classList.remove("open");tbNewLbl();JM={y:new Date(d.date).getFullYear(),m:new Date(d.date).getMonth()}}
   else if(a==="perf"){S.jperf=id}
   else if(a==="rmode"){S.jrange={mode:id,key:""};JSYNC=true}
   else if(a==="qmode"){S.jqr={mode:id,key:""}}
@@ -1961,7 +2049,7 @@ function act(a,id,nid){
   if(a==="theme"){S.theme=S.theme==="light"?"dark":"light";applyView();save();return}
   if(a==="fs"){S.fs=parseFloat(id)||1;applyView();save();return}
   if(a==="menu"){document.getElementById("side").classList.toggle("open");return}
-  if(a==="newtrade"){var nw=document.getElementById("jnew");if(S.page!=="journal"){setPage("journal");nw.classList.add("open")}else nw.classList.toggle("open");tbNewLbl();if(nw.classList.contains("open")){nw.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var c=document.getElementById("jf-coin");if(c)c.focus({preventScroll:true})},300)}return}
+  if(a==="newtrade"){if(typeof rlCoolBlock==="function"&&rlCoolBlock())return;var nw=document.getElementById("jnew");if(S.page!=="journal"){setPage("journal");nw.classList.add("open")}else nw.classList.toggle("open");tbNewLbl();if(nw.classList.contains("open")){nw.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var c=document.getElementById("jf-coin");if(c)c.focus({preventScroll:true})},300)}return}
   if(a==="page"){closeOpen();if(id===S.page){setPage(id);return}moSwap(function(){setPage(id)});return}
   if(a==="rv_kind"){S.rvkind=id;save();rvRender();return}
   if(a==="bt_freset"){S.btfilter={};save();btRender();return}
@@ -2191,7 +2279,7 @@ function repoSync(){
     var byId={};inc.forEach(function(t){if(t&&t.id)byId[t.id]=t});
     var out=[];(S.journal||[]).forEach(function(t){if(byId[t.id]){out.push(byId[t.id]);delete byId[t.id]}else if(!prev[t.id])out.push(t)});
     Object.keys(byId).forEach(function(id){out.push(byId[id])});
-    var bj=JSON.parse(before||"[]");S.journal=out;S.repoIds=inc.map(function(t){return t.id});migrate();
+    var bj=JSON.parse(before||"[]");S.journal=out;S.repoIds=inc.map(function(t){return t.id});migrate();if(typeof rlCheckSync==="function")rlCheckSync(bj,S.journal);
     if(JSON.stringify(S.journal)!==before){if(typeof moGlow==="function"&&bj.length)moGlow(moChanged(bj,S.journal));save();renderJournal()}else save();
   }).catch(function(){}).then(function(){repoBusy=false});
 }
@@ -2648,6 +2736,88 @@ var OT=(function(){
   return {paint:paint,refresh:refresh}})();
 (function(){var rj=renderJournal;renderJournal=function(){var r=rj.apply(this,arguments);try{if(S.page==="open")OT.paint()}catch(e){}return r}})();
 if(S.page==="open")OT.paint();
+/* ===== Rules page, pinned rules strip, pre-trade check, cool-down lock (Dec 2026) =====
+   Rules live in data/rules.json (fallback below). Break counts come from the live journal's mistake tags. */
+function rlDefault(){return {cooldownMin:30,groups:["Entry","Risk","Mindset","Exits"],rules:[
+  {id:"e1",g:"Entry",t:"Wait for the candle close. No entering on wicks.",short:"Wait for the close",tag:"Early entry",pin:1,chk:"Waited for the candle close, not a wick"},
+  {id:"e2",g:"Entry",t:"Only take one of my models. No setup, no trade.",short:"No setup, no trade",tag:"No plan",pin:2,chk:"This is one of my models"},
+  {id:"e3",g:"Entry",t:"Missed the entry? Let it go, don't chase.",short:"Don't chase",tag:"FOMO",pin:5,chk:"Not chasing a missed move"},
+  {id:"e4",g:"Entry",t:"Plan on the HTF first. No dropping to 1m without a plan.",short:"HTF plan first",tag:"Lost in LTF noise",chk:"Planned on the HTF first (12h / 4h levels marked)"},
+  {id:"r1",g:"Risk",t:"Max 2 new trades a day and 3 open at once.",short:"Max 2 trades a day",tag:"Overtrading",pin:4,chk:"Under 2 trades today and 3 open"},
+  {id:"r2",g:"Risk",t:"Same risk % on every account, set before entry.",short:"Same risk %",tag:"Oversized",chk:"Same risk % on every account"},
+  {id:"r3",g:"Risk",t:"Stop goes beyond structure, never inside the wick zone.",short:"Stop beyond structure",tag:"Poor SL placement",chk:"Stop is beyond structure"},
+  {id:"r4",g:"Risk",t:"No hedging open trades with a random opposite trade.",short:"No random hedges",tag:""},
+  {id:"m1",g:"Mindset",t:"After a loss or a mistake: 30 minutes off the screen.",short:"Loss or mistake: 30 min off",tag:"Revenge trading",pin:3,chk:"Not in a cool-down, calm, not angry"},
+  {id:"m2",g:"Mindset",t:"Set the bias before the session. Only flip on an HTF close.",short:"Bias before the session",tag:"Change of bias"},
+  {id:"m3",g:"Mindset",t:"Treat the BTC 45k long as already stopped out.",short:"BTC long is already stopped",tag:""},
+  {id:"m4",g:"Mindset",t:"Trade London and New York opens only.",short:"London / NY opens only",tag:"Bad entry time",chk:"Inside the London or New York open"},
+  {id:"x1",g:"Exits",t:"Take TP1 where the plan says. No moving targets.",short:"TP1 where planned",tag:"Greedy"},
+  {id:"x2",g:"Exits",t:"Exit rule hit means close. No holding and hoping.",short:"Exit rule hit = close",tag:"Held too long"},
+  {id:"x3",g:"Exits",t:"Never move the stop further away.",short:"Never widen the stop",tag:"Moved stop"}]}}
+function rlCfg(){if(!window._RLC)window._RLC=(S&&S.rlCache&&Array.isArray(S.rlCache.rules))?S.rlCache:rlDefault();return window._RLC}
+function rlRules(){return rlCfg().rules||[]}
+function rlPinned(){return rlRules().filter(function(r){return r.pin}).sort(function(a,b){return a.pin-b.pin})}
+function rlGIco(g){return {Entry:"↘",Risk:"◈",Mindset:"◐",Exits:"↗"}[g]||"•"}
+function rlLive(){return (S.journal||[])}
+function rlStats(){
+  var L=rlLive(),D=L.filter(isDone),C=mCost(D),n={};
+  L.forEach(function(t){mTags(t).forEach(function(k){n[k]=(n[k]||0)+1})});
+  return {n:n,C:C,total:L.length}}
+function rlWeek(key){var b=0,tr=0,by={};rlLive().forEach(function(t){if(ymd(wkStart(t.date))!==key)return;tr++;mTags(t).forEach(function(k){b++;by[k]=(by[k]||0)+1})});return {b:b,tr:tr,by:by}}
+function rlStreak(){var L=rlLive().slice().sort(function(a,b){return b.date-a.date}),s=0;for(var i=0;i<L.length;i++){if(mTags(L[i]).length)break;s++}return s}
+function rlRuleFor(tag){return rlRules().filter(function(r){return r.tag===tag})[0]}
+/* --- pinned strip (every page) --- */
+function rlStrip(){var e=document.getElementById("rlStrip");if(!e||typeof S==="undefined"||!S)return;var P=rlPinned();if(!P.length){e.innerHTML="";return}
+  var c=rlCoolLeft()>0;
+  e.innerHTML='<div class="rlstrip'+(c?" cool":"")+'" data-a="page" data-id="rules" role="link" tabindex="0" title="Open my rules"><span class="lab">'+(c?"Cooling down":"My rules")+'</span><div class="rls">'+P.map(function(r,i){return '<span class="r"><b>'+(i+1)+'</b>'+esc(r.short||r.t)+'</span>'}).join("")+'</div><span class="more">All '+rlRules().length+' ›</span></div>'}
+/* --- cool-down --- */
+function rlCoolMs(){return (rlCfg().cooldownMin||30)*60000}
+function rlCoolLeft(){var c=S&&S.rlCool;if(!c||!c.at)return 0;return Math.max(0,c.at+rlCoolMs()-Date.now())}
+function rlStartCool(why){S.rlCool={at:Date.now(),why:why||""};save();rlPaint()}
+function rlMMSS(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function rlCoolHTML(){var left=rlCoolLeft();if(!left)return "";var c=S.rlCool,pct=left/rlCoolMs(),C=2*Math.PI*52,st=new Date(c.at);
+  return '<section class="rlcool"><div class="ctop"><span class="lock">🔒</span>Cool-down · new trades locked</div><div class="big"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" class="rtr" stroke-width="7"/><circle id="rlRing" cx="60" cy="60" r="52" fill="none" class="rarc" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 60 60)"/></svg><div class="tm"><span id="rlTm">'+rlMMSS(left)+'</span><small>left</small></div></div><p class="why">Started at <b>'+pad2(st.getHours())+':'+pad2(st.getMinutes())+'</b>'+(c.why?' after '+esc(c.why):'')+'. Rule: after a loss or a mistake, '+(rlCfg().cooldownMin||30)+' minutes off the screen. Close the charts, take a walk.</p><div class="acts"><button class="sm ghost dis" disabled>+ New trade (locked)</button>'+(S.page!=="rules"?'<button class="sm ghost" data-a="page" data-id="rules">Read my rules</button>':'')+'</div></section>'}
+function rlCoolPaint(){var w=document.getElementById("rlCool");if(!w)return;var left=rlCoolLeft(),on=left>0;document.body.classList.toggle("rlcooling",on);
+  var b=document.getElementById("tbNew");if(b){b.classList.toggle("locked",on);if(on)b.textContent="🔒 "+rlMMSS(left);else if(/^🔒/.test(b.textContent))tbNewLbl()}
+  if(!on){if(w.innerHTML){w.innerHTML="";rlStrip()}return}
+  if(!document.getElementById("rlTm"))w.innerHTML=rlCoolHTML();
+  else{document.getElementById("rlTm").textContent=rlMMSS(left);var C=2*Math.PI*52;document.getElementById("rlRing").setAttribute("stroke-dasharray",(C*left/rlCoolMs()).toFixed(1)+" "+C.toFixed(1))}}
+function rlCoolBlock(){if(rlCoolLeft()<=0)return false;var w=document.getElementById("rlCool");if(w)w.scrollIntoView({behavior:"smooth",block:"start"});if(typeof jmsg==="function")jmsg("Cool-down: new trades are locked for "+rlMMSS(rlCoolLeft())+".");return true}
+/* trades that arrive from the repo with a loss or a mistake tag start the cool-down */
+function rlTs(v){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4}),\s*(\d{1,2}):(\d{2})/.exec(v||"");return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5]).getTime():0}
+function rlCheckSync(before,after){try{if(!before||!before.length)return;var old={};before.forEach(function(t){old[t.id]=t});var hit=null,hitAt=0,now=Date.now();
+  after.forEach(function(t){if(!t)return;var o=old[t.id],bad=t.result==="Loss"||mTags(t).length;if(!bad)return;
+    if(o&&(o.result==="Loss")===(t.result==="Loss")&&mTags(t).length<=mTags(o).length)return;
+    var at=(t.notes||[]).reduce(function(m,n){return Math.max(m,rlTs(n.ts))},0);if(!at||at>now+60000||now-at>=rlCoolMs())return;
+    if(at>hitAt){hit=t;hitAt=at}});
+  if(hit&&(!S.rlCool||S.rlCool.at<hitAt)){var tg=mTags(hit);S.rlCool={at:hitAt,why:"the "+hit.sym+" "+(hit.dir||"").toLowerCase()+" "+(tg.length?"was tagged "+tg.join(", "):"closed as a loss")};save();rlPaint()}}catch(e){}}
+/* --- pre-trade check inside the New trade form --- */
+function rlChkHTML(){var L=rlRules().filter(function(r){return r.chk});if(!L.length)return "";
+  return '<div class="rlchk"><div class="rlch"><b>Pre-trade check</b><span>Unticked boxes add their mistake tag</span></div>'+L.map(function(r){return '<label class="ck"><input type="checkbox" data-rlchk="'+esc(r.id)+'"><span class="box"></span><span class="tx">'+esc(r.chk)+'<em>Unticked → tags “'+esc(r.tag)+'”</em></span></label>'}).join("")+'</div>'}
+function rlChkInit(){var f=document.getElementById("jform");if(!f)return;var old=document.getElementById("rlChkW");if(old)old.remove();var d=document.createElement("div");d.id="rlChkW";d.innerHTML=rlChkHTML();var b=f.querySelector('[data-a="j_add"]');f.insertBefore(d,b)}
+function rlApplyCheck(d){var tags=[];[].forEach.call(document.querySelectorAll("[data-rlchk]"),function(x){var r=rlRules().filter(function(q){return q.id===x.getAttribute("data-rlchk")})[0];if(r&&!x.checked&&r.tag&&tags.indexOf(r.tag)<0)tags.push(r.tag);x.checked=false});
+  if(tags.length)d.tags=(d.tags||[]).concat(tags.filter(function(t){return (d.tags||[]).indexOf(t)<0}));
+  if(tags.length||d.result==="Loss")setTimeout(function(){rlStartCool("the "+d.sym+" "+(d.dir||"").toLowerCase()+" "+(tags.length?"was tagged "+tags.join(", "):"closed as a loss"))},0)}
+/* --- Rules page --- */
+function rlHero(st){var cur=ymd(wkStart(Date.now())),w=rlWeek(cur),bars="",mx=1,ws=[];
+  for(var i=5;i>=0;i--){var d=new Date(cur+"T12:00:00");d.setDate(d.getDate()-7*i);var x=rlWeek(ymd(d));ws.push({d:d,x:x,now:i===0});mx=Math.max(mx,x.b)}
+  ws.forEach(function(o){bars+='<div class="wk'+(o.now?" now":"")+'" title="Week '+esc(weekLabel(o.d))+' · '+o.x.b+' breaks in '+o.x.tr+' trades"><b>'+o.x.b+'</b><i style="height:'+Math.max(4,Math.round(o.x.b/mx*70))+'px"></i><span>'+o.d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</span></div>'});
+  var top=Object.keys(w.by).sort(function(a,b){return w.by[b]-w.by[a]})[0],tr=top&&rlRuleFor(top);
+  return '<div class="hero rlhero"><div><div class="hl">Rule breaks · this week</div><div class="hv">'+w.b+'<small>'+(w.b===1?"break":"breaks")+'</small></div><div class="hs">in <b>'+w.tr+(w.tr===1?" trade":" trades")+'</b>'+(top?' · most broken: <b>'+esc(tr?(tr.short||tr.t):top)+'</b>':'')+' · clean streak <b>'+rlStreak()+'</b></div></div><div class="weeks">'+bars+'</div></div>'}
+function rlRow(r,n,st){var c=r.tag?(st.n[r.tag]||0):null,mx=Math.max.apply(null,rlRules().map(function(q){return q.tag?(st.n[q.tag]||0):0}).concat([1])),tc=r.tag&&st.C.tags[r.tag],cost=tc?tc.cost*tc.n:0;
+  var hot=c!=null&&c>=Math.max(3,mx*0.5),clean=c===0;
+  var right=c==null?'<span class="c rem">Reminder</span>':'<span class="c">'+(clean?"Never broken":c+'× <small>broken</small>')+'</span><span class="bar"><i style="width:'+Math.round(c/mx*100)+'%"></i></span>'+(cost>0.005?'<span class="cost" title="R lost compared with your clean trades">costs '+(Math.round(cost*10)/10)+'R</span>':'');
+  return '<div class="rlrule'+(hot?" hot":"")+(clean?" clean":"")+'"><span class="n">'+n+'</span><div class="tx"><div class="t">'+esc(r.t)+(r.pin?'<span class="pin">Pinned</span>':'')+'</div><div class="w">'+(r.tag?'Tag if broken: <span>'+esc(r.tag)+'</span>':'Mindset reminder, no tag')+'</div></div><div class="bk">'+right+'</div></div>'}
+function rlRender(){var w=document.getElementById("rlWrap");if(!w)return;var st=rlStats(),cfg=rlCfg(),n=0;
+  var groups=(cfg.groups||[]).map(function(g){var L=rlRules().filter(function(r){return r.g===g});if(!L.length)return "";var tot=L.reduce(function(s,r){return s+(r.tag?(st.n[r.tag]||0):0)},0);
+    return '<div class="rlg"><div class="gh"><span class="ic">'+rlGIco(g)+'</span>'+esc(g)+' <em>· '+tot+(tot===1?" break":" breaks")+'</em></div>'+L.map(function(r){return rlRow(r,++n,st)}).join("")+'</div>'}).join("");
+  w.innerHTML=rlHero(st)+'<section class="jpanel"><div class="jph"><h3>Rules <span class="jsub">· '+rlRules().length+' rules · breaks from your '+st.total+' live trades</span></h3></div>'+groups+'<p class="dnote">Each rule is linked to one mistake tag, so the counts update by themselves when a trade is tagged. The cost is how much worse those trades did than your clean trades. To change a rule, its wording or which ones are pinned, just tell Claude.</p></section>'}
+function rlPaint(){rlStrip();rlCoolPaint();if(S.page==="rules")rlRender()}
+function rlSync(){if(location.protocol==="file:")return;fetch("data/rules.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!Array.isArray(d.rules))return;var s=JSON.stringify(d);if(s===JSON.stringify(S.rlCache||null))return;S.rlCache=d;window._RLC=d;save();rlChkInit();rlPaint()}).catch(function(){})}
+(function(){var rj=renderJournal;renderJournal=function(){var r=rj.apply(this,arguments);try{rlStrip();if(S.page==="rules")rlRender()}catch(e){}return r}})();
+setInterval(function(){if(S&&(S.rlCool||document.body.classList.contains("rlcooling")))rlCoolPaint()},1000);
+setInterval(rlSync,300000);
+rlChkInit();rlPaint();rlSync();
 </script>
 <script>
 /* Installable app: register the service worker (it never caches trade data). */
