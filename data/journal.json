@@ -2175,6 +2175,18 @@
             "ts": "18/12/2026, 08:33",
             "t": "Claude review\nDid right: HTF read (12h VAH flip) was valid. The first entry was half size, alerts and invalidation were set, and the SL was respected (no moving it to avoid the loss).\nDid wrong: entered and then added before the breakout you were trading. The SL sat right under the obvious liquidity (REQLs + VAH + FVG). Third long on the same side of the market, driven by BTC.\nBetter execution: wait for a 1h close above the swing high on volume, put the SL under the VAH/FVG zone (not just under the REQLs), and accept the lower RR or skip it. Or don't trade it and look only for a planned hedge short.\nLesson: max 2 positions on one side of the market. A third idea in the same direction must be a hedge or a pass. If the only stop that makes the RR work is the obvious liquidity, the trade isn't there.",
             "imgs": []
+          },
+          {
+            "id": "hypel1217n25",
+            "ts": "18/12/2026, 08:35",
+            "t": "🧠 MINDSET (during the trade): I was very anxious, switching charts left and right, angry because price didn't move while I was in drawdown. Not calm at all. That alone was the sign to stop for the day, close everything, take a break and come back fresh.",
+            "imgs": []
+          },
+          {
+            "id": "hypel1217n26",
+            "ts": "18/12/2026, 08:35",
+            "t": "🧠 MINDSET (aftermath, 18 Dec): BTC came down to my add level, but after this trade I'm scared to add and doubting whether BTC bottomed on Tuesday. One bad trade is spilling into my plan for the other positions. Keeping BTC + LIT open because the bias hasn't changed; adding only if I see strength.",
+            "imgs": []
           }
         ],
         "shots": {
