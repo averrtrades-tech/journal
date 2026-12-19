@@ -1375,7 +1375,85 @@
             "t": "Claude review\nDid right: Clear HTF thesis (daily S/R flip, 12h supply + golden pocket, 4h SFP at the weekly open). Added only after a real 1h trigger (MSB, retrace, SFP) with a tighter stop and ~3R. Paid yourself at planned levels (LTF demand + golden pocket at ~1.87, then the fibs at ~1.85) instead of hoping for the full TP. Closed before the weekend to plan without bias.\nDid wrong: Early entry on the first position (no LTF trigger). The original stop stayed at 2.083 after the add said the trade was wrong above 2.02, so total risk was briefly ~1.33R.\nBetter execution: Wait for the 1h MSB + retrace for the main entry (the add proved it came), or start smaller and size up on the trigger. When you add, move every stop to the new invalidation.\nLesson: Your best R came from the confirmed add plus planned partials. Confirmation costs a bit of price but buys a tighter stop, a bigger size and calmer management.",
             "imgs": []
           }
-        ]
+        ],
+        "ann": {
+          "entry": [
+            {
+              "k": "circle",
+              "x": 0.5583,
+              "y": 0.3901,
+              "w": 0.1278,
+              "h": 0.156
+            },
+            {
+              "k": "text",
+              "x": 0.5833,
+              "y": 0.2666,
+              "t": "SFP + RSI div",
+              "s": 0.03,
+              "rot": -4
+            },
+            {
+              "k": "box",
+              "x": 0.3028,
+              "y": 0.3485,
+              "w": 0.3083,
+              "h": 0.0806,
+              "c": "ink"
+            },
+            {
+              "k": "text",
+              "x": 0.3111,
+              "y": 0.3277,
+              "t": "old support = new resistance",
+              "s": 0.0244,
+              "rot": -2,
+              "c": "ink"
+            },
+            {
+              "k": "arrow",
+              "pts": [
+                [
+                  0.6222,
+                  0.4681
+                ],
+                [
+                  0.6778,
+                  0.5462
+                ],
+                [
+                  0.7222,
+                  0.6502
+                ],
+                [
+                  0.7556,
+                  0.7022
+                ]
+              ]
+            },
+            {
+              "k": "line",
+              "pts": [
+                [
+                  0.6,
+                  0.7282
+                ],
+                [
+                  0.8278,
+                  0.736
+                ]
+              ]
+            },
+            {
+              "k": "text",
+              "x": 0.6722,
+              "y": 0.8062,
+              "t": "TP hit  +3R",
+              "s": 0.0356,
+              "rot": -3
+            }
+          ]
+        }
       },
       {
         "sym": "ARB",
