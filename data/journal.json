@@ -2449,6 +2449,4599 @@
             }
           ]
         }
+      },
+      {
+        "sym": "CRV",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 3,
+        "usdt": 0,
+        "date": 1767268800000,
+        "id": "nr9oudo",
+        "notes": [
+          {
+            "id": "nr9oudoh",
+            "t": "Imported from Notion journal (January 2026). Account: Breakout. Entry 0.362, exit 0.45. P&L: 0 USDT. Notion note: Range deviation, triple tap.",
+            "ts": "01 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nr9oudoc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "01 Jan 2026",
+            "imgs": [
+              "data/img/notion/nr9oudo-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nr9oudo-1.jpg"
+        }
+      },
+      {
+        "sym": "SOL",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 3.4,
+        "usdt": 1780,
+        "date": 1767268800000,
+        "id": "ncuzren",
+        "notes": [
+          {
+            "id": "ncuzrenh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 124, exit 146.8. P&L: +1780 USDT. Notion note: Range deviation + reclaim.",
+            "ts": "01 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "ncuzrenc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "01 Jan 2026",
+            "imgs": [
+              "data/img/notion/ncuzren-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/ncuzren-1.jpg"
+        }
+      },
+      {
+        "sym": "XRP",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 3.3,
+        "usdt": 1732,
+        "date": 1767268800000,
+        "id": "nun5z3j",
+        "notes": [
+          {
+            "id": "nun5z3jh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 1.891, exit 2.28. P&L: +1732 USDT. Notion note: Range lows taken, deviation, reclaim of range lows.",
+            "ts": "01 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nun5z3jc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "01 Jan 2026",
+            "imgs": [
+              "data/img/notion/nun5z3j-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nun5z3j-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -400,
+        "date": 1767614400000,
+        "id": "nk8pk3y",
+        "notes": [
+          {
+            "id": "nk8pk3yh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 93300, exit 94000. P&L: -400 USDT. Notion note: Asia high taken, sweep of the sweep. Monday dump after weekend pump?.",
+            "ts": "05 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nk8pk3yc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "05 Jan 2026",
+            "imgs": [
+              "data/img/notion/nk8pk3y-1.jpg"
+            ]
+          },
+          {
+            "id": "nk8pk3y0",
+            "t": "Shorted BTC too early and got stopped out. My original plan, which was more of a swing, is in profit for now.",
+            "ts": "05 Jan 2026",
+            "imgs": [
+              "data/img/notion/nk8pk3y-2.jpg"
+            ]
+          },
+          {
+            "id": "nk8pk3y1",
+            "t": "15m: last night I wanted to short again and waited for LTF exhaustion + MSB; it triggered after I went to sleep. Momentum on 15m stalled, RSI lost strength and volume dropped, then MSB + retrace, entry where circled. High RR, high probability, would be in profit now. Possible we sweep the Monday highs again into US open and then go down.",
+            "ts": "05 Jan 2026",
+            "imgs": [
+              "data/img/notion/nk8pk3y-3.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nk8pk3y-1.jpg"
+        }
+      },
+      {
+        "sym": "XLM",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -650,
+        "date": 1767873600000,
+        "id": "nogyr3x",
+        "notes": [
+          {
+            "id": "nogyr3xh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 0.22924, exit 0.216. P&L: -650 USDT.",
+            "ts": "08 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nogyr3xc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "08 Jan 2026",
+            "imgs": [
+              "data/img/notion/nogyr3x-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nogyr3x-1.jpg"
+        }
+      },
+      {
+        "sym": "ZEC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -0.4,
+        "usdt": -200,
+        "date": 1767873600000,
+        "id": "nkxwnre",
+        "notes": [
+          {
+            "id": "nkxwnreh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 458, exit 432. P&L: -200 USDT.",
+            "ts": "08 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nkxwnrec",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "08 Jan 2026",
+            "imgs": [
+              "data/img/notion/nkxwnre-1.jpg"
+            ]
+          },
+          {
+            "id": "nkxwnre0",
+            "t": "Daily: closed the trade early because I didn't like the daily close + BTC and ETH look weak.",
+            "ts": "08 Jan 2026",
+            "imgs": [
+              "data/img/notion/nkxwnre-2.jpg"
+            ]
+          },
+          {
+            "id": "nkxwnre1",
+            "t": "15m: looks like a retest, and on 15m it did this. Right after I longed, fake news came out that the developers had quit, which caused the drop. Maybe I long again if the daily key level flips; otherwise this looks like a retest before lower.",
+            "ts": "08 Jan 2026",
+            "imgs": [
+              "data/img/notion/nkxwnre-3.jpg"
+            ]
+          },
+          {
+            "id": "nkxwnre2",
+            "t": "After: good thing I closed for -$200 yesterday; otherwise I'd have woken up to the -$700 SL hit.",
+            "ts": "08 Jan 2026",
+            "imgs": [
+              "data/img/notion/nkxwnre-4.jpg"
+            ]
+          },
+          {
+            "id": "nkxwnre3",
+            "t": "Exit: it was obvious price was only retesting and filling the imbalance. When 15m went back into the range and made a deviation, I closed at about $435.",
+            "ts": "08 Jan 2026",
+            "imgs": [
+              "data/img/notion/nkxwnre-5.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nkxwnre-1.jpg"
+        }
+      },
+      {
+        "sym": "ASTER",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -626,
+        "date": 1768046400000,
+        "id": "nmecosf",
+        "notes": [
+          {
+            "id": "nmecosfh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 0.725, exit 0.695. P&L: -626 USDT.",
+            "ts": "10 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nmecosfc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Jan 2026",
+            "imgs": [
+              "data/img/notion/nmecosf-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nmecosf-1.jpg"
+        }
+      },
+      {
+        "sym": "SUI",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -375,
+        "date": 1768392000000,
+        "id": "nhyf9sx",
+        "notes": [
+          {
+            "id": "nhyf9sxh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 1.85, exit 1.885. P&L: -375 USDT. Notion note: Reclaim of 4h range high + VAH.",
+            "ts": "14 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nhyf9sxc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "14 Jan 2026",
+            "imgs": [
+              "data/img/notion/nhyf9sx-1.jpg"
+            ]
+          },
+          {
+            "id": "nhyf9sx0",
+            "t": "Very clean setup, but the loss may be because I was too greedy and didn't put the SL above the real high. Wasn't very positive on shorts here, but the SUI setup was clean; BTC pumped at NY open and right after swept yesterday's highs + BTC.D pumped.",
+            "ts": "14 Jan 2026",
+            "imgs": [
+              "data/img/notion/nhyf9sx-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Greedy",
+          "Poor SL placement"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nhyf9sx-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -640,
+        "date": 1768564800000,
+        "id": "nwwqc38",
+        "notes": [
+          {
+            "id": "nwwqc38h",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 95000, exit 94200. P&L: -640 USDT. Notion note: Setup from Lala's stream.",
+            "ts": "16 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwwqc38c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "16 Jan 2026",
+            "imgs": [
+              "data/img/notion/nwwqc38-1.jpg"
+            ]
+          },
+          {
+            "id": "nwwqc380",
+            "t": "Review of 3 losing trades (BTC, LDO, SOL): structurally they were good trades, but news came out, BTC dropped while BTC.D rose, and alts fell 10%.",
+            "ts": "16 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwwqc381",
+            "t": "Mistake 1 - ignored the BTC.D chart: yesterday it broke out and retested, and I still stayed in LDO and SOL instead of closing them.",
+            "ts": "16 Jan 2026",
+            "imgs": [
+              "data/img/notion/nwwqc38-2.jpg"
+            ]
+          },
+          {
+            "id": "nwwqc382",
+            "t": "Mistake 2 - too much exposure: 3 trades on 2 accounts, ALL opened over the weekend (BTC Friday night, LDO Saturday, SOL Sunday). Makes no sense to be exposed over the weekend when the market barely moves; Monday usually decides the week. Should have waited for Monday. Better to have only 1 trade open, calmer and more relaxed.",
+            "ts": "16 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwwqc383",
+            "t": "Mistake 3 - no breakeven: after yesterday evening's pump I should have moved all trades to breakeven. Same story last week: pump in the evening/night, then straight back down. I had plenty of chances to protect and didn't.",
+            "ts": "16 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwwqc384",
+            "t": "Mistake 4 - too bullish bias: that's why I opened SOL and LDO, expecting a Sunday pump that never came. Breakout account went from +4% to +0.5%, Hyro account now -3.5%. Not a good feeling, but temporary.",
+            "ts": "16 Jan 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nwwqc38-1.jpg"
+        }
+      },
+      {
+        "sym": "SOL",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Trend Continuation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -470,
+        "date": 1768737600000,
+        "id": "nak1vrj",
+        "notes": [
+          {
+            "id": "nak1vrjh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 142, exit 139.8. P&L: -470 USDT. Notion note: Low timeframe BoS, retrace into 0.75.",
+            "ts": "18 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nak1vrjc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "18 Jan 2026",
+            "imgs": [
+              "data/img/notion/nak1vrj-1.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nak1vrj-1.jpg"
+        }
+      },
+      {
+        "sym": "LDO",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -650,
+        "date": 1768737600000,
+        "id": "nnvgfyg",
+        "notes": [
+          {
+            "id": "nnvgfygh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 0.605, exit 0.59. P&L: -650 USDT. Notion note: Range deviation.",
+            "ts": "18 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nnvgfygc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "18 Jan 2026",
+            "imgs": [
+              "data/img/notion/nnvgfyg-1.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nnvgfyg-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Trend Continuation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -550,
+        "date": 1768996800000,
+        "id": "nm80o2r",
+        "notes": [
+          {
+            "id": "nm80o2rh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 88700, exit 87600. P&L: -550 USDT. Notion note: Low TF BoS, retrace, long higher low.",
+            "ts": "21 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nm80o2rc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "21 Jan 2026",
+            "imgs": [
+              "data/img/notion/nm80o2r-1.jpg"
+            ]
+          },
+          {
+            "id": "nm80o2r0",
+            "t": "Entry: LTF BoS, retrace, longed the higher low. Very clean execution. Trade was almost 2R in profit, but I didn't move SL to BE and it hit my SL.",
+            "ts": "21 Jan 2026",
+            "imgs": [
+              "data/img/notion/nm80o2r-2.jpg"
+            ]
+          },
+          {
+            "id": "nm80o2r1",
+            "t": "Mistake: didn't take some profit at the obvious high and then move SL to BE, or at least under the low at entry. Pretty dumb, but moving on.",
+            "ts": "21 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nm80o2r2",
+            "t": "HTF: I also missed that we are now below the important HTF level that was resistance, then support, and is now resistance again. That alone was reason to take profit and move SL to BE.",
+            "ts": "21 Jan 2026",
+            "imgs": [
+              "data/img/notion/nm80o2r-3.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Greedy"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nm80o2r-1.jpg"
+        }
+      },
+      {
+        "sym": "ROSE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -450,
+        "date": 1769083200000,
+        "id": "nfno6b9",
+        "notes": [
+          {
+            "id": "nfno6b9h",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 0.1966, exit 0.17. P&L: -450 USDT. Notion note: Daily break above level.",
+            "ts": "22 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nfno6b9c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "22 Jan 2026",
+            "imgs": [
+              "data/img/notion/nfno6b9-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nfno6b9-1.jpg"
+        }
+      },
+      {
+        "sym": "FARTCOIN",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1769515200000,
+        "id": "ng8f1cb",
+        "notes": [
+          {
+            "id": "ng8f1cbh",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 0.29, exit 0.29. P&L: 0 USDT.",
+            "ts": "27 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "ng8f1cbc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "27 Jan 2026",
+            "imgs": [
+              "data/img/notion/ng8f1cb-1.jpg"
+            ]
+          },
+          {
+            "id": "ng8f1cb0",
+            "t": "Price respected the range lows and VAL, so I longed. When the first high was swept I moved SL to breakeven and got stopped out. BTC dropped at NY open and started a rounded bottom, so my plan was BTC pumps today/tomorrow into FOMC and then drops.",
+            "ts": "27 Jan 2026",
+            "imgs": [
+              "data/img/notion/ng8f1cb-2.jpg"
+            ]
+          },
+          {
+            "id": "ng8f1cb1",
+            "t": "If I see strength in BTC I'll probably long again. This time I didn't repeat the mistake of not moving SL to BE after the first high was swept, so I wasn't punished. Last week on BTC I didn't do it and lost 1R.",
+            "ts": "27 Jan 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/ng8f1cb-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.4,
+        "usdt": -350,
+        "date": 1769688000000,
+        "id": "nhbrpoi",
+        "notes": [
+          {
+            "id": "nhbrpoih",
+            "t": "Imported from Notion journal (January 2026). Account: Hyro. Entry 96417, exit 95800. P&L: -350 USDT.",
+            "ts": "29 Jan 2026",
+            "imgs": []
+          },
+          {
+            "id": "nhbrpoic",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "29 Jan 2026",
+            "imgs": [
+              "data/img/notion/nhbrpoi-1.jpg"
+            ]
+          },
+          {
+            "id": "nhbrpoi0",
+            "t": "Idea: catch a higher low after the NY open dump. There was a big pool of liquidity and the Monday range low, so I tried a long. Wasn't confident, so I risked only 0.35%. The trade made no sense because it wasn't my model; honestly not sure why I took it. Tried something new and saw it's not it.",
+            "ts": "29 Jan 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nhbrpoi-1.jpg"
+        }
+      },
+      {
+        "sym": "STX",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -560,
+        "date": 1770033600000,
+        "id": "nudd467",
+        "notes": [
+          {
+            "id": "nudd467h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.2911, exit 0.297. P&L: -560 USDT.",
+            "ts": "02 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nudd467c",
+            "t": "Chart posted on X: https://x.com/i/status/2018315654621774005",
+            "ts": "02 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nudd4670",
+            "t": "Opened the trade at 10 PM (mistake 1). Already thinking about closing it because I don't like it. Didn't do enough analysis and rushed.",
+            "ts": "02 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nudd4671",
+            "t": "HTF reason: STX had a big run today, came into an important supply level and swept the range highs where we displaced down from. TP: important support + 0.5 fib retracement, will probably adjust based on tomorrow's PA.",
+            "ts": "02 Feb 2026",
+            "imgs": [
+              "data/img/notion/nudd467-1.jpg"
+            ]
+          },
+          {
+            "id": "nudd4672",
+            "t": "Weekly: didn't wait for an LTF BoS (mistake 2). Also missed a WEEKLY FVG + REQHs just above my entry (mistake 3).",
+            "ts": "02 Feb 2026",
+            "imgs": [
+              "data/img/notion/nudd467-2.jpg"
+            ]
+          },
+          {
+            "id": "nudd4673",
+            "t": "BTC: didn't check BTC properly (mistake 4). BTC sits on an important support + PoC; for my trade to work BTC has to lose that level.",
+            "ts": "02 Feb 2026",
+            "imgs": [
+              "data/img/notion/nudd467-3.jpg"
+            ]
+          },
+          {
+            "id": "nudd4674",
+            "t": "15m: to make it much safer I should have waited for this BoS on 15m, even better 30m, and for BTC to lose the PoC / make its own BoS.",
+            "ts": "02 Feb 2026",
+            "imgs": [
+              "data/img/notion/nudd467-4.jpg"
+            ]
+          },
+          {
+            "id": "nudd4675",
+            "t": "Result: SL hit. Very poor analysis on my side and not my model at all. I really don't know why I always rush into trades.",
+            "ts": "02 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Bad entry time",
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nudd467-1.jpg"
+        }
+      },
+      {
+        "sym": "LIT",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.8,
+        "usdt": -400,
+        "date": 1770120000000,
+        "id": "nk054nz",
+        "notes": [
+          {
+            "id": "nk054nzh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 1.56, exit 1.36. P&L: -400 USDT. Notion note: Range deviation, BoS, retrace.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nk054nzc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/nk054nz-1.jpg"
+            ]
+          },
+          {
+            "id": "nk054nz0",
+            "t": "Very clean trade by my model: range deviation, reclaim, BoS, retrace.",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/nk054nz-2.jpg"
+            ]
+          },
+          {
+            "id": "nk054nz1",
+            "t": "Yesterday BTC dropped more than 10% while LIT held the 1.58 level, but BTC printed a liquidation candle and that hit my SL. Nothing to say.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nk054nz2",
+            "t": "4H warning: we couldn't accept above VAL on 4h. That was the one sign of weakness and I honestly ignored it.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nk054nz3",
+            "t": "Thought about moving SL below that wick low (mine was right at the low), but it would have been hit anyway and moving SL is against my rules. LIT still looks strong; if 4h structure turns I'll long again.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nk054nz-1.jpg"
+        }
+      },
+      {
+        "sym": "BNB",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1770120000000,
+        "id": "ndkyayq",
+        "notes": [
+          {
+            "id": "ndkyayqh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 751, exit 750. P&L: 0 USDT.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "ndkyayqc",
+            "t": "Chart posted on X: https://x.com/i/status/2018972068285423642",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {}
+      },
+      {
+        "sym": "ETH",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Three drives into MSB",
+        "result": "Loss",
+        "r": -0.75,
+        "usdt": -350,
+        "date": 1770120000000,
+        "id": "n3s195j",
+        "notes": [
+          {
+            "id": "n3s195jh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 2241, exit 2157. P&L: -350 USDT.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n3s195jc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/n3s195j-1.jpg"
+            ]
+          },
+          {
+            "id": "n3s195j0",
+            "t": "Plan: ETH was lagging BTC. I planned to long BTC at the range lows and wanted ETH to form a three-drive pattern with bullish divergence first, but for some reason I also longed ETH at the range lows and got punished.",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/n3s195j-2.jpg"
+            ]
+          },
+          {
+            "id": "n3s195j1",
+            "t": "I even posted on X that we could drop hard again because we front-ran a very important low on BTC and ETH, then forgot about that scenario. Exactly that happened: three-drive pattern.",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/n3s195j-3.jpg"
+            ]
+          },
+          {
+            "id": "n3s195j2",
+            "t": "Psychology: this made me very angry. Same story again: on Sunday I found a nice HYPE setup but skipped it because I didn't want weekend exposure. It did 6R, while for 2 days I opened silly trades and lost 2R.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n3s195j-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.6,
+        "usdt": -290,
+        "date": 1770120000000,
+        "id": "nmsnd8d",
+        "notes": [
+          {
+            "id": "nmsnd8dh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 75750, exit 74400. P&L: -290 USDT.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nmsnd8dc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/nmsnd8d-1.jpg"
+            ]
+          },
+          {
+            "id": "nmsnd8d0",
+            "t": "Took 4 trades at once (BTC, ETH, BNB, LIT) to spread risk, about 2R total as if it were 2 trades. BNB and LIT were quite strong vs ETH and BTC.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nmsnd8d1",
+            "t": "4H: how could I see bullish structure while a VERY important low sat right below, front-run by $100? No BoS on 4h, couldn't even reach the FVG: clear weakness. Without a BoS the trend is still DOWN, so shorts at highs have the edge, not longs at lows.",
+            "ts": "03 Feb 2026",
+            "imgs": [
+              "data/img/notion/nmsnd8d-2.jpg"
+            ]
+          },
+          {
+            "id": "nmsnd8d2",
+            "t": "Psychology: feels like I make the same mistakes every day and don't learn. Mentally in a hole after losing the last 14 trades. Account close to $93k. Rule: IN A DOWNTREND SHORT THE HIGHS, IN AN UPTREND LONG THE LOWS.",
+            "ts": "03 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nmsnd8d-1.jpg"
+        }
+      },
+      {
+        "sym": "CVX",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 3,
+        "usdt": 1450,
+        "date": 1770206400000,
+        "id": "nr3pe29",
+        "notes": [
+          {
+            "id": "nr3pe29h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 1.9144, exit 1.707. P&L: +1450 USDT. Notion note: Acceptance into the Monday range.",
+            "ts": "04 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nr3pe29c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/nr3pe29-1.jpg"
+            ]
+          },
+          {
+            "id": "nr3pe290",
+            "t": "First winning trade after 15 losers! Profit covered the losses of the previous 5 trades. That's why win rate matters less than risk management.",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/nr3pe29-2.jpg"
+            ]
+          },
+          {
+            "id": "nr3pe291",
+            "t": "4H: CVX flipped a very important level on 4h, but BTC was weak, so I also considered it falling back below the level to short it.",
+            "ts": "04 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nr3pe292",
+            "t": "Mistake 1 - aggressive entry: I wanted to short as soon as we fell below the Sunday High, knowing the Monday high was the key zone. Didn't wait for confirmation that we'd trade back into the Monday range; price gave several retests of the Monday High for a safer entry.",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/nr3pe29-3.jpg"
+            ]
+          },
+          {
+            "id": "nr3pe293",
+            "t": "Mistake 2 - wanted to extend TP to 1.677 (Monday Low) but decided not to be greedy, since we were at a zone with high bounce odds + BTC had just swept.",
+            "ts": "04 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nr3pe294",
+            "t": "Mistake 3 - aggressive SL: SL should have been at the marked high, but I wanted a better RR, so I kept worrying about getting stopped and was glued to TradingView.",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/nr3pe29-4.jpg"
+            ]
+          },
+          {
+            "id": "nr3pe295",
+            "t": "Result: the move was 5R, but with smaller risk it ended at 3R for $1450. Broke the losing streak, much more confident. Good that I exited and wasn't greedy, LTF already bouncing. Profits never hurt anyone. BIG W!",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/nr3pe29-5.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Poor SL placement"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nr3pe29-1.jpg"
+        }
+      },
+      {
+        "sym": "HYPE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -260,
+        "date": 1770206400000,
+        "id": "ngd8afp",
+        "notes": [
+          {
+            "id": "ngd8afph",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 33.974, exit 35.65. P&L: -260 USDT. Notion note: Acceptance into Monday High, short to Monday Low.",
+            "ts": "04 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "ngd8afpc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/ngd8afp-1.jpg"
+            ]
+          },
+          {
+            "id": "ngd8afp0",
+            "t": "Idea: HYPE started trading back into the Monday range; when it pumped at NY open I expected a deviation and shorted the range highs.",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/ngd8afp-2.jpg"
+            ]
+          },
+          {
+            "id": "ngd8afp1",
+            "t": "Mistake: didn't wait for the deviation to confirm, I tried to predict it. With 2 other trades open I risked only 0.5R, which was smart. If it accepts back into the range and trades into the FVG I'll short again with 1R, much higher quality.",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/ngd8afp-3.jpg"
+            ]
+          },
+          {
+            "id": "ngd8afp2",
+            "t": "2H: could have closed / de-risked right after this 2h close outside the range / value area. Also skeptical since HYPE was the strongest alt and BTC likely near a bottom. Vision was fine, execution was poor: I DIDN'T WAIT FOR DEVIATION CONFIRMATION.",
+            "ts": "04 Feb 2026",
+            "imgs": [
+              "data/img/notion/ngd8afp-4.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/ngd8afp-1.jpg"
+        }
+      },
+      {
+        "sym": "SOL",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -250,
+        "date": 1770292800000,
+        "id": "nm82i1l",
+        "notes": [
+          {
+            "id": "nm82i1lh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 79.68, exit 77.5. P&L: -250 USDT.",
+            "ts": "05 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nm82i1lc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "05 Feb 2026",
+            "imgs": [
+              "data/img/notion/nm82i1l-1.jpg"
+            ]
+          },
+          {
+            "id": "nm82i1l0",
+            "t": "HTF: pure troll trade / scalp, not my model. After an aggressive evening sell-off we got the first LTF BoS of the day, and SOL was at an important HTF zone (0.75, monthly FVG, swept the weekly low).",
+            "ts": "05 Feb 2026",
+            "imgs": [
+              "data/img/notion/nm82i1l-2.jpg"
+            ]
+          },
+          {
+            "id": "nm82i1l1",
+            "t": "Entry: tried it with low expectations, risked 0.5R or a bit less.",
+            "ts": "05 Feb 2026",
+            "imgs": [
+              "data/img/notion/nm82i1l-3.jpg"
+            ]
+          },
+          {
+            "id": "nm82i1l2",
+            "t": "Lesson: not my model, shallow analysis, no surprise it lost. ALWAYS WAIT FOR THE LIQUIDATION CANDLE AFTER AN AGGRESSIVE DROP. It came one hour after my entry.",
+            "ts": "05 Feb 2026",
+            "imgs": [
+              "data/img/notion/nm82i1l-4.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "No plan",
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nm82i1l-1.jpg"
+        }
+      },
+      {
+        "sym": "XLM",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.4,
+        "usdt": -190,
+        "date": 1770465600000,
+        "id": "nw103dg",
+        "notes": [
+          {
+            "id": "nw103dgh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.16138, exit 0.16308. P&L: -190 USDT.",
+            "ts": "07 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nw103dgc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/nw103dg-1.jpg"
+            ]
+          },
+          {
+            "id": "nw103dg0",
+            "t": "Similar concept to CHZ, but after focusing on the HTF I saw shorting wasn't smart and CLOSED EARLY.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/nw103dg-2.jpg"
+            ]
+          },
+          {
+            "id": "nw103dg1",
+            "t": "30m: range highs swept, then BoS without reaching the range lows, so shorting the retest of the range highs made sense. REQL at the range lows = TP.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/nw103dg-3.jpg"
+            ]
+          },
+          {
+            "id": "nw103dg2",
+            "t": "LTF: waited for a BoS after the wick and retest of the highs, entered on the retrace.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/nw103dg-4.jpg"
+            ]
+          },
+          {
+            "id": "nw103dg3",
+            "t": "Mistakes: poor HTF analysis, we had just swept the 10/10 wick and reclaimed it on 4h (strong pump potential). Closed early because I changed my mind; maybe a mistake since price is now dropping hard.",
+            "ts": "07 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Change of bias",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nw103dg-1.jpg"
+        }
+      },
+      {
+        "sym": "CHZ",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.8,
+        "usdt": -400,
+        "date": 1770465600000,
+        "id": "ndzvgpm",
+        "notes": [
+          {
+            "id": "ndzvgpmh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.04257, exit 0.04325. P&L: -400 USDT.",
+            "ts": "07 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "ndzvgpmc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/ndzvgpm-1.jpg"
+            ]
+          },
+          {
+            "id": "ndzvgpm0",
+            "t": "Lost 2 trades today that looked great at first; in hindsight I tried SHORTING two of the stronger coins. Traded on a Saturday again and it went badly, as usual. Looked at both on too low a timeframe.",
+            "ts": "07 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "ndzvgpm1",
+            "t": "LTF: saw a low TF range on CHZ, deviation, bearish 30m close, then waited for BoS and a retrace into the range highs.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/ndzvgpm-2.jpg"
+            ]
+          },
+          {
+            "id": "ndzvgpm2",
+            "t": "HTF: trading into daily resistance and swept the Previous Day High.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/ndzvgpm-3.jpg"
+            ]
+          },
+          {
+            "id": "ndzvgpm3",
+            "t": "30m: the bearish 30m candle also swept 2 important EQHs.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/ndzvgpm-4.jpg"
+            ]
+          },
+          {
+            "id": "ndzvgpm4",
+            "t": "ETH: bias BEARISH also because ETH printed a weird candle shortly before that swept all the important highs.",
+            "ts": "07 Feb 2026",
+            "imgs": [
+              "data/img/notion/ndzvgpm-5.jpg"
+            ]
+          },
+          {
+            "id": "ndzvgpm5",
+            "t": "Mistakes: CHZ was one of the few coins green on the day = strong, better for longs. Wanted SL lower and changed it mid-trade: greedy for RR, then moved SL when price approached it.",
+            "ts": "07 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Moved stop",
+          "Greedy",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/ndzvgpm-1.jpg"
+        }
+      },
+      {
+        "sym": "ASTER",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Trend Continuation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -440,
+        "date": 1770552000000,
+        "id": "n5n8i4p",
+        "notes": [
+          {
+            "id": "n5n8i4ph",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.626, exit 0.637. P&L: -440 USDT. Notion note: Heavy resistance, overextended, LTF SFP and acceptance back into the range, BTC bearish.",
+            "ts": "08 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n5n8i4pc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5n8i4p-1.jpg"
+            ]
+          },
+          {
+            "id": "n5n8i4p0",
+            "t": "HTF: shorted BTC and ASTER just before the weekly close. ASTER was very strong but reached HTF resistance (trendline, 0.75), so I expected it to fill the imbalance from the aggressive pump. BTC made a nasty wick at futures open, swept the highs and accepted back into the range, so I expected a dump (which came later).",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5n8i4p-2.jpg"
+            ]
+          },
+          {
+            "id": "n5n8i4p1",
+            "t": "15m: wanted to short the lower high. BoS, then distribution with an untouched FVG above it. At futures open it wicked up and closed back inside the distribution, which I took as the fake move. Shorted with SL above that wick, target 0.75 of the swing + LTF demand.",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5n8i4p-3.jpg"
+            ]
+          },
+          {
+            "id": "n5n8i4p2",
+            "t": "30m: in hindsight there was no BoS on 30m yet, probably why we got one more push up.",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5n8i4p-4.jpg"
+            ]
+          },
+          {
+            "id": "n5n8i4p3",
+            "t": "BTC: same as Saturday on CHZ. BTC wicked through the range highs, took liquidity, closed back below, then retested; on BTC I got stopped at BE this time.",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5n8i4p-5.jpg"
+            ]
+          },
+          {
+            "id": "n5n8i4p4",
+            "t": "4H: ASTER has now made a 4h BoS, so the short looks even better; waiting for a retrace into FVG + OB.",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5n8i4p-6.jpg"
+            ]
+          },
+          {
+            "id": "n5n8i4p5",
+            "t": "Stayed up until 3 AM waiting to move SL to BE before bed; it never got there and later hit SL. Mistakes: focused on too low a TF again (no 30m BoS); greedy SL in the wrong place (above the left high I'd still be in, RR still 1.72). Not angry at all; there will be many more setups.",
+            "ts": "08 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Lost in LTF noise",
+          "Poor SL placement",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n5n8i4p-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1770552000000,
+        "id": "n40mgg1",
+        "notes": [
+          {
+            "id": "n40mgg1h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 71225, exit 71200. P&L: 0 USDT. Notion note: Sunday futures open manipulates the highs and accepts back into the range.",
+            "ts": "08 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n40mgg1c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n40mgg1-1.jpg"
+            ]
+          },
+          {
+            "id": "n40mgg10",
+            "t": "Plan: stayed up for the Sunday futures open to look for a short. Expected a move above the range highs then a dump to ~$67-68k, and exactly that happened, but my execution slipped.",
+            "ts": "08 Feb 2026",
+            "imgs": [
+              "data/img/notion/n40mgg1-2.jpg"
+            ]
+          },
+          {
+            "id": "n40mgg11",
+            "t": "Entry: entered as soon as the first 30m candle closed with a huge wick; TP at the low in the image. After the first low was swept I moved SL to BE, woke up to BE hit.",
+            "ts": "08 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n40mgg12",
+            "t": "Mistake: same as CHZ the day before. After the wick I should have waited for price to come back and retest the range highs, then short / move to BE. Otherwise I had a plan and executed it as planned. Lost nothing, learned something; not angry.",
+            "ts": "08 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n40mgg1-1.jpg"
+        }
+      },
+      {
+        "sym": "CHZ",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": -0.75,
+        "usdt": -428,
+        "date": 1770638400000,
+        "id": "n1n8mtz",
+        "notes": [
+          {
+            "id": "n1n8mtzh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.04101, exit 0.0403. P&L: -428 USDT.",
+            "ts": "09 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {}
+      },
+      {
+        "sym": "BNB",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -545,
+        "date": 1770638400000,
+        "id": "nx272hp",
+        "notes": [
+          {
+            "id": "nx272hph",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 338.2, exit 328. P&L: -545 USDT.",
+            "ts": "09 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {}
+      },
+      {
+        "sym": "PEPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1770638400000,
+        "id": "noevb9o",
+        "notes": [
+          {
+            "id": "noevb9oh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.003745, exit 0.00375. P&L: 0 USDT.",
+            "ts": "09 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {}
+      },
+      {
+        "sym": "INJ",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": -0.6,
+        "usdt": -335,
+        "date": 1770638400000,
+        "id": "noaedoe",
+        "notes": [
+          {
+            "id": "noaedoeh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 3.173, exit 3.12. P&L: -335 USDT.",
+            "ts": "09 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {}
+      },
+      {
+        "sym": "AAVE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1770638400000,
+        "id": "ncve6pr",
+        "notes": [
+          {
+            "id": "ncve6prh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 109.96, exit 110. P&L: 0 USDT.",
+            "ts": "09 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {}
+      },
+      {
+        "sym": "HYPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -500,
+        "date": 1771329600000,
+        "id": "nff5e8i",
+        "notes": [
+          {
+            "id": "nff5e8ih",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 30.2, exit 29.3. P&L: -500 USDT.",
+            "ts": "17 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nff5e8ic",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "17 Feb 2026",
+            "imgs": [
+              "data/img/notion/nff5e8i-1.jpg"
+            ]
+          },
+          {
+            "id": "nff5e8i0",
+            "t": "LTF: I admit it wasn't my model; I was fairly sure BTC would go higher because LTF was in an FVG.",
+            "ts": "17 Feb 2026",
+            "imgs": [
+              "data/img/notion/nff5e8i-2.jpg"
+            ]
+          },
+          {
+            "id": "nff5e8i1",
+            "t": "2H/4H: after the circled 2h candle closed I shouldn't have entered at all: it closed far too deep into the FVG (weakness), closed below support, and the next 2h made a bearish retest. The 4h also closed very bearish; I should have exited then.",
+            "ts": "17 Feb 2026",
+            "imgs": [
+              "data/img/notion/nff5e8i-3.jpg"
+            ]
+          },
+          {
+            "id": "nff5e8i2",
+            "t": "Mistakes: not my model; poor and rushed analysis (missed the close below support and the REQL just below); impulsive execution only because BTC looked strong.",
+            "ts": "17 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "No plan",
+          "FOMO"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nff5e8i-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.25,
+        "usdt": -125,
+        "date": 1771329600000,
+        "id": "ni49kq7",
+        "notes": [
+          {
+            "id": "ni49kq7h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 68300, exit 67800. P&L: -125 USDT.",
+            "ts": "17 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "ni49kq7c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "17 Feb 2026",
+            "imgs": [
+              "data/img/notion/ni49kq7-1.jpg"
+            ]
+          },
+          {
+            "id": "ni49kq70",
+            "t": "Idea: consolidation, then a fakeout and reclaim of the range low; waited for the retest to long, expecting the fakeout to trap shorts. When the 4h closed below the level I waited for the bearish retest and closed. Smart: price is now below my SL. Good that I let the chart change my mind and lost only 0.25R.",
+            "ts": "17 Feb 2026",
+            "imgs": [
+              "data/img/notion/ni49kq7-2.jpg"
+            ]
+          },
+          {
+            "id": "ni49kq71",
+            "t": "Missed: after the reclaim price had already reached the range highs and was rejected several times, even a three-drives pattern.",
+            "ts": "17 Feb 2026",
+            "imgs": [
+              "data/img/notion/ni49kq7-3.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/ni49kq7-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -250,
+        "date": 1771588800000,
+        "id": "nhxtpdp",
+        "notes": [
+          {
+            "id": "nhxtpdph",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 67300, exit 66850. P&L: -250 USDT.",
+            "ts": "20 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nhxtpdpc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "20 Feb 2026",
+            "imgs": [
+              "data/img/notion/nhxtpdp-1.jpg"
+            ]
+          },
+          {
+            "id": "nhxtpdp0",
+            "t": "Idea: bullish news, the move retraced immediately; longed the retrace since we also reclaimed the Monday low. The 15m news candle closed weak and we dropped fast, so I closed at -0.5R. Trade never hit SL and is now in profit: mistake was getting scared and closing early.",
+            "ts": "20 Feb 2026",
+            "imgs": [
+              "data/img/notion/nhxtpdp-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nhxtpdp-1.jpg"
+        }
+      },
+      {
+        "sym": "CVX",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.25,
+        "usdt": -100,
+        "date": 1771934400000,
+        "id": "naq6l6g",
+        "notes": [
+          {
+            "id": "naq6l6gh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.74, exit 0.72. P&L: -100 USDT.",
+            "ts": "24 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "naq6l6gc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/naq6l6g-1.jpg"
+            ]
+          },
+          {
+            "id": "naq6l6g0",
+            "t": "4H: clean range whose highs we deviated a few days ago, so I expected a move to the range lows. We got there and swept the previous low, lining up with the GOLDEN POCKET.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/naq6l6g-2.jpg"
+            ]
+          },
+          {
+            "id": "naq6l6g1",
+            "t": "2H/1H: consolidation, then an aggressive breakout with BOS + reclaim of the Monday Low; waited for a retrace into the fib levels to enter.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/naq6l6g-3.jpg"
+            ]
+          },
+          {
+            "id": "naq6l6g2",
+            "t": "LTF: before bed we looked strong again, so I moved SL under the first low to cut risk and relax. With an LTF consolidation it made sense to sweep the lows once more before going higher.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/naq6l6g-4.jpg"
+            ]
+          },
+          {
+            "id": "naq6l6g3",
+            "t": "After: trade has now hit TP1.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/naq6l6g-5.jpg"
+            ]
+          },
+          {
+            "id": "naq6l6g4",
+            "t": "Mistake: moved SL to BE too early because I want minimal risk to keep the account. Without that pressure, this and BNB would have been two winners.",
+            "ts": "24 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Moved stop"
+        ],
+        "shots": {
+          "entry": "data/img/notion/naq6l6g-1.jpg"
+        }
+      },
+      {
+        "sym": "ASTER",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Three drives into MSB",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1771934400000,
+        "id": "nt6mjxk",
+        "notes": [
+          {
+            "id": "nt6mjxkh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 0.695, exit 0.695. P&L: 0 USDT.",
+            "ts": "24 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nt6mjxkc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/nt6mjxk-1.jpg"
+            ]
+          },
+          {
+            "id": "nt6mjxk0",
+            "t": "HTF: after a very aggressive pump we consolidated, then an aggressive sweep of all lows that also retested an important HTF S/R level.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/nt6mjxk-2.jpg"
+            ]
+          },
+          {
+            "id": "nt6mjxk1",
+            "t": "LTF: then a three-drives pattern, BOS + trendline break, and reclaim of VAL. Moved to BE quickly once a bit in profit, and that was it.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/nt6mjxk-3.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Moved stop"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nt6mjxk-1.jpg"
+        }
+      },
+      {
+        "sym": "BNB",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1771934400000,
+        "id": "n87au5b",
+        "notes": [
+          {
+            "id": "n87au5bh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 583.3, exit 583. P&L: 0 USDT.",
+            "ts": "24 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n87au5bc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/n87au5b-1.jpg"
+            ]
+          },
+          {
+            "id": "n87au5b0",
+            "t": "All three trades from yesterday are in profit, but I got stopped at BE: moved SL to BE before bed to feel safer.",
+            "ts": "24 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n87au5b1",
+            "t": "4H: price at the middle of the channel, which I saw as support.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/n87au5b-2.jpg"
+            ]
+          },
+          {
+            "id": "n87au5b2",
+            "t": "Sweep of a sweep: swept the previous low, which itself had swept an earlier low.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/n87au5b-3.jpg"
+            ]
+          },
+          {
+            "id": "n87au5b3",
+            "t": "Divergence: the sweep made bullish divergence on several timeframes.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/n87au5b-4.jpg"
+            ]
+          },
+          {
+            "id": "n87au5b4",
+            "t": "4H candle: closed above the wick (possible SFP) and above the Monday Low (likely reclaimed).",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/n87au5b-5.jpg"
+            ]
+          },
+          {
+            "id": "n87au5b5",
+            "t": "15m: BOS and move into the golden pocket.",
+            "ts": "24 Feb 2026",
+            "imgs": [
+              "data/img/notion/n87au5b-6.jpg"
+            ]
+          },
+          {
+            "id": "n87au5b6",
+            "t": "Mistake: entered the long too early again; should have waited for the 15m BOS + retrace for a HIGHER PROBABILITY setup. I anticipated higher because BTC was on support, also swept a sweep, and dropped into NYO. Impatience cost me a winner.",
+            "ts": "24 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Moved stop"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n87au5b-1.jpg"
+        }
+      },
+      {
+        "sym": "AVAX",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 0.8,
+        "usdt": 380,
+        "date": 1772193600000,
+        "id": "nq9ah8r",
+        "notes": [
+          {
+            "id": "nq9ah8rh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 9.4, exit 9.005. P&L: +380 USDT.",
+            "ts": "27 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nq9ah8rc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "27 Feb 2026",
+            "imgs": [
+              "data/img/notion/nq9ah8r-1.jpg"
+            ]
+          },
+          {
+            "id": "nq9ah8r0",
+            "t": "HTF: trade by my setup. Sweep of the high, deviation of the range highs and back into the range + below VAH: very clean short.",
+            "ts": "27 Feb 2026",
+            "imgs": [
+              "data/img/notion/nq9ah8r-2.jpg"
+            ]
+          },
+          {
+            "id": "nq9ah8r1",
+            "t": "LTF: waited for the 4h FVG fill, a sweep of all highs and price reaching the swing EQ.",
+            "ts": "27 Feb 2026",
+            "imgs": [
+              "data/img/notion/nq9ah8r-3.jpg"
+            ]
+          },
+          {
+            "id": "nq9ah8r2",
+            "t": "Exit: closed early because I'd already lost a trade today and this brought me to BE for the day; BTC also on very important support. Winning trade, very happy.",
+            "ts": "27 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Exited early"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nq9ah8r-1.jpg"
+        }
+      },
+      {
+        "sym": "HYPE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Three drives into MSB",
+        "result": "Loss",
+        "r": -0.8,
+        "usdt": -340,
+        "date": 1772193600000,
+        "id": "nvhs1k3",
+        "notes": [
+          {
+            "id": "nvhs1k3h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 29.13, exit 29.65. P&L: -340 USDT.",
+            "ts": "27 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nvhs1k3c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "27 Feb 2026",
+            "imgs": [
+              "data/img/notion/nvhs1k3-1.jpg"
+            ]
+          },
+          {
+            "id": "nvhs1k30",
+            "t": "2H: not my model, but it looked like a high-quality setup. Trading into channel high + 0.75 fib + THREE DRIVES PATTERN.",
+            "ts": "27 Feb 2026",
+            "imgs": [
+              "data/img/notion/nvhs1k3-2.jpg"
+            ]
+          },
+          {
+            "id": "nvhs1k31",
+            "t": "Entry: entered when the 2h closed after the third drive and SFP. Price swept the high once more and then went lower. Right idea and plan, but a bit early.",
+            "ts": "27 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nvhs1k3-1.jpg"
+        }
+      },
+      {
+        "sym": "HYPE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": 0,
+        "date": 1772280000000,
+        "id": "nqip98q",
+        "notes": [
+          {
+            "id": "nqip98qh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 28.28, exit 29.5.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nqip98qc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/nqip98q-1.jpg"
+            ]
+          },
+          {
+            "id": "nqip98q0",
+            "t": "Totally unnecessary trade: already had 3 trades open, told myself that's it, then still shorted HYPE.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "nqip98q1",
+            "t": "HTF: it did have the most confluence in one place: resistance, channel high, fib level.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/nqip98q-2.jpg"
+            ]
+          },
+          {
+            "id": "nqip98q2",
+            "t": "Entry: some FOMO. Planned entry 28.5, but after the high sweep I saw a quick rejection and entered at 28.25.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "FOMO",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nqip98q-1.jpg"
+        }
+      },
+      {
+        "sym": "XRP",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": 0,
+        "date": 1772280000000,
+        "id": "n1zxoi6",
+        "notes": [
+          {
+            "id": "n1zxoi6h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 1.326, exit 1.355.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n1zxoi6c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n1zxoi6-1.jpg"
+            ]
+          },
+          {
+            "id": "n1zxoi60",
+            "t": "In hindsight shorting in this zone made no sense: already too low in the range and just broke below a low. Took it only because I was sure BTC would go lower.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n1zxoi61",
+            "t": "Setup: same sell-off as BTC, dropped below VAL, then retested that VAL and supply. That was the only confluence; betting on BTC going lower is a mistake in itself.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n1zxoi6-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n1zxoi6-1.jpg"
+        }
+      },
+      {
+        "sym": "TAO",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "S/R flip",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1772280000000,
+        "id": "n5fdhjk",
+        "notes": [
+          {
+            "id": "n5fdhjkh",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 175.2, exit 175. P&L: 0 USDT.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n5fdhjkc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5fdhjk-1.jpg"
+            ]
+          },
+          {
+            "id": "n5fdhjk0",
+            "t": "4H: lost an important level, then retested it. At resistance, supply, trendline and a fib level.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5fdhjk-2.jpg"
+            ]
+          },
+          {
+            "id": "n5fdhjk1",
+            "t": "TAO/BTC looked like it wanted lower.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5fdhjk-3.jpg"
+            ]
+          },
+          {
+            "id": "n5fdhjk2",
+            "t": "TAO/BTC (2).",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n5fdhjk-4.jpg"
+            ]
+          },
+          {
+            "id": "n5fdhjk3",
+            "t": "Result: TAO was much weaker than the other trades, but I still got stopped at BE.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n5fdhjk-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": 0,
+        "date": 1772280000000,
+        "id": "n1eyy37",
+        "notes": [
+          {
+            "id": "n1eyy37h",
+            "t": "Imported from Notion journal (February 2026). Account: Hyro. Entry 65050, exit 66000.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n1eyy37c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n1eyy37-1.jpg"
+            ]
+          },
+          {
+            "id": "n1eyy370",
+            "t": "HTF: war FUD caused a big move down, then on Saturday price pumped back up into SUPPLY.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n1eyy37-2.jpg"
+            ]
+          },
+          {
+            "id": "n1eyy371",
+            "t": "Being Saturday, I expected the pump to retrace right away. It did, but bounced at the key point where it should have gone lower.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n1eyy37-3.jpg"
+            ]
+          },
+          {
+            "id": "n1eyy372",
+            "t": "15m: didn't move SL to BE because I saw a possible SFP and another try at the level, but after the marked 15m close I should have closed: too much strength + an IFVG.",
+            "ts": "28 Feb 2026",
+            "imgs": [
+              "data/img/notion/n1eyy37-4.jpg"
+            ]
+          },
+          {
+            "id": "n1eyy373",
+            "t": "Mistakes: too much exposure on a SATURDAY; SHORT in the lower part of the RANGE/CHANNEL; stubborn, didn't move SL to BE.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          },
+          {
+            "id": "n1eyy374",
+            "t": "Psychology: 4 trades on a Saturday (TAO, BTC, XRP, then HYPE after telling myself I was already overexposed). Went all-or-nothing to get out of the hole on HYRO, and lost the account. NEVER TRUST WEEKEND MOVES.",
+            "ts": "28 Feb 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Oversized",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n1eyy37-1.jpg"
+        }
+      },
+      {
+        "sym": "BNB",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1773144000000,
+        "id": "nepzhpc",
+        "notes": [
+          {
+            "id": "nepzhpch",
+            "t": "Imported from Notion journal (March 2026). Account: Breakout. Entry 638.3, exit 665. P&L: -100 USDT.",
+            "ts": "10 Mar 2026",
+            "imgs": []
+          },
+          {
+            "id": "nepzhpcc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nepzhpc-1.jpg"
+            ]
+          },
+          {
+            "id": "nepzhpc0",
+            "t": "4H: same concept as the other two trades (TAO, CAKE). Clean 4h resistance; price broke above it, deviated, then fell back below, so I expected a rejection on the retest.",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nepzhpc-2.jpg"
+            ]
+          },
+          {
+            "id": "nepzhpc1",
+            "t": "Daily: once the daily closed above the level, I had a chance after the retest to close at entry and didn't. That was my mistake!",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nepzhpc-3.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Held too long",
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nepzhpc-1.jpg"
+        }
+      },
+      {
+        "sym": "TAO",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1773144000000,
+        "id": "nf07uqn",
+        "notes": [
+          {
+            "id": "nf07uqnh",
+            "t": "Imported from Notion journal (March 2026). Account: CFT. Entry 197.3, exit 211. P&L: -100 USDT.",
+            "ts": "10 Mar 2026",
+            "imgs": []
+          },
+          {
+            "id": "nf07uqnc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nf07uqn-1.jpg"
+            ]
+          },
+          {
+            "id": "nf07uqn0",
+            "t": "Same process as BTC and CAKE: price reached the range highs after BTC swept and retested, so I expected lower.",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nf07uqn-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nf07uqn-1.jpg"
+        }
+      },
+      {
+        "sym": "CAKE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1773144000000,
+        "id": "nupqzit",
+        "notes": [
+          {
+            "id": "nupqzith",
+            "t": "Imported from Notion journal (March 2026). Account: CFT. Entry 1.37, exit 1.446. P&L: -100 USDT.",
+            "ts": "10 Mar 2026",
+            "imgs": []
+          },
+          {
+            "id": "nupqzitc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nupqzit-1.jpg"
+            ]
+          },
+          {
+            "id": "nupqzit0",
+            "t": "Idea: BTC swept the highs and fell back into the range, so on the retest I expected a move to the range lows. CAKE did the SAME, so I positioned at the golden pocket and supply zone.",
+            "ts": "10 Mar 2026",
+            "imgs": [
+              "data/img/notion/nupqzit-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nupqzit-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1774353600000,
+        "id": "nkd6fle",
+        "notes": [
+          {
+            "id": "nkd6fleh",
+            "t": "Imported from Notion journal (March 2026). Account: CFT. Entry 70100, exit 69400. P&L: -100 USDT.",
+            "ts": "24 Mar 2026",
+            "imgs": []
+          },
+          {
+            "id": "nkd6flec",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "24 Mar 2026",
+            "imgs": [
+              "data/img/notion/nkd6fle-1.jpg"
+            ]
+          },
+          {
+            "id": "nkd6fle0",
+            "t": "Idea: dumped at NYO, wanted to see manipulation then reversal.",
+            "ts": "24 Mar 2026",
+            "imgs": [
+              "data/img/notion/nkd6fle-2.jpg"
+            ]
+          },
+          {
+            "id": "nkd6fle1",
+            "t": "USDT.D: made a bearish WOLF pattern and closed the DAILY below my support level, so I think BTC has one more move to ~72-75k before lower.",
+            "ts": "24 Mar 2026",
+            "imgs": [
+              "data/img/notion/nkd6fle-3.jpg"
+            ]
+          },
+          {
+            "id": "nkd6fle2",
+            "t": "5m: sweep of an important low, then a 5m BoS.",
+            "ts": "24 Mar 2026",
+            "imgs": [
+              "data/img/notion/nkd6fle-4.jpg"
+            ]
+          },
+          {
+            "id": "nkd6fle3",
+            "t": "15m: same mistake again, didn't wait for the 15m BoS and took the 5m. No 15m BoS, and VAL rejected twice more. Trade was my model but execution was very poor, and the analysis was rushed.",
+            "ts": "24 Mar 2026",
+            "imgs": [
+              "data/img/notion/nkd6fle-5.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Lost in LTF noise"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nkd6fle-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Three drives into MSB",
+        "result": "Loss",
+        "r": -0.75,
+        "usdt": -75,
+        "date": 1775822400000,
+        "id": "nwtoobm",
+        "notes": [
+          {
+            "id": "nwtoobmh",
+            "t": "Imported from Notion journal (April 2026). Entry 72600, exit 73400. P&L: -75 USDT.",
+            "ts": "10 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwtoobmc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwtoobm-1.jpg"
+            ]
+          },
+          {
+            "id": "nwtoobm0",
+            "t": "Shorted a 3-drive + price trading back below an important level; stopped out over the weekend. A bit of a gamble because I didn't wait for the MSB.",
+            "ts": "10 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwtoobm-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nwtoobm-1.jpg"
+        }
+      },
+      {
+        "sym": "ASTER",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1775995200000,
+        "id": "nzvrerw",
+        "notes": [
+          {
+            "id": "nzvrerwh",
+            "t": "Imported from Notion journal (April 2026). Entry 0.6691, exit 0.673. P&L: -100 USDT.",
+            "ts": "12 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nzvrerwc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "12 Apr 2026",
+            "imgs": [
+              "data/img/notion/nzvrerw-1.jpg"
+            ]
+          },
+          {
+            "id": "nzvrerw0",
+            "t": "LTF: very dumb, unplanned/impulsive trade. DIDN'T ZOOM OUT ENOUGH, stuck on LTF. No high was swept even on LTF. My only confluence was a 15m three-drive with divergence + MSB into resistance.",
+            "ts": "12 Apr 2026",
+            "imgs": [
+              "data/img/notion/nzvrerw-2.jpg"
+            ]
+          },
+          {
+            "id": "nzvrerw1",
+            "t": "HTF: ASTER trades like the biggest SHITCOIN, reason #1 not to trade it, plus 4 untouched REQHs above.",
+            "ts": "12 Apr 2026",
+            "imgs": [
+              "data/img/notion/nzvrerw-3.jpg"
+            ]
+          },
+          {
+            "id": "nzvrerw2",
+            "t": "After: a few days later it swept all of them and rejected hard; I could have had 2 setups.",
+            "ts": "12 Apr 2026",
+            "imgs": [
+              "data/img/notion/nzvrerw-4.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "No plan",
+          "Lost in LTF noise"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nzvrerw-1.jpg"
+        }
+      },
+      {
+        "sym": "NEAR",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Three drives into MSB",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -103,
+        "date": 1776081600000,
+        "id": "n6z8vbh",
+        "notes": [
+          {
+            "id": "n6z8vbhh",
+            "t": "Imported from Notion journal (April 2026). Entry 1.389, exit 1.416. P&L: -103 USDT.",
+            "ts": "13 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n6z8vbhc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "13 Apr 2026",
+            "imgs": [
+              "data/img/notion/n6z8vbh-1.jpg"
+            ]
+          },
+          {
+            "id": "n6z8vbh0",
+            "t": "Setup.",
+            "ts": "13 Apr 2026",
+            "imgs": [
+              "data/img/notion/n6z8vbh-2.jpg"
+            ]
+          },
+          {
+            "id": "n6z8vbh1",
+            "t": "15m: main mistake, after the 15m sweep in the FIB levels I didn't wait for MSB/BOS.",
+            "ts": "13 Apr 2026",
+            "imgs": [
+              "data/img/notion/n6z8vbh-3.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n6z8vbh-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1776254400000,
+        "id": "nyc4om3",
+        "notes": [
+          {
+            "id": "nyc4om3h",
+            "t": "Imported from Notion journal (April 2026). Entry 73900, exit 75000. P&L: -100 USDT.",
+            "ts": "15 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nyc4om3c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "15 Apr 2026",
+            "imgs": [
+              "data/img/notion/nyc4om3-1.jpg"
+            ]
+          },
+          {
+            "id": "nyc4om30",
+            "t": "POINTLESS TRADE AGAIN AND AGAIN. Not my model, I just wanted to be on the 'right side' and short. No explanation for my reasoning at all.",
+            "ts": "15 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nyc4om3-1.jpg"
+        }
+      },
+      {
+        "sym": "SOL",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -50,
+        "date": 1776340800000,
+        "id": "nv0prkg",
+        "notes": [
+          {
+            "id": "nv0prkgh",
+            "t": "Imported from Notion journal (April 2026). Entry 85.19, exit 86.3. P&L: -50 USDT.",
+            "ts": "16 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nv0prkgc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "16 Apr 2026",
+            "imgs": [
+              "data/img/notion/nv0prkg-1.jpg"
+            ]
+          },
+          {
+            "id": "nv0prkg0",
+            "t": "Another trade that makes me wonder if this is for me. Wanted to short earlier when price lost the level, but never got a retest. By the time it came price was so low the retest made no sense. Glanced at my phone, saw the retrace and entered immediately without thinking, well below my planned entry. FOMO and GAMBLING.",
+            "ts": "16 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Late entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nv0prkg-1.jpg"
+        }
+      },
+      {
+        "sym": "TAO",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -470,
+        "date": 1776600000000,
+        "id": "npgw90j",
+        "notes": [
+          {
+            "id": "npgw90jh",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 246.3, exit 237.5. P&L: -470 USDT.",
+            "ts": "19 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "npgw90j0",
+            "t": "First trade on the Breakout account and I don't like how I approached it. Mistakes: (1) it's Sunday, big chance of chaos at futures open, shouldn't be in a trade at all; (2) said I'd wait for the 4h close and entered 3 minutes before it: said one thing, did another; (3) entered too early again, didn't wait for the retrace into the FIB level; (4) longed a coin that had very bad news a few days ago and dropped ~20%, and not my model; (5) FOMO after seeing two good 15m candles.",
+            "ts": "19 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "npgw90j1",
+            "t": "4H: honestly my only confluence was an S/R flip on 4h.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npgw90j-1.jpg"
+            ]
+          },
+          {
+            "id": "npgw90j2",
+            "t": "LTF: wanted entry at the marked supply at the golden pocket (very nice entry), missed it twice and FOMO'd in. The real entry should have been the marked FVG + low lining up with the golden pocket.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npgw90j-2.jpg"
+            ]
+          },
+          {
+            "id": "npgw90j3",
+            "t": "Plan: that FVG is the last thing that can bounce price; if we lose it I close. No open trade overnight unless in profit with SL at BE; if underwater I close.",
+            "ts": "19 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "FOMO",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/npgw90j-1.jpg"
+        }
+      },
+      {
+        "sym": "HYPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.2,
+        "usdt": -20,
+        "date": 1776600000000,
+        "id": "npkl0bl",
+        "notes": [
+          {
+            "id": "npkl0blh",
+            "t": "Imported from Notion journal (April 2026). Entry 43.13, exit 43.11. P&L: -20 USDT.",
+            "ts": "19 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "npkl0blc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-1.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl0",
+            "t": "This trade was fully my model, but I got stopped at BE because I added to it once. Also drew everything too quickly.",
+            "ts": "19 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "npkl0bl1",
+            "t": "HTF: price dropped below the range lows and started accepting back into the range.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-2.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl2",
+            "t": "15m: MSB and a 3-drive pattern with bullish divergence.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-3.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl3",
+            "t": "Entry: drew the FIB and waited for a retrace into the level with the gap and fib. Demand + FVG was my entry confluence.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-4.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl4",
+            "t": "Add: strong displacement up; when price came back into the 15m FVG I added 50% and moved SL under the low I didn't want swept. First 15m candle looked fine, then BTC dropped, dragged everything down and stopped me out.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-5.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl5",
+            "t": "1H (how it should have looked): I marked the MSB high on 15m too fast. I should have marked it on 1H; then the FIB aligns the lows with the golden pocket.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-6.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl6",
+            "t": "1H (2).",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-7.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl7",
+            "t": "4H: after a 4h close like this it isn't smart to long.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-8.jpg"
+            ]
+          },
+          {
+            "id": "npkl0bl8",
+            "t": "After: good thing I moved to BE. Also another argument against trading on a Sunday while the conflict in the East is unresolved; I deserved this.",
+            "ts": "19 Apr 2026",
+            "imgs": [
+              "data/img/notion/npkl0bl-9.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/npkl0bl-1.jpg"
+        },
+        "models": [
+          "Range Deviation",
+          "Three drives into MSB"
+        ]
+      },
+      {
+        "sym": "FIL",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 0.07,
+        "usdt": 30,
+        "date": 1776772800000,
+        "id": "ncx9j1i",
+        "notes": [
+          {
+            "id": "ncx9j1ih",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 0.934, exit 0.9387. P&L: +30 USDT.",
+            "ts": "21 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "ncx9j1ic",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/ncx9j1i-1.jpg"
+            ]
+          },
+          {
+            "id": "ncx9j1i0",
+            "t": "HTF: Price reclaimed the range low and retraced into a very important HTF level.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/ncx9j1i-2.jpg"
+            ]
+          },
+          {
+            "id": "ncx9j1i1",
+            "t": "Retrace into the golden pocket + VAH and the POC of the range price sat in before the impulsive move.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/ncx9j1i-3.jpg"
+            ]
+          },
+          {
+            "id": "ncx9j1i2",
+            "t": "30m entry: rounded bottom, trendline break, retest, tap into the FVG and a fairly aggressive move away. That was my entry.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/ncx9j1i-4.jpg"
+            ]
+          },
+          {
+            "id": "ncx9j1i3",
+            "t": "Plan: TP1 = VAH and resistance, final TP = the relative equal highs (REQHs).",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/ncx9j1i-5.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/ncx9j1i-1.jpg"
+        }
+      },
+      {
+        "sym": "ETH",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Win",
+        "r": 2.3,
+        "usdt": 860,
+        "date": 1776772800000,
+        "id": "nctxcwn",
+        "notes": [
+          {
+            "id": "nctxcwnh",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 2315, exit 2400. P&L: +860 USDT.",
+            "ts": "21 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nctxcwnc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-1.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn0",
+            "t": "HTF: second attempt at the trade from a day earlier, this time with my own analysis and real confluence. Triple sweep into golden pocket/0.75, then an LTF 30m BoS and trading back into last week's value area.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-2.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn1",
+            "t": "4H: VAL lined up with important resistance; as soon as 4h broke it I waited for the retest.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-3.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn2",
+            "t": "15m entry: breakout from the consolidation under resistance; drew VOLUME PROFILE and waited for a retest of VAH and POC + FIB levels.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-4.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn3",
+            "t": "Better entry: used the wrong swing again and ignored the trendline. Optimal entry would have looked like this, RR 4 instead of 2.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-5.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn4",
+            "t": "ETH/BTC: missed that ETH/BTC was just above support and likely to retest it, so ETH weaker than BTC; SMT: BTC swept the Monday High, ETH didn't.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-6.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn5",
+            "t": "ETH/BTC (2).",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-7.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn6",
+            "t": "ETH/BTC (3).",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-8.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn7",
+            "t": "4H: didn't like ETH PA, waiting for the 4h close to decide whether to close.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-9.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn8",
+            "t": "Plan: TP at last week's VAH, then the range high lining up with supply and 0.75.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-10.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn9",
+            "t": "Exit: TP hit. Crazy trade, chopped around entry the whole time and the war news made it harder to watch. Doubted it several times but stuck to the plan.",
+            "ts": "21 Apr 2026",
+            "imgs": [
+              "data/img/notion/nctxcwn-11.jpg"
+            ]
+          },
+          {
+            "id": "nctxcwn10",
+            "t": "Mistakes: entry could have been better (2305 for RR 4 instead of 2.3), weak LTF analysis; no ETH/BTC analysis before the trade; moved TP from 2390 to 2400 (never smart, though it lined up with resistance/supply). WINNING TRADE, MOVING ON!",
+            "ts": "21 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Greedy"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nctxcwn-1.jpg"
+        }
+      },
+      {
+        "sym": "XLM",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Three drives into MSB",
+        "result": "Win",
+        "r": 0.3,
+        "usdt": 30,
+        "date": 1776945600000,
+        "id": "nf1rcav",
+        "notes": [
+          {
+            "id": "nf1rcavh",
+            "t": "Imported from Notion journal (April 2026). Account: CFT. Entry 0.17704, exit 0.17586. P&L: +30 USDT.",
+            "ts": "23 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nf1rcavc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/nf1rcav-1.jpg"
+            ]
+          },
+          {
+            "id": "nf1rcav0",
+            "t": "HTF: clean one, but Breakout doesn't list XLM so I took it only on CFT. A few days earlier I posted on X that XLM was at the range highs.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/nf1rcav-2.jpg"
+            ]
+          },
+          {
+            "id": "nf1rcav1",
+            "t": "4H: after a lower high I looked for a BoS; got it on 4h and waited for a retrace, but missed the first one.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/nf1rcav-3.jpg"
+            ]
+          },
+          {
+            "id": "nf1rcav2",
+            "t": "15m: after the 4h BoS, a THREE DRIVE PATTERN into the golden pocket with divergence.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/nf1rcav-4.jpg"
+            ]
+          },
+          {
+            "id": "nf1rcav3",
+            "t": "15m entry: after the BoS following the three drives, waited for a retrace into the fib level and S/R flip. Entry there, SL above the third drive. Moved to BE before bed, then closed for +0.3% later; better to leave it to TP.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/nf1rcav-5.jpg"
+            ]
+          },
+          {
+            "id": "nf1rcav4",
+            "t": "Psychology: closed only because after the LTC and ETH tragedy I was in a 'scarcity mindset', afraid of a pump. On CFT I was calm and the trade was clean, no drawdown. Not angry about closing early: profit is profit.",
+            "ts": "23 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nf1rcav5",
+            "t": "After: would have been a winner; TP could have extended to the 4h OB.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/nf1rcav-6.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Exited early"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nf1rcav-1.jpg"
+        }
+      },
+      {
+        "sym": "LTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Three drives into MSB",
+        "result": "Loss",
+        "r": -0.8,
+        "usdt": -400,
+        "date": 1776945600000,
+        "id": "niqk291",
+        "notes": [
+          {
+            "id": "niqk291h",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 55.45, exit 55.7. P&L: -400 USDT.",
+            "ts": "23 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "niqk291c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/niqk291-1.jpg"
+            ]
+          },
+          {
+            "id": "niqk2910",
+            "t": "Took this only because I was front-run on LINK and LDO and went looking through the watchlist for another short. LTC was strong and had no 4h BoS, so I'd prioritized LINK and LDO.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/niqk291-2.jpg"
+            ]
+          },
+          {
+            "id": "niqk2911",
+            "t": "15m: double top into supply, sweep, BoS, entered after the 15m close; retrace into the golden pocket. SL above the divergence, TP at equal lows.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/niqk291-3.jpg"
+            ]
+          },
+          {
+            "id": "niqk2912",
+            "t": "4H: missed that LTC made a bullish 4h close above resistance. Should have closed here.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/niqk291-4.jpg"
+            ]
+          },
+          {
+            "id": "niqk2913",
+            "t": "4H trend: no 4h BoS, still in an uptrend.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/niqk291-5.jpg"
+            ]
+          },
+          {
+            "id": "niqk2914",
+            "t": "Add: when price dropped hard (war news) I was very confident because of my USDT.D plan, added size with a different SL from the first part, then moved the original SL above that high too. When it turned, the loss grew fast and I closed in panic: not confident in a rushed analysis.",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/niqk291-6.jpg"
+            ]
+          },
+          {
+            "id": "niqk2915",
+            "t": "Lesson: if you don't get your setup, don't worry and NEVER force anything. There are ALWAYS new opportunities the next day.",
+            "ts": "23 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Moved stop",
+          "Oversized",
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/niqk291-1.jpg"
+        }
+      },
+      {
+        "sym": "ETH",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -0.25,
+        "usdt": -135,
+        "date": 1776945600000,
+        "id": "n9ahej8",
+        "notes": [
+          {
+            "id": "n9ahej8h",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 2311, exit 2322. P&L: -135 USDT.",
+            "ts": "23 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n9ahej8c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "23 Apr 2026",
+            "imgs": [
+              "data/img/notion/n9ahej8-1.jpg"
+            ]
+          },
+          {
+            "id": "n9ahej80",
+            "t": "THIS TRADE HAD NO ANALYSIS BEHIND IT. As soon as I saw weakness I opened it without looking at anything. The whole trade was one big mistake.",
+            "ts": "23 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "No plan",
+          "FOMO"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n9ahej8-1.jpg"
+        }
+      },
+      {
+        "sym": "LINK",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Trend Continuation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1777118400000,
+        "id": "n9jrsnv",
+        "notes": [
+          {
+            "id": "n9jrsnvh",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 9.401, exit 9.401. P&L: 0 USDT.",
+            "ts": "25 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n9jrsnvc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/n9jrsnv-1.jpg"
+            ]
+          },
+          {
+            "id": "n9jrsnv0",
+            "t": "Setup: a trade I wanted a few days ago but got front-run; finally got the entry.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/n9jrsnv-2.jpg"
+            ]
+          },
+          {
+            "id": "n9jrsnv1",
+            "t": "4H/LTF: trading at the range highs and daily resistance. Tapped supply, made a LH and a 4h BoS. Now back at 0.75 with LTF divergence and a trendline break.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/n9jrsnv-3.jpg"
+            ]
+          },
+          {
+            "id": "n9jrsnv2",
+            "t": "Result: stopped at BE Sunday morning. Still confident in the setup, but found an LDO short that looked even better and took that. Sunday + don't want too much exposure: think VERY carefully before another trade. There's always another day, week and setup.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/n9jrsnv-4.jpg"
+            ]
+          },
+          {
+            "id": "n9jrsnv3",
+            "t": "Psychology: no FOMO, but I kept checking TradingView and was nervous. Happens too often because I'm overexposed at the wrong time (2 trades open on a slow Saturday). A bit angry after the BE even though I lost nothing, but the analysis was right, it was almost 1R in profit, and I moved to BE to protect over the weekend and sleep well, which is exactly what I did.",
+            "ts": "25 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n9jrsnv-1.jpg"
+        }
+      },
+      {
+        "sym": "LTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1777118400000,
+        "id": "nnq65qd",
+        "notes": [
+          {
+            "id": "nnq65qdh",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 56.32, exit 56.32. P&L: 0 USDT.",
+            "ts": "25 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nnq65qdc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/nnq65qd-1.jpg"
+            ]
+          },
+          {
+            "id": "nnq65qd0",
+            "t": "Entered Saturday at 13:00.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/nnq65qd-2.jpg"
+            ]
+          },
+          {
+            "id": "nnq65qd1",
+            "t": "4H/30m: adjusted my range; at the range high, 4h was in an uptrend, reached the high and now accepting back below it with falling volume. 30m: rounded top with bearish divergence, then BoS + trendline retest. Entry could have been a bit higher on the retest, but BTC was on support so I waited.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/nnq65qd-3.jpg"
+            ]
+          },
+          {
+            "id": "nnq65qd2",
+            "t": "Plan: TP1 EQLs, then midrange.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/nnq65qd-4.jpg"
+            ]
+          },
+          {
+            "id": "nnq65qd3",
+            "t": "USDT.D: fits my USDT.D plan.",
+            "ts": "25 Apr 2026",
+            "imgs": [
+              "data/img/notion/nnq65qd-5.jpg"
+            ]
+          },
+          {
+            "id": "nnq65qd4",
+            "t": "Result: stopped at BE. Not angry; looks like we go higher, maybe a Monday dump after.",
+            "ts": "25 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nnq65qd-1.jpg"
+        }
+      },
+      {
+        "sym": "LDO",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -475,
+        "date": 1777204800000,
+        "id": "ntgiqhg",
+        "notes": [
+          {
+            "id": "ntgiqhgh",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 0.3732, exit 0.3815. P&L: -475 USDT.",
+            "ts": "26 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "ntgiqhgc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-1.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg0",
+            "t": "Setup.",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-2.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg1",
+            "t": "4H: S/R flip on 4h, now retesting the level + VAL of the previous range. Had it on watch for a short. Targets: EQL + daily imbalance + 0.75 of the swing.",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-3.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg2",
+            "t": "Entry: took the current sweep of the high into the supply level.",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-4.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg3",
+            "t": "BTC: plan to go to BE quickly because it's Sunday and BTC may pump, which it's already doing.",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-5.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg4",
+            "t": "USDT.D: not worried, we're at resistance and USDT.D looks like this, so if we go a bit higher, tomorrow should go lower.",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-6.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg5",
+            "t": "Psychology: trade already moving against me; feels like I'm forcing setups and getting nervous. Sunday, 2 trades open (LINK BE, LTC at BE). Every time I oversized on a Sunday it ended badly. Plan: wait for the 4h close, then close, hold or add.",
+            "ts": "26 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "ntgiqhg6",
+            "t": "Result: SL hit. Didn't expect that strength since LDO was one of the weaker coins yesterday.",
+            "ts": "26 Apr 2026",
+            "imgs": [
+              "data/img/notion/ntgiqhg-7.jpg"
+            ]
+          },
+          {
+            "id": "ntgiqhg7",
+            "t": "Better: wait for a higher entry at 0.375 instead of 0.373; don't be greedy with SL, put it above the PoC, since price often comes back to retest the nPoC after leaving a range.",
+            "ts": "26 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Poor SL placement",
+          "Bad entry time",
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/ntgiqhg-1.jpg"
+        }
+      },
+      {
+        "sym": "XMR",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Trend Continuation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1777291200000,
+        "id": "n28t7a9",
+        "notes": [
+          {
+            "id": "n28t7a9h",
+            "t": "Imported from Notion journal (April 2026). Account: CFT. Entry 377, exit 377. P&L: 0 USDT.",
+            "ts": "27 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n28t7a9c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-1.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a90",
+            "t": "Before entry.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-2.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a91",
+            "t": "After close.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-3.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a92",
+            "t": "Review: entry could have been better by waiting for a retrace fully into the golden pocket or 0.75. That wasn't a valid BoS: a BoS is a new high above the last LH before the last LL. It should look like this.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-4.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a93",
+            "t": "Exit: took no profit because XMR was one of the strongest and I expected TP after the front-run. With TP at the original Friday High instead of rounding to 386 it would have won; instead BREAKEVEN.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-5.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a94",
+            "t": "Daily.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-6.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a95",
+            "t": "4H.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-7.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a96",
+            "t": "1H.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-8.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a97",
+            "t": "15m.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-9.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a98",
+            "t": "HTF: idea first seen on X, then my own analysis. XMR very strong lately and in an uptrend; until structure breaks I expect higher. Scalp for 2R. Retrace into 0.75, nPoC and 1h trend as support.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-10.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a99",
+            "t": "15m: tapped the demand that pumped us ~10%. 15m BoS with equal lows + FVG below.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-11.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a910",
+            "t": "5m entry: at a kind of S/R flip just above the golden pocket; didn't want a too-greedy entry and get front-run.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-12.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a911",
+            "t": "Plan: TP at the 15m trend, lining up with Friday's high (we started trading under it) and an S/R flip. 75% at TP1 386, rest at 390.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-13.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a912",
+            "t": "BTC.D: started dropping toward a retest of 60%. BTC on support and still HTF uptrend, 1h lows holding. News: FOMC tomorrow, so a more aggressive TP as a scalp. Risk 1%, CFT only (not on Breakout).",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-14.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a913",
+            "t": "BTC 1H.",
+            "ts": "27 Apr 2026",
+            "imgs": [
+              "data/img/notion/n28t7a9-15.jpg"
+            ]
+          },
+          {
+            "id": "n28t7a914",
+            "t": "Psychology: calm, no FOMO before (CFT only). During: forgot about it at times, never thought of partials. After: not angry since it's CFT; on Breakout it would be different. Took no profit and gave back 2%.",
+            "ts": "27 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n28t7a915",
+            "t": "Lessons: (1) if you have a specific TP number on the chart, DON'T ROUND IT; (2) take PARTIALS at 2R, at the 30m trend and on signs of weakness (SFP); (3) a BoS is valid ONLY with a new high above the last LH before the last LL, everything else is internal structure; (4) again, PARTIALS!",
+            "ts": "27 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Greedy"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n28t7a9-2.jpg"
+        }
+      },
+      {
+        "sym": "BCH",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": 0,
+        "date": 1777377600000,
+        "id": "nwepxsk",
+        "notes": [
+          {
+            "id": "nwepxskh",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 445.1.",
+            "ts": "28 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwepxsk0",
+            "t": "Before entry.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-1.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk1",
+            "t": "Daily.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-2.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk2",
+            "t": "4H.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-3.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk3",
+            "t": "1H.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-4.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk4",
+            "t": "15m.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-5.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk5",
+            "t": "Weekly: first spotted a WEEKLY S/R flip.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-6.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk6",
+            "t": "Daily: BCH relatively strong vs other alts, clear daily uptrend. Retrace into 0.75 + daily demand + VAL of the previous range + daily S/R flip.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-7.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk7",
+            "t": "1H: 3-drive pattern with bullish divergence was my confirmation, until the market dumped right after entry.",
+            "ts": "28 Apr 2026",
+            "imgs": [
+              "data/img/notion/nwepxsk-8.jpg"
+            ]
+          },
+          {
+            "id": "nwepxsk8",
+            "t": "Psychology: calm and confident, my own analysis; hesitated before entry without knowing why. BCH dumped harder than BTC right after entry, which annoyed me, but it's a SWING with a wide SL.",
+            "ts": "28 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwepxsk9",
+            "t": "Plan/macro: on radar for days, planned for when BTC hit support; BTC.D looked set to dip so alts could outperform. With BTC on support; USDT.D at 4h resistance though I expect it higher in coming days (partly against my plan). FOMC tomorrow: plan was pump into FOMC and monthly close, then dump; wanted BE but couldn't while in drawdown. Risk 1% ($500), standard.",
+            "ts": "28 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nwepxsk-1.jpg"
+        },
+        "models": [
+          "S/R flip",
+          "Three drives into MSB"
+        ]
+      },
+      {
+        "sym": "ICP",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1777464000000,
+        "id": "n3uea3g",
+        "notes": [
+          {
+            "id": "n3uea3gh",
+            "t": "Imported from Notion journal (April 2026). Account: CFT. Entry 2.412, exit 2.367. P&L: -100 USDT.",
+            "ts": "29 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n3uea3gc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-1.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g0",
+            "t": "Before entry.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-2.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g1",
+            "t": "After close.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-3.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g2",
+            "t": "Review: missed the DAILY SUPPORT and the DAILY close below VAL; didn't wait for bottoming structure on LTF. Traded against my USDT.D plan: USDT.D on 4h support while I longed.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-4.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g3",
+            "t": "Daily.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-5.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g4",
+            "t": "4H.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-6.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g5",
+            "t": "1H.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-7.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g6",
+            "t": "15m.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-8.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g7",
+            "t": "HTF: watching for a while; ICP made several REQLs, swept them a few days ago and started accepting back into the value area.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-9.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g8",
+            "t": "4H: BoS on 4h and retrace into FIB levels + VAL.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-10.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g9",
+            "t": "BTC was on support when I entered.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-11.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g10",
+            "t": "Psychology: not nervous because it was CFT only. Didn't take it seriously ('oh, ICP is at entry too, might as well take it on CFT'). Wouldn't have taken it on Breakout (already exposed). FOMC day. Risk 1% ($100). 4 trades open on CFT, too many for a main account.",
+            "ts": "29 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "n3uea3g11",
+            "t": "Better: daily closed below VAL and today's daily didn't look bullish.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-12.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g12",
+            "t": "Better: missed a very important daily support zone below, lining up with the golden pocket. Should have waited for LTF bottoming structure instead of entering blind.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/n3uea3g-13.jpg"
+            ]
+          },
+          {
+            "id": "n3uea3g13",
+            "t": "Lessons: (1) take EVERY trade and its analysis seriously; (2) always do detailed HTF analysis before entry, HTF > LTF; (3) wait for LTF bottoming structure / signs selling has stopped; (4) NEVER TRADE AGAINST USDT.D.",
+            "ts": "29 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n3uea3g-2.jpg"
+        }
+      },
+      {
+        "sym": "XRP",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -440,
+        "date": 1777464000000,
+        "id": "ne8n6qi",
+        "notes": [
+          {
+            "id": "ne8n6qih",
+            "t": "Imported from Notion journal (April 2026). Account: Breakout. Entry 1.383, exit 1.363. P&L: -440 USDT.",
+            "ts": "29 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "ne8n6qic",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-1.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi0",
+            "t": "Before entry.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-2.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi1",
+            "t": "After close.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-3.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi2",
+            "t": "Review: entry could have been better, should have waited for BTC to retrace into its FVG and fib levels. Missed a very bad daily candle: closed below the Monday Low, next one swept the flat open and looked weak. On LTF I didn't wait for structure, basically a limit at the POI. Ignored that the retrace was very aggressive (never strength).",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-4.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi3",
+            "t": "USDT.D: traded against my USDT.D plan: it was on 4h support and I longed.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-5.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi4",
+            "t": "Daily.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-6.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi5",
+            "t": "4H.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-7.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi6",
+            "t": "1H.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-8.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi7",
+            "t": "15m.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-9.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi8",
+            "t": "Daily: XRP reached an important daily 0.75 fib aligned with support and demand.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-10.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi9",
+            "t": "4H: Tuesday swept the Monday Low + on 4h SMA support; Wednesday a very aggressive push up, 4h BoS of the previous high, back above the Monday Low.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-11.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi10",
+            "t": "Entry zone: retrace into the value area built under the Monday Low, aligned with the Monday Low and a fib level.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-12.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi11",
+            "t": "1H: in a falling wedge that was deviated on 1h yesterday. That was my entry. Planned 1.38, filled 1.383.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-13.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi12",
+            "t": "Didn't like: 4h didn't close above the last lower high (would have confirmed strength).",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-14.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi13",
+            "t": "Didn't like: DAILY closed below the Monday Low, flat open swept then sold off; daily looks weak.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-15.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi14",
+            "t": "USDT.D: on 4h support but I expected lower into evening, then aggressively higher (BTC down).",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-16.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi15",
+            "t": "Psychology/plan: calm and confident, no FOMO; checked TradingView a lot and my mood followed the price. Disappointed I traded on FOMC day with a risk-free trade already open; should have stayed on the sidelines. Planned trade (new plan after skipping the Monday Low sweep). Risk $420 (<1%), TP 2%.",
+            "ts": "29 Apr 2026",
+            "imgs": []
+          },
+          {
+            "id": "ne8n6qi16",
+            "t": "BTC: had the same setup (reclaimed Monday Low, BoS, 4h FVG below). Waiting for BTC to fill it and make a higher low could have given a better XRP entry.",
+            "ts": "29 Apr 2026",
+            "imgs": [
+              "data/img/notion/ne8n6qi-17.jpg"
+            ]
+          },
+          {
+            "id": "ne8n6qi17",
+            "t": "Lessons: (1) no new trades on FOMC, especially when already exposed; (2) wait for LTF bottoming structure; (3) when trading alts, check where BTC is and where it can bounce; (4) never long fast, aggressive retraces; (5) always check 4h and DAILY closes, HTF > LTF; (6) NEVER TRADE AGAINST USDT.D.",
+            "ts": "29 Apr 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/ne8n6qi-2.jpg"
+        }
+      },
+      {
+        "sym": "FARTCOIN",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Three drives into MSB",
+        "result": "Loss",
+        "r": -1,
+        "usdt": 0,
+        "date": 1778155200000,
+        "id": "nmqc1a7",
+        "notes": [
+          {
+            "id": "nmqc1a7h",
+            "t": "Imported from Notion journal (May 2026).",
+            "ts": "07 May 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "NEAR",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Trend Continuation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": 0,
+        "date": 1778760000000,
+        "id": "n8mx1ev",
+        "notes": [
+          {
+            "id": "n8mx1evh",
+            "t": "Imported from Notion journal (May 2026). Account: Breakout. P&L: 0 USDT.",
+            "ts": "14 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "n8mx1evc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-1.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev0",
+            "t": "Before entry.",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-2.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev1",
+            "t": "After the trade closed.",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-3.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev2",
+            "t": "Daily: daily trend started to flip bullish, and BTC was sitting on support.",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-4.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev3",
+            "t": "4H: clean uptrend after an impulsive move; looked like vertical accumulation at a key level. Above it: weekly resistance + FVG + REQHs.",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-5.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev4",
+            "t": "1H: price came into the 0.75 + demand after the new 4h HH, so I wanted to catch the HL and go with the trend.",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-6.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev5",
+            "t": "15m: consolidation, then a high-volume 15m candle that broke out. Entered on that candle without waiting for a retrace (1.556 instead of 1.563 was possible, a big difference on a scalp). SL placement was fine.",
+            "ts": "14 May 2026",
+            "imgs": [
+              "data/img/notion/n8mx1ev-7.jpg"
+            ]
+          },
+          {
+            "id": "n8mx1ev6",
+            "t": "Plan/context: planned trade, my own analysis, with BTC and USDT.D (BTC on support, USDT.D had targets lower). Orange news at 2:30 had no effect. Risk: started too big (0.75%), cut part, then added back after confirmation of the breakout.",
+            "ts": "14 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "n8mx1ev7",
+            "t": "Psychology: some FOMO on the entry candle, very confident. Constantly checking TradingView (real money); my feeling flipped between 'SL is coming' and 'saved'. Was more than $600 up at the peak and ended at 0, not angry.",
+            "ts": "14 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "n8mx1ev8",
+            "t": "Mistake: no partials. BTC was at resistance and I told myself to take some off, but didn't. Lessons: (1) TAKE PARTIALS; (2) don't add risk without extra confirmation; (3) better entry, less TradingView watching.",
+            "ts": "14 May 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "FOMO",
+          "Greedy",
+          "Oversized"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n8mx1ev-2.jpg",
+          "exit": "data/img/notion/n8mx1ev-3.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -500,
+        "date": 1778846400000,
+        "id": "nwu16hy",
+        "notes": [
+          {
+            "id": "nwu16hyh",
+            "t": "Imported from Notion journal (May 2026). Account: Breakout. P&L: -500 USDT.",
+            "ts": "15 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwu16hyc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "15 May 2026",
+            "imgs": [
+              "data/img/notion/nwu16hy-1.jpg"
+            ]
+          },
+          {
+            "id": "nwu16hy0",
+            "t": "Before entry.",
+            "ts": "15 May 2026",
+            "imgs": [
+              "data/img/notion/nwu16hy-2.jpg"
+            ]
+          },
+          {
+            "id": "nwu16hy1",
+            "t": "After the trade closed.",
+            "ts": "15 May 2026",
+            "imgs": [
+              "data/img/notion/nwu16hy-3.jpg"
+            ]
+          },
+          {
+            "id": "nwu16hy2",
+            "t": "Idea: trade copied from POPEYE on X, not my own plan. Range deviation; USDT.D had REQLs + FVG below, and I expected USDT.D lower. Risk 1%.",
+            "ts": "15 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwu16hy3",
+            "t": "Psychology: confident even though it wasn't my trade; calm during it, only annoyed at watching TradingView all the time. Not angry after: I already knew a SL was likely and chose to let it play out.",
+            "ts": "15 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwu16hy4",
+            "t": "What went wrong: entered blind without waiting for LTF structure, and didn't follow my own idea from the day before to close (or reduce) on the retrace, since I expected a market-wide sell-off.",
+            "ts": "15 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nwu16hy5",
+            "t": "Lessons: (1) don't trade Friday near the end of the NY session; (2) if you take a plan from X, do your own analysis that supports it; (3) when price loses an important demand level that started an impulsive move, it becomes strong supply (and vice versa).",
+            "ts": "15 May 2026",
+            "imgs": [
+              "data/img/notion/nwu16hy-4.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "No plan",
+          "Bad entry time",
+          "Held too long"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nwu16hy-2.jpg",
+          "exit": "data/img/notion/nwu16hy-3.jpg"
+        }
+      },
+      {
+        "sym": "JUP",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Trend Continuation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -230,
+        "date": 1779019200000,
+        "id": "nqlqcg1",
+        "notes": [
+          {
+            "id": "nqlqcg1h",
+            "t": "Imported from Notion journal (May 2026). P&L: -230 USDT.",
+            "ts": "17 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nqlqcg10",
+            "t": "After the trade closed (no before-entry screenshot: I decided to take it too quickly).",
+            "ts": "17 May 2026",
+            "imgs": [
+              "data/img/notion/nqlqcg1-1.jpg"
+            ]
+          },
+          {
+            "id": "nqlqcg11",
+            "t": "Analysis (very rushed, Sunday): 4h bullish divergence at support, then on LTF a 15m candle swept the low and closed strong (BoS). Entered on that candle without waiting for a retrace. BTC roughly on support; USDT.D had broken out and I wanted to see a retest.",
+            "ts": "17 May 2026",
+            "imgs": [
+              "data/img/notion/nqlqcg1-2.jpg"
+            ]
+          },
+          {
+            "id": "nqlqcg12",
+            "t": "Risk: started fine, then added too fast and ended up losing $230. Yes, risked too much.",
+            "ts": "17 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nqlqcg13",
+            "t": "Psychology: didn't think at all before; watched TradingView nonstop during. Angry after for trading on the weekend and making so many dumb mistakes. An unnecessary, unstructured trade; I deserved the loss.",
+            "ts": "17 May 2026",
+            "imgs": []
+          },
+          {
+            "id": "nqlqcg14",
+            "t": "Lessons: (1) don't trade weekends unless the setup is really, really clean; (2) don't add to positions too early; (3) don't watch TradingView nonstop.",
+            "ts": "17 May 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Bad entry time",
+          "Oversized",
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/nqlqcg1-1.jpg",
+          "exit": "data/img/notion/nqlqcg1-1.jpg"
+        }
+      },
+      {
+        "sym": "FARTCOIN",
+        "type": "Swing",
+        "dir": "Short",
+        "model": "Trend Continuation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1785585600000,
+        "id": "nkfs6vf",
+        "notes": [
+          {
+            "id": "nkfs6vfh",
+            "t": "Imported from Notion journal (August 2026). P&L: -100 USDT.",
+            "ts": "01 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "nkfs6vfc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-1.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf0",
+            "t": "Right after entry (I was away from home when I entered, so no screenshot from before).",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-2.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf1",
+            "t": "After the trade.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-3.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf2",
+            "t": "Daily: clear downtrend, retesting the PoC from below.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-4.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf3",
+            "t": "4H: fib on the last swing; price trading in the 0.75 and a 4h supply zone.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-5.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf4",
+            "t": "1H.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-6.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf5",
+            "t": "30m/15m entry: three-drive pattern with bearish divergence on 30m, waited for the BoS, then entered on the retrace into the 30m FVG. Entry looked very good (dropped right after), but the 3 drives were on 30m; could have waited for a slightly higher TF.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-7.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf6",
+            "t": "During: an hour slightly below entry, then an aggressive drop of almost 1R, then pumped back to entry, sweeping a high before the displacement, with bearish divergence again on LTF.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-8.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf7",
+            "t": "Plan/risk: planned in advance, fully my own analysis and my model, with BTC (bias still a bit bearish). Saturday, no news. Risk $100 (my 1R on quality setups). Not taken on the Breakout account because of the weekend pump risk; preferred to wait for CME open.",
+            "ts": "01 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "nkfs6vf8",
+            "t": "Psychology: was in the car with bad signal, worried I'd miss the entry, but didn't short early and let the trade come to me. Worried about a Sunday pump during the trade. Not upset after: I followed my rules. Would have taken partials below the low, or moved to BE on a new LL, but price bounced first.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-9.jpg"
+            ]
+          },
+          {
+            "id": "nkfs6vf9",
+            "t": "Improvement: should have closed early once several 4h candles closed above that previous high. Strange week with BTC compressing.",
+            "ts": "01 Aug 2026",
+            "imgs": [
+              "data/img/notion/nkfs6vf-10.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/nkfs6vf-2.jpg",
+          "exit": "data/img/notion/nkfs6vf-3.jpg"
+        },
+        "models": [
+          "Trend Continuation",
+          "Three drives into MSB"
+        ]
+      },
+      {
+        "sym": "BEAT",
+        "type": "Swing",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 5.5,
+        "usdt": 40,
+        "date": 1785672000000,
+        "id": "natsn1u",
+        "notes": [
+          {
+            "id": "natsn1uh",
+            "t": "Imported from Notion journal (August 2026). P&L: +40 USDT.",
+            "ts": "02 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "natsn1u0",
+            "t": "Before entry: no screenshot from before the entry. I took this one just for fun because it is a shitcoin and I risked very little. This picture is from when the trade was already about 3R in profit.",
+            "ts": "02 Aug 2026",
+            "imgs": [
+              "data/img/notion/natsn1u-1.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/natsn1u-1.jpg"
+        }
+      },
+      {
+        "sym": "PENGU",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1785758400000,
+        "id": "n322n64",
+        "notes": [
+          {
+            "id": "n322n64h",
+            "t": "Imported from Notion journal (August 2026). P&L: -100 USDT.",
+            "ts": "03 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n322n64c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-1.jpg"
+            ]
+          },
+          {
+            "id": "n322n640",
+            "t": "Before entry.",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-2.jpg"
+            ]
+          },
+          {
+            "id": "n322n641",
+            "t": "After the trade.",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-3.jpg"
+            ]
+          },
+          {
+            "id": "n322n642",
+            "t": "Daily: broke down out of a rising wedge and below support, now retesting it.",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-4.jpg"
+            ]
+          },
+          {
+            "id": "n322n643",
+            "t": "4H: retrace into a fib level + retest of the trendline and S/R level; several 4h closes below the VAH.",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-5.jpg"
+            ]
+          },
+          {
+            "id": "n322n644",
+            "t": "1H.",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-6.jpg"
+            ]
+          },
+          {
+            "id": "n322n645",
+            "t": "30m/15m entry: range with a three-drive pattern, then an aggressive sell-off with a BoS, then a retrace into the fib level = entry. Plan: wait for the 4h close retesting VAH; if it closes bullish above VAH, likely close (check BTC and ETH too).",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-7.jpg"
+            ]
+          },
+          {
+            "id": "n322n646",
+            "t": "Macro: the Monday NYO pump was a confirmation (it usually ends in a sell-off). Weekly plan: drop early in the week to 60-61k on BTC, bounce there and alts outperform BTC.",
+            "ts": "03 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n322n647",
+            "t": "Plan/risk: planned the day before, weekly plan + alerts set that morning; my own analysis, with BTC/USDT.D. Didn't check Forex Factory (mistake, even though there was no news). Risk $100 (my 1R), but that's big for a scalp, and I already had 3 trades open (all in profit) = too much short exposure.",
+            "ts": "03 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n322n648",
+            "t": "Psychology: some FOMO. Got the alert at work that price retraced into the 0.75 and entered quickly on my phone before getting home, without analysis on the computer. Went into drawdown right away and felt I'd messed up. More nervous during the trade because of the short exposure. No anger after: it was my model.",
+            "ts": "03 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n322n649",
+            "t": "Improvement: entry too aggressive and analysis too thin. When price went below that low I should have taken partials and moved to BE.",
+            "ts": "03 Aug 2026",
+            "imgs": [
+              "data/img/notion/n322n64-8.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "FOMO",
+          "Early entry",
+          "Overtrading"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n322n64-2.jpg",
+          "exit": "data/img/notion/n322n64-3.jpg"
+        }
+      },
+      {
+        "sym": "XLM",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -100,
+        "date": 1786536000000,
+        "id": "nuzs9im",
+        "notes": [
+          {
+            "id": "nuzs9imh",
+            "t": "Imported from Notion journal (August 2026). P&L: -100 USDT.",
+            "ts": "12 Aug 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {},
+        "models": [
+          "Range Deviation",
+          "Three drives into MSB"
+        ]
+      },
+      {
+        "sym": "DOGE",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -0.3,
+        "usdt": -30,
+        "date": 1786536000000,
+        "id": "n0yltz9",
+        "notes": [
+          {
+            "id": "n0yltz9h",
+            "t": "Imported from Notion journal (August 2026). P&L: -30 USDT.",
+            "ts": "12 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n0yltz90",
+            "t": "Before entry.",
+            "ts": "12 Aug 2026",
+            "imgs": [
+              "data/img/notion/n0yltz9-1.jpg"
+            ]
+          },
+          {
+            "id": "n0yltz91",
+            "t": "Daily: daily candle closed above VAH on higher volume + trendline breakout. Then I waited for a retrace into VAH + fib levels lining up with a demand level.",
+            "ts": "12 Aug 2026",
+            "imgs": [
+              "data/img/notion/n0yltz9-2.jpg"
+            ]
+          },
+          {
+            "id": "n0yltz92",
+            "t": "4H.",
+            "ts": "12 Aug 2026",
+            "imgs": [
+              "data/img/notion/n0yltz9-3.jpg"
+            ]
+          },
+          {
+            "id": "n0yltz93",
+            "t": "1H.",
+            "ts": "12 Aug 2026",
+            "imgs": [
+              "data/img/notion/n0yltz9-4.jpg"
+            ]
+          },
+          {
+            "id": "n0yltz94",
+            "t": "15m.",
+            "ts": "12 Aug 2026",
+            "imgs": [
+              "data/img/notion/n0yltz9-5.jpg"
+            ]
+          },
+          {
+            "id": "n0yltz95",
+            "t": "Psychology: no emotions before the trade.",
+            "ts": "12 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n0yltz96",
+            "t": "Plan: I spotted a similar setup 2 weeks earlier that didn't play out; saw the same thing again and planned it at the start of the week. It made sense because we swept the PML (previous month low) and started forming a bottoming structure as consolidation.",
+            "ts": "12 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n0yltz97",
+            "t": "Macro: honestly my BTC plan was a bit lower, but OTHERS.D is bullish. News: CPI 1 hour before entry.",
+            "ts": "12 Aug 2026",
+            "imgs": []
+          },
+          {
+            "id": "n0yltz98",
+            "t": "Risk: a bit under $100. Original entry would have been $100 risk, but when price dropped lower I didn't change it. Not too much risk: only 1 other trade open, 1.5R in profit. Trade followed my original plan and was my own analysis, not from X.",
+            "ts": "12 Aug 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n0yltz9-1.jpg"
+        },
+        "models": [
+          "Breakout",
+          "Trend Continuation"
+        ]
+      },
+      {
+        "sym": "GOLD",
+        "type": "Swing",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -0.25,
+        "usdt": -25,
+        "date": 1786708800000,
+        "id": "nuht6t0",
+        "notes": [
+          {
+            "id": "nuht6t0h",
+            "t": "Imported from Notion journal (August 2026). P&L: -25 USDT.",
+            "ts": "14 Aug 2026",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {},
+        "models": [
+          "Range Deviation",
+          "Three drives into MSB"
+        ]
       }
     ],
     "reviews": {
