@@ -1,0 +1,21 @@
+{
+  "cooldownMin": 30,
+  "groups": ["Entry", "Risk", "Mindset", "Exits"],
+  "rules": [
+    {"id": "e1", "g": "Entry", "t": "Wait for the candle close. No entering on wicks.", "short": "Wait for the close", "tag": "Early entry", "pin": 1, "chk": "Waited for the candle close, not a wick"},
+    {"id": "e2", "g": "Entry", "t": "Only take one of my models. No setup, no trade.", "short": "No setup, no trade", "tag": "No plan", "pin": 2, "chk": "This is one of my models"},
+    {"id": "e3", "g": "Entry", "t": "Missed the entry? Let it go, don't chase.", "short": "Don't chase", "tag": "FOMO", "pin": 5, "chk": "Not chasing a missed move"},
+    {"id": "e4", "g": "Entry", "t": "Plan on the HTF first. No dropping to 1m without a plan.", "short": "HTF plan first", "tag": "Lost in LTF noise", "chk": "Planned on the HTF first (12h / 4h levels marked)"},
+    {"id": "r1", "g": "Risk", "t": "Max 2 new trades a day and 3 open at once.", "short": "Max 2 trades a day", "tag": "Overtrading", "pin": 4, "chk": "Under 2 trades today and 3 open"},
+    {"id": "r2", "g": "Risk", "t": "Same risk % on every account, set before entry.", "short": "Same risk %", "tag": "Oversized", "chk": "Same risk % on every account"},
+    {"id": "r3", "g": "Risk", "t": "Stop goes beyond structure, never inside the wick zone.", "short": "Stop beyond structure", "tag": "Poor SL placement", "chk": "Stop is beyond structure"},
+    {"id": "r4", "g": "Risk", "t": "No hedging open trades with a random opposite trade.", "short": "No random hedges", "tag": ""},
+    {"id": "m1", "g": "Mindset", "t": "After a loss or a mistake: 30 minutes off the screen.", "short": "Loss or mistake: 30 min off", "tag": "Revenge trading", "pin": 3, "chk": "Not in a cool-down, calm, not angry"},
+    {"id": "m2", "g": "Mindset", "t": "Set the bias before the session. Only flip on an HTF close.", "short": "Bias before the session", "tag": "Change of bias"},
+    {"id": "m3", "g": "Mindset", "t": "Treat the BTC 45k long as already stopped out.", "short": "BTC long is already stopped", "tag": ""},
+    {"id": "m4", "g": "Mindset", "t": "Trade London and New York opens only.", "short": "London / NY opens only", "tag": "Bad entry time", "chk": "Inside the London or New York open"},
+    {"id": "x1", "g": "Exits", "t": "Take TP1 where the plan says. No moving targets.", "short": "TP1 where planned", "tag": "Greedy"},
+    {"id": "x2", "g": "Exits", "t": "Exit rule hit means close. No holding and hoping.", "short": "Exit rule hit = close", "tag": "Held too long"},
+    {"id": "x3", "g": "Exits", "t": "Never move the stop further away.", "short": "Never widen the stop", "tag": "Moved stop"}
+  ]
+}
