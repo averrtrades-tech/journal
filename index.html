@@ -2999,47 +2999,78 @@ rlChkInit();rlPaint();rlSync();
 /* ===== Share image (X / Twitter): 1080x1350 portrait card, copied to clipboard ===== */
 function shRR(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
 var _shL;function shLogo(){if(!_shL){_shL=new Image();_shL.src="icons/logo.png"}return _shL}
-function shareCanvas(){
+function shareCanvas(opts){
+  opts=opts||{};
   var R=(S.page==="journal"?S.jqr:S.jrange)||{mode:"all",key:""},bt=S.page==="backtest",all=JL().filter(function(t){return inR(t,R)}),T=all.filter(isDone).sort(function(a,b){return a.date-b.date});
   var lbl=R.mode==="all"?"All time":((periods(R.mode).filter(function(p){return p[0]===R.key})[0]||[,""])[1]);
+  if(R.mode==="week"&&R.key){var f0=new Date(R.key+"T00:00:00"),f1=new Date(f0.getTime()+6*864e5),sm=f0.getMonth()===f1.getMonth();lbl="Week "+f0.getDate()+(sm?"":" "+f0.toLocaleDateString("en-GB",{month:"short"}))+"–"+f1.getDate()+" "+f1.toLocaleDateString("en-GB",{month:"short"})}
   var c=0,v=[0].concat(T.map(function(t){c+=t.r||0;return c})),w=0,l=0,best=null,sw=0,sl=0;
   T.forEach(function(t){if(t.result==="Win"){w++;sw+=t.r||0}else if(t.result==="Loss"){l++;sl+=Math.abs(t.r||0)}if(best===null||(t.r||0)>best)best=t.r||0});
-  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=fxCtx(cv.getContext("2d")),F="Inter,system-ui,sans-serif",BL="#54a8ff";
-  /* background: black, blue bloom, grain */
+  var q=opts.quote===true?shQuote(T,R):opts.quote||null;
+  /* 1200x1500 (still 4:5 for X), same look as the X post cards */
+  var W=1200,H=1500,P=96,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=fxCtx(cv.getContext("2d")),F="Inter,system-ui,sans-serif",BL="#54a8ff";
   x.fillStyle="#05070b";x.fillRect(0,0,W,H);
-  var g=x.createRadialGradient(W*.82,H*.12,0,W*.82,H*.12,700);g.addColorStop(0,"rgba(84,168,255,.28)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
-  g=x.createRadialGradient(W*.1,H*.78,0,W*.1,H*.78,600);g.addColorStop(0,"rgba(84,168,255,.12)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  var g=x.createRadialGradient(W*.82,H*.1,0,W*.82,H*.1,780);g.addColorStop(0,"rgba(84,168,255,.27)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W*.08,H*.8,0,W*.08,H*.8,660);g.addColorStop(0,"rgba(84,168,255,.11)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
   var id=x.getImageData(0,0,W,H),d=id.data;for(var i=0;i<d.length;i+=4){var n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0);
-  var P=84;
-  /* header: logo + label */
-  var lg=shLogo();if(lg&&lg.complete&&lg.naturalWidth){var lh=180,lw=lg.naturalWidth/lg.naturalHeight*lh;x.drawImage(lg,P-14,P-56,lw,lh)}
-  x.textBaseline="alphabetic";x.textAlign="right";x.fillStyle="rgba(255,255,255,.55)";x.font="500 30px "+F;x.fillText((bt?"Backtest · ":"")+lbl,W-P,P+40);x.textAlign="left";
-  /* big total R */
-  var num=Math.round(c*100)/100,big=(num>0?"+":"")+num;
-  x.fillStyle="rgba(255,255,255,.6)";x.font="400 32px "+F;x.fillText("Total R",P,262);
-  x.save();x.shadowColor="rgba(84,168,255,.55)";x.shadowBlur=60;x.fillStyle="#fff";x.font="200 200px "+F;x.fillText(big,P-8,430);x.restore();
-  var bw=x.measureText?(x.font="200 200px "+F,x.measureText(big).width):0;x.fillStyle=BL;x.font="300 84px "+F;x.fillText("R",P+bw+8,430);
-  x.fillStyle="rgba(255,255,255,.72)";x.font="400 34px "+F;x.fillText(T.length+(T.length===1?" trade":" trades")+"  ·  "+w+" W  ·  "+l+" L"+((T.length-w-l)?"  ·  "+(T.length-w-l)+" BE":""),P,500);
-  /* equity curve */
-  var cy0=560,ch=340,cx0=0,cw=W-P;
-  if(v.length>1){var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pt=v.map(function(y,i){return [cx0+i/(v.length-1)*cw,cy0+ch-14-(y-mn)/((mx-mn)||1)*(ch-40)]});
+  /* header: smaller logo with room under it, period top right */
+  var lg=shLogo();if(lg&&lg.complete&&lg.naturalWidth){var lh=136;x.drawImage(lg,P-12,P-44,lg.naturalWidth/lg.naturalHeight*lh,lh)}
+  x.textBaseline="alphabetic";x.textAlign="right";x.fillStyle="rgba(255,255,255,.55)";x.font="500 32px "+F;x.fillText((bt?"Backtest · ":"")+lbl,W-P,P+36);x.textAlign="left";
+  /* total R */
+  var num=Math.round(c*100)/100,big=(num>0?"+":num<0?"−":"")+Math.abs(num);
+  x.fillStyle="rgba(255,255,255,.6)";x.font="400 32px "+F;x.fillText(R.mode==="week"?"Weekly R":R.mode==="month"?"Monthly R":"Total R",P,300);
+  x.save();x.shadowColor="rgba(84,168,255,.55)";x.shadowBlur=60;x.fillStyle="#fff";x.font="200 180px "+F;x.fillText(big,P-8,460);x.restore();
+  x.font="200 180px "+F;var bw=x.measureText(big).width;x.fillStyle=num<0?"#8b95a5":BL;x.font="300 76px "+F;x.fillText("R",P+bw+8,460);
+  x.fillStyle="rgba(255,255,255,.72)";x.font="400 32px "+F;x.fillText(T.length+(T.length===1?" trade":" trades")+"  ·  "+w+" W  ·  "+l+" L"+((T.length-w-l)?"  ·  "+(T.length-w-l)+" BE":""),P,524);
+  /* equity curve (shorter when a quote is on the card) */
+  var cy0=566,ch=q?150:236,cw=W-P;
+  if(v.length>1){var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),pt=v.map(function(y,i){return [i/(v.length-1)*cw,cy0+ch-12-(y-mn)/((mx-mn)||1)*(ch-30)]});
     g=x.createLinearGradient(0,cy0,0,cy0+ch);g.addColorStop(0,"rgba(84,168,255,.38)");g.addColorStop(1,"rgba(84,168,255,0)");
-    x.beginPath();x.moveTo(cx0,cy0+ch);pt.forEach(function(p){x.lineTo(p[0],p[1])});x.lineTo(cx0+cw,cy0+ch);x.closePath();x.fillStyle=g;x.fill();
+    x.beginPath();x.moveTo(0,cy0+ch);pt.forEach(function(p){x.lineTo(p[0],p[1])});x.lineTo(cw,cy0+ch);x.closePath();x.fillStyle=g;x.fill();
     x.save();x.shadowColor="rgba(84,168,255,.9)";x.shadowBlur=24;x.beginPath();pt.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.strokeStyle=BL;x.lineWidth=5;x.lineJoin="round";x.stroke();x.restore();
     var e=pt[pt.length-1];x.save();x.shadowColor=BL;x.shadowBlur=30;x.fillStyle="#fff";x.beginPath();x.arc(e[0],e[1],9,0,7);x.fill();x.restore();
-    if(mn<0&&mx>0){var zy=cy0+ch-14-(0-mn)/(mx-mn)*(ch-40);x.setLineDash([8,10]);x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=2;x.beginPath();x.moveTo(0,zy);x.lineTo(W-P,zy);x.stroke();x.setLineDash([])}
-    var f=function(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};x.fillStyle="rgba(255,255,255,.45)";x.font="400 26px "+F;x.fillText(f(T[0].date),P,cy0+ch+44);x.textAlign="right";x.fillText(f(T[T.length-1].date),W-P,cy0+ch+44);x.textAlign="left"}
+    if(mn<0&&mx>0){var zy=cy0+ch-12-(0-mn)/(mx-mn)*(ch-30);x.setLineDash([8,10]);x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=2;x.beginPath();x.moveTo(0,zy);x.lineTo(cw,zy);x.stroke();x.setLineDash([])}
+    var fd=function(t){return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};x.fillStyle="rgba(255,255,255,.45)";x.font="400 26px "+F;x.fillText(fd(T[0].date),P,cy0+ch+40);x.textAlign="right";x.fillText(fd(T[T.length-1].date),W-P,cy0+ch+40);x.textAlign="left"}
   /* stat tiles */
-  var ty=990,th=150,gap=24,tw=(W-2*P-2*gap)/3,pf=sl?(sw/sl):null,tiles=[["Win rate",T.length?Math.round(w/T.length*100)+"%":"—"],["Best trade",best===null?"—":fmtR(best)],["Avg per trade",T.length?fmtR(c/T.length):"—"]];
-  tiles.forEach(function(s,i){var X=P+i*(tw+gap);shRR(x,X,ty,tw,th,26);x.fillStyle="rgba(255,255,255,.045)";x.fill();x.strokeStyle="rgba(84,168,255,.18)";x.lineWidth=2;x.stroke();
-    x.fillStyle="rgba(255,255,255,.55)";x.font="400 26px "+F;x.fillText(s[0],X+28,ty+50);x.fillStyle="#fff";x.font="300 56px "+F;x.fillText(s[1],X+28,ty+118)});
-  /* last trades bead strip */
-  var L=T.slice(-20),by=1240,sp=(W-2*P)/20,bs=Math.min(30,sp-12);
-  x.fillStyle="rgba(255,255,255,.45)";x.font="400 24px "+F;x.fillText("Last "+L.length+" trades",P,by-50);
-  L.forEach(function(t,i){var X=P+i*sp+sp/2;x.save();if(t.result==="Win"){x.shadowColor=BL;x.shadowBlur=18;x.fillStyle=BL}else if(t.result==="Loss"){x.fillStyle="#5b6472"}else{x.fillStyle="rgba(255,255,255,.75)"}x.beginPath();x.arc(X,by,bs/2,0,7);x.fill();x.restore();var rv=Math.round((t.r||0)*10)/10;x.textAlign="center";x.font="500 18px "+F;x.fillStyle=t.result==="Win"?"#9ccbff":t.result==="Loss"?"rgba(255,255,255,.5)":"rgba(255,255,255,.75)";x.fillText((rv>0?"+":"")+rv,X,by+46);x.textAlign="left"});
-  x.textAlign="right";x.fillStyle="rgba(255,255,255,.35)";x.font="400 24px "+F;x.fillText(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),W-P,by-50);x.textAlign="left";
+  var ty=cy0+ch+70,th=128,gap=22,tw=(W-2*P-2*gap)/3,tiles=[["Win rate",T.length?Math.round(w/T.length*100)+"%":"—"],["Best trade",best===null?"—":fmtR(best)],["Avg per trade",T.length?fmtR(c/T.length):"—"]];
+  tiles.forEach(function(s,i){var X=P+i*(tw+gap);shRR(x,X,ty,tw,th,24);x.fillStyle="rgba(255,255,255,.045)";x.fill();x.strokeStyle="rgba(84,168,255,.18)";x.lineWidth=2;x.stroke();
+    x.fillStyle="rgba(255,255,255,.55)";x.font="400 25px "+F;x.fillText(s[0],X+26,ty+44);x.fillStyle="#fff";x.font="300 50px "+F;x.fillText(s[1],X+26,ty+104)});
+  var y=ty+th;
+  /* optional quote */
+  if(q){y+=30;var qh=176;x.save();shRR(x,P,y,W-2*P,qh,24);x.clip();var g2=x.createLinearGradient(P,0,W-P,0);g2.addColorStop(0,"rgba(84,168,255,.18)");g2.addColorStop(1,"rgba(84,168,255,.03)");x.fillStyle=g2;x.fillRect(P,y,W-2*P,qh);x.fillStyle=BL;x.fillRect(P,y,5,qh);x.restore();
+    x.fillStyle="rgba(84,168,255,.6)";x.font="300 130px Georgia,serif";x.fillText("“",P+30,y+112);
+    x.fillStyle="#fff";x.font="italic 400 33px "+F;x.measureText(q.text).width>W-2*P-140?shWrap(x,q.text,P+104,y+66,W-2*P-140,44,2):x.fillText(q.text,P+104,y+84);
+    if(q.by){x.fillStyle="rgba(255,255,255,.55)";x.font="400 24px "+F;x.fillText(q.by,P+104,y+qh-34)}
+    y+=qh}
+  /* trade list: ticker + R, colored by result */
+  var cols=5,ph=60,pg=14,rows=q?3:4,max=cols*rows,Lt=T.slice(-max),fs=25;if(Lt.length&&Lt.length<=4){cols=Math.max(3,Lt.length);ph=86;pg=18;fs=31}var pw=(W-2*P-(cols-1)*pg)/cols;
+  y+=60;x.fillStyle="rgba(255,255,255,.55)";x.font="400 25px "+F;x.fillText(T.length>max?"Last "+max+" of "+T.length+" trades":"Trades",P,y);y+=24;
+  Lt.forEach(function(t,i){var X=P+(i%cols)*(pw+pg),Y=y+Math.floor(i/cols)*(ph+pg),k=t.result==="Win"?"w":t.result==="Loss"?"l":"b";
+    x.save();shRR(x,X,Y,pw,ph,16);
+    if(k==="w"){x.shadowColor="rgba(84,168,255,.55)";x.shadowBlur=26;var gg=x.createLinearGradient(X,Y,X+pw,Y+ph);gg.addColorStop(0,"rgba(124,192,255,.5)");gg.addColorStop(1,"rgba(47,116,238,.32)");x.fillStyle=gg}else if(k==="l")x.fillStyle="rgba(91,100,114,.36)";else x.fillStyle="rgba(255,255,255,.05)";
+    x.fill();x.restore();
+    if(k==="l"){x.save();shRR(x,X,Y,pw,ph,16);x.clip();x.strokeStyle="rgba(255,255,255,.06)";x.lineWidth=7;for(var s=-ph;s<pw;s+=20){x.beginPath();x.moveTo(X+s,Y+ph);x.lineTo(X+s+ph,Y);x.stroke()}x.restore()}
+    shRR(x,X,Y,pw,ph,16);x.strokeStyle=k==="w"?"rgba(124,192,255,.85)":k==="l"?"rgba(255,255,255,.14)":"rgba(255,255,255,.4)";x.lineWidth=2;x.stroke();
+    var rv=Math.round((t.r||0)*10)/10,rs=(rv>0?"+":rv<0?"−":"")+Math.abs(rv).toFixed(1)+"R";
+    x.textAlign="right";x.font="400 "+fs+"px "+F;x.fillStyle=k==="w"?"#fff":k==="l"?"#b7bfcb":"rgba(255,255,255,.85)";x.fillText(rs,X+pw-(fs>25?24:16),Y+ph/2+fs*.36);var rw=x.measureText(rs).width;
+    x.textAlign="left";x.font="600 "+fs+"px "+F;x.fillStyle=k==="l"?"#d3d8df":"#fff";var sy=String(t.sym||"").toUpperCase();fit2(x,sy,pw-rw-42,fs);x.fillText(sy,X+(fs>25?24:16),Y+ph/2+fs*.36)});
+  if(!Lt.length){x.fillStyle="rgba(255,255,255,.4)";x.font="400 26px "+F;x.fillText("No closed trades yet.",P,y+40)}
+  /* footer */
+  x.fillStyle="rgba(255,255,255,.35)";x.font="400 24px "+F;x.fillText(new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),P,H-52);
+  x.textAlign="right";x.fillStyle="rgba(255,255,255,.6)";x.font="500 26px "+F;x.fillText("@averrcapital",W-P,H-52);x.textAlign="left";
+  function fit2(x,s,w,px){while(px>16&&(x.font="600 "+px+"px "+F,x.measureText(s).width>w))px-=1}
   return cv;
 }
+function shWrap(x,s,X,y,w,lh,max){var words=String(s).split(" "),line="",n=0;for(var i=0;i<words.length;i++){var t=line?line+" "+words[i]:words[i];if(x.measureText(t).width>w&&line){if(++n>=max){x.fillText(line.replace(/[,.;:]?$/,"…"),X,y);return y+lh}x.fillText(line,X,y);y+=lh;line=words[i]}else line=t}if(line)x.fillText(line,X,y);return y+lh}
+/* quote for the card: the rule breaks that cost the most R in the period, plus the review's focus line when there is one */
+function shQuote(T,R){var cost={},cnt={};T.forEach(function(t){(t.tags||[]).forEach(function(g){cnt[g]=(cnt[g]||0)+1;if((t.r||0)<0)cost[g]=(cost[g]||0)+(t.r||0)})});
+  var K=Object.keys(cost).sort(function(a,b){return cost[a]-cost[b]}),tot=T.filter(function(t){return (t.tags||[]).length&&(t.r||0)<0}).reduce(function(s,t){return s+(t.r||0)},0);
+  var per=R.mode==="week"?"this week":R.mode==="month"?"this month":"so far";
+  var by=K.length?"Rules broken "+per+": "+K.slice(0,3).join(", ")+" · cost "+fmtR(tot):"No costly rule breaks "+per;
+  var foc="";((window.RV&&RV.list)||[]).forEach(function(r){var p=r.period||{};if(!p.from||!R.key)return;if(R.mode==="week"?p.from===R.key:(r.kind==="monthly"&&p.from.slice(0,7)===R.key)){var m=String(r.md||"").match(/🎯[^:\n]*:\**\s*([^\n]+)/);if(m)foc=m[1]}});
+  var text=K.length?K[0]+" cost me "+fmtR(cost[K[0]])+" "+per+". I trade my plan or I don't trade.":"Followed my rules. Same process next week.";
+  if(foc){foc=foc.replace(/\*\*/g,"").split(/(?<=\.)\s/)[0];if(foc.length<130)text=foc.charAt(0).toUpperCase()+foc.slice(1)}
+  return {text:text,by:by}}
 function shareCopy(btn){
   var cv=shareCanvas();
   function done(t){if(btn){btn.textContent=t;btn.classList.add("on");clearTimeout(btn._t);btn._t=setTimeout(function(){btn.innerHTML=xIco();btn.classList.remove("on")},2200)}}
