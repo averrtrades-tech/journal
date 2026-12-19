@@ -1274,6 +1274,25 @@ html.light #fxintro{background:#fff}
 #lbann{position:fixed;pointer-events:none;z-index:41;overflow:visible}
 .fxpen{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(84,168,255,.9);color:#fff;font-size:11px;margin-left:5px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){#grain,.hero::before{animation:none}}
+
+/* Collapsible months (Dec 2026) */
+.jmg{margin:0 0 6px}
+.jmh{margin:0!important;width:100%;background:none;border:0;cursor:pointer;padding:12px 6px;border-radius:12px;flex-wrap:wrap;row-gap:6px;text-align:left;font:inherit}
+.jmh:hover{background:var(--hov,rgba(127,127,127,.07))}
+.jmg:not(.open) .jmh{background:var(--card2,rgba(127,127,127,.06))}
+.jmh>span:first-child{display:flex;align-items:center;gap:8px}
+.jmchev{font-style:normal;display:inline-block;width:12px;color:var(--mut);transition:transform .2s}
+.jmg.open .jmchev{transform:rotate(90deg)}
+.jmnow{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.14)}
+.jmstats{display:flex;align-items:baseline;gap:14px}
+.jmstats em{font-style:normal;color:var(--mut);font-weight:400;font-size:12px}
+.jmstats b{min-width:58px;text-align:right}
+.jmbar{display:flex;width:100%;height:3px;border-radius:3px;overflow:hidden;gap:2px;opacity:.85}
+.jmbar s{display:block;text-decoration:none}
+.jmbar s.w{background:var(--upc)}.jmbar s.l{background:var(--dnc)}.jmbar s.be{background:var(--mut);opacity:.5}
+.jmg.open .jmbar{display:none}
+.jmtools{display:flex;justify-content:flex-end;margin:4px 0 2px}
+@media(max-width:700px){.jmstats{gap:10px}.jmstats em{font-size:11px}.jmh{padding:11px 4px}}
 </style>
 </head>
 <body>
@@ -2118,6 +2137,8 @@ function act(a,id,nid){
   if(a==="menu"){document.getElementById("side").classList.toggle("open");return}
   if(a==="newtrade"){if(typeof rlCoolBlock==="function"&&rlCoolBlock())return;var nw=document.getElementById("jnew");if(S.page!=="journal"){setPage("journal");nw.classList.add("open")}else nw.classList.toggle("open");tbNewLbl();if(nw.classList.contains("open")){nw.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var c=document.getElementById("jf-coin");if(c)c.focus({preventScroll:true})},300)}return}
   if(a==="page"){closeOpen();if(id===S.page){setPage(id);return}moSwap(function(){setPage(id)});return}
+  if(a==="j_month"){var mg=document.querySelector('.jmh[data-id="'+id+'"]');MOPEN[id]=!(mg&&mg.getAttribute("aria-expanded")==="true");try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
+  if(a==="j_mall"){var cm=mKey(Date.now()),on=id==="1";document.querySelectorAll(".jmh").forEach(function(b){var k=b.getAttribute("data-id");if(k!==cm)MOPEN[k]=on});try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
   if(a==="rv_kind"){S.rvkind=id;save();rvRender();return}
   if(a==="bt_freset"){S.btfilter={};save();btRender();return}
   if(a==="bt_zoom"){var zt=BT.trades.filter(function(x){return x.id===id})[0],zs=zt&&(zt.shots||{})[nid];if(zs)lbOpen(zs,fxAnn(zt,nid));return}
@@ -2438,7 +2459,17 @@ function discCostHTML(){
   return '<section class="jpanel"><div class="jph"><h3>Cost of each mistake <span class="jsub">· '+esc(rangeLabel())+'</span></h3></div><p class="dsum">Clean trades: <b>'+C.clean.n+'</b>, average <b class="'+sgn(C.clean.avg)+'">'+(C.clean.n?fmtR(C.clean.avg):"—")+'</b>. A trade with two mistakes counts in both rows.</p>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Mistake</th><th>Times</th><th>Avg R</th><th>vs clean</th><th>Total R</th><th>Points</th></tr>'+rows+'</table></div>':'<p class="jempty">No mistake tags on closed trades in this period. Nice.</p>')+'</section>';
 }
 function discHTML(){return '<div class="jgrid jdisc">'+discScoreHTML()+discRateHTML()+discCostHTML()+'</div>'}
-function monthGroups(L){var h="",k="";L.forEach(function(t){var d=new Date(t.date),mk=d.getFullYear()+"-"+d.getMonth();if(mk!==k){k=mk;var G=L.filter(function(x){var e=new Date(x.date);return e.getFullYear()+"-"+e.getMonth()===mk}),a=agg(G.filter(isDone));h+='<div class="jmonth"><span>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+' <em>· '+G.length+(G.length===1?" trade":" trades")+'</em></span><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></div>'}h+=tradeHTML(t)});return h}
+var MOPEN=(function(){try{return JSON.parse(localStorage.getItem("jMonthOpen")||"{}")||{}}catch(e){return {}}})();
+function mKey(ms){var d=new Date(ms);return d.getFullYear()+"-"+d.getMonth()}
+function mIsOpen(mk,G){if(JD)return true;if(G.some(function(t){return t.id===JEXP||t.id===JNEW||t.id===jedit}))return true;if(mk in MOPEN)return !!MOPEN[mk];return mk===mKey(Date.now())}
+function monthGroups(L){var order=[],by={};L.forEach(function(t){var mk=mKey(t.date);if(!by[mk]){by[mk]=[];order.push(mk)}by[mk].push(t)});
+ var cur=mKey(Date.now()),past=order.filter(function(m){return m!==cur}),anyOpen=past.some(function(m){return mIsOpen(m,by[m])});
+ var h=past.length>1&&!JD?'<div class="jmtools"><button class="sm ghost" data-a="j_mall" data-id="'+(anyOpen?"0":"1")+'">'+(anyOpen?"Collapse past months":"Expand all months")+'</button></div>':"";
+ return h+order.map(function(mk){var G=by[mk],D=G.filter(isDone),a=agg(D),op=mIsOpen(mk,G),d=new Date(G[0].date),w=D.filter(function(t){return t.result==="Win"}).length,l=D.filter(function(t){return t.result==="Loss"}).length,o=G.length-D.length;
+  var bar=D.length?'<i class="jmbar"><s class="w" style="flex:'+w+'"></s><s class="be" style="flex:'+(D.length-w-l)+'"></s><s class="l" style="flex:'+l+'"></s></i>':"";
+  return '<div class="jmg'+(op?" open":"")+'"><button class="jmonth jmh" data-a="j_month" data-id="'+mk+'" aria-expanded="'+op+'"><span><i class="jmchev">›</i>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+(mk===cur?' <em class="jmnow">This month</em>':'')+'</span>'
+   +'<span class="jmstats"><em>'+G.length+(G.length===1?" trade":" trades")+(o?" · "+o+" open":"")+'</em><em>'+(a.wr===null?"—":a.wr+"% win")+'</em><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></span>'+bar+'</button>'
+   +(op?'<div class="jmbody">'+G.map(tradeHTML).join("")+'</div>':'')+'</div>'}).join("")}
 function tbUpd(){var e=document.getElementById("tbR");if(!e||typeof S==="undefined"||!S)return;var bt=S.page==="backtest",L=bt?((typeof BT!=="undefined"&&BT.trades)||[]):(S.journal||[]),a=agg(L.filter(isDone));e.className="tbr "+sgn(a.r);e.textContent=a.n?(bt?"Backtest ":"")+fmtR(a.r)+" all time":""}
 function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElementById("jnew");if(b&&n)b.textContent=n.classList.contains("open")&&S.page==="journal"?"✕ Close":"+ New trade"}
 (function(){var tb=document.getElementById("topbar");function setH(){document.documentElement.style.setProperty("--tbh",tb.offsetHeight+"px")}setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(tb);addEventListener("resize",setH)})();
