@@ -1279,10 +1279,10 @@ html.light #fxintro{background:#fff}
 .jmg{margin:0 0 6px}
 .jmh{margin:0!important;width:100%;background:none;border:0;cursor:pointer;padding:12px 6px;border-radius:12px;flex-wrap:wrap;row-gap:6px;text-align:left;font:inherit}
 .jmh:hover{background:var(--hov,rgba(127,127,127,.07))}
-.jmg:not(.open) .jmh{background:var(--card2,rgba(127,127,127,.06))}
+.jmg:not(.open)>.jmh{background:var(--card2,rgba(127,127,127,.06))}
 .jmh>span:first-child{display:flex;align-items:center;gap:8px}
 .jmchev{font-style:normal;display:inline-block;width:12px;color:var(--mut);transition:transform .2s}
-.jmg.open .jmchev{transform:rotate(90deg)}
+.jmg.open>.jmh .jmchev{transform:rotate(90deg)}
 .jmnow{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.14)}
 .jmstats{display:flex;align-items:baseline;gap:14px}
 .jmstats em{font-style:normal;color:var(--mut);font-weight:400;font-size:12px}
@@ -1290,9 +1290,59 @@ html.light #fxintro{background:#fff}
 .jmbar{display:flex;width:100%;height:3px;border-radius:3px;overflow:hidden;gap:2px;opacity:.85}
 .jmbar s{display:block;text-decoration:none}
 .jmbar s.w{background:var(--upc)}.jmbar s.l{background:var(--dnc)}.jmbar s.be{background:var(--mut);opacity:.5}
-.jmg.open .jmbar{display:none}
+.jmg.open>.jmh .jmbar{display:none}
 .jmtools{display:flex;justify-content:flex-end;margin:4px 0 2px}
 @media(max-width:700px){.jmstats{gap:10px}.jmstats em{font-size:11px}.jmh{padding:11px 4px}}
+
+/* Year rows + search (Dec 2026) */
+.jyg>.jmh{background:var(--card,rgba(127,127,127,.09))!important;font-size:15px!important}
+.jyg.open>.jmh{background:none!important}
+.jybody{padding-left:14px;border-left:1px solid var(--line2,rgba(127,127,127,.2));margin:2px 0 10px 10px}
+.jsearch{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--card,rgba(127,127,127,.08));color:var(--mut);min-width:240px;flex:1 1 240px;max-width:360px}
+.jsearch input{border:0!important;background:none!important;outline:0;box-shadow:none!important;color:var(--txt);font:inherit;font-size:14px;padding:11px 0;width:100%}
+.jsearch:focus-within{box-shadow:0 0 0 1px var(--line)}
+@media(max-width:700px){.jsearch{max-width:none;flex-basis:100%;grid-column:1/-1;min-width:0}}
+
+/* Pinned open trades + short rows (Dec 2026) */
+.jpin{margin:8px 0 22px}
+.jpin-h{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;margin:0 4px 12px}
+.jpin-h i{width:7px;height:7px;border-radius:50%;background:var(--upc);box-shadow:0 0 0 4px color-mix(in oklab,var(--upc) 22%,transparent),0 0 14px var(--upc);animation:jpinp 2.4s ease-in-out infinite}
+@keyframes jpinp{50%{box-shadow:0 0 0 7px color-mix(in oklab,var(--upc) 8%,transparent),0 0 18px var(--upc)}}
+.jpin-h em{font-style:normal;color:var(--mut);font-weight:400}
+.jpin-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.jop{position:relative;overflow:hidden;padding:18px 18px 14px;border-radius:18px;cursor:pointer;background:radial-gradient(120% 90% at 0% 0%,color-mix(in oklab,var(--upc) 13%,transparent),transparent 60%),var(--card);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--upc) 18%,transparent);transition:transform .18s,box-shadow .18s}
+.jop:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--upc) 35%,transparent),0 10px 30px -12px color-mix(in oklab,var(--upc) 45%,transparent)}
+.jop-top{display:flex;align-items:center;gap:12px}
+.jop-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+.jop-id b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.jop-dir{font-size:12px;padding:3px 9px;border-radius:99px;background:color-mix(in oklab,var(--upc) 16%,transparent);color:var(--upc)}
+.jop.sh .jop-dir{background:rgba(127,127,127,.16);color:var(--txt)}
+.jop-sub{flex-basis:100%;font-size:12px;color:var(--mut)}
+.jop-r{margin-left:auto;text-align:right}
+.jop-r strong{display:block;font-size:30px;font-weight:250;line-height:1;letter-spacing:-.02em}
+.jop-r span{font-size:11px;color:var(--mut)}
+.jop-bar{position:relative;height:6px;margin:30px 4px 8px;border-radius:6px;background:rgba(127,127,127,.12)}
+.jop-bar i{position:absolute;top:0;bottom:0;display:block}
+.jop-risk{background:linear-gradient(90deg,rgba(127,127,127,.45),rgba(127,127,127,.15));border-radius:6px 0 0 6px}
+.jop-rew{background:linear-gradient(90deg,color-mix(in oklab,var(--upc) 20%,transparent),color-mix(in oklab,var(--upc) 55%,transparent));border-radius:0 6px 6px 0}
+.jop-en{width:2px;margin-left:-1px;top:-4px!important;bottom:-4px!important;background:var(--txt);border-radius:2px}
+.jop-tk{width:1px;top:-3px!important;bottom:-3px!important;background:var(--upc);opacity:.8}
+.jop-pt{width:8px;height:8px;margin:-1px 0 0 -4px;border-radius:50%;background:var(--upc);top:0!important}
+.jop-px{width:12px;height:12px;margin:-3px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in oklab,var(--upc) 35%,transparent),0 0 14px var(--upc)}
+.jop-px em{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;white-space:nowrap;padding:2px 7px;border-radius:6px;background:var(--txt);color:var(--bg)}
+.jop-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:0 2px}
+.jop-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.jop-chip{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(127,127,127,.12);color:var(--mut)}
+.jop-chip.up{color:var(--upc);background:color-mix(in oklab,var(--upc) 12%,transparent)}
+.jop-go{margin-left:auto;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;cursor:pointer;padding:4px 2px}
+.jop-go:hover{color:var(--txt)}
+.jpin>.trade{margin-top:12px}
+.jsr{display:grid;grid-template-columns:10px 72px 18px 1fr 64px 76px;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+.jsr:nth-child(odd){background:rgba(127,127,127,.05)}.jsr:hover{background:rgba(127,127,127,.11)}
+.jsd{width:8px;height:8px;border-radius:50%;background:var(--dnc)}.jsr.w .jsd{background:var(--upc);box-shadow:0 0 8px var(--upc)}.jsr.be .jsd{background:var(--mut);opacity:.55}
+.jsdir{color:var(--mut)}.jsm{color:var(--mut);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.jsdt{color:var(--mut);font-size:12px}.jsr-r{text-align:right;font-weight:500}
+.jshortl{margin:2px 0 10px}.jshortl>.trade{margin:6px 0}
+@media(max-width:700px){.jpin-g{grid-template-columns:1fr}.jop{padding:16px 14px 12px}.jop-r strong{font-size:26px}.jsr{grid-template-columns:10px 60px 14px 1fr 64px;font-size:13px;padding:10px}.jsm{display:none}}
 </style>
 </head>
 <body>
@@ -1735,11 +1785,11 @@ function renderJournal(){
   fitChart();if(chartRO){chartRO.disconnect();var cb=document.getElementById("chartbox");if(cb)chartRO.observe(cb)}
   if(S.page==="backtest")return; /* the Journal page list always shows real trades */
   document.getElementById("jquick").innerHTML=quickHTML();var qin=all.filter(function(t){return inR(t,S.jqr)});
-  var L=qin.filter(passF).sort(function(x,y){return y.date-x.date});if(JD)L=L.filter(function(t){return ymd(t.date)===JD});
+  var L=qin.filter(passF).sort(function(x,y){return y.date-x.date});if(JQ)L=jqFilter(L,JQ);if(JD)L=L.filter(function(t){return ymd(t.date)===JD});
   var F=S.jfilter||{},sel=function(k,label,list){return '<select class="jsel" data-f="'+k+'"><option value="">'+label+'</option>'+list.map(function(x){return '<option'+(F[k]===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'};
   var fa=agg(L.filter(isDone)),act=Object.keys(F).some(function(k){return F[k]});
   document.getElementById("jlist").innerHTML='<div class="jph"><h3>Trades'+(JD?" · "+JD.split("-").reverse().join("/"):"")+'</h3>'+tabs("j_view",S.jview||"list",[["list","List"],["gallery","Gallery"]])+(JD?'<button class="sm ghost" data-a="j_clearday">Show all days</button>':'')+'</div>'
-   +'<div class="jfilters">'+sel("model","All models",MODELS)+sel("dir","Long & short",DIRS)+sel("type","Swing & scalp",TYPES)+sel("res","All results",RES)+(act?'<button class="sm ghost" data-a="j_freset">Reset filters</button>':'')+'</div>'
+   +'<div class="jfilters"><label class="jsearch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="jsearch" type="search" placeholder="Search coin, model, tag, notes" value="'+esc(JQ)+'" autocomplete="off"></label>'+sel("model","All models",MODELS)+sel("dir","Long & short",DIRS)+sel("type","Swing & scalp",TYPES)+sel("res","All results",RES)+(act||JQ?'<button class="sm ghost" data-a="j_freset">Reset filters</button>':'')+'</div>'
    +'<div class="jfstats"><span class="jchip"><i>Trades</i>'+L.length+'</span><span class="jchip"><i>Win rate</i>'+(fa.wr===null?"—":fa.wr+"%")+'</span><span class="jchip"><i>R</i><b class="'+sgn(fa.r)+'">'+(fa.n?fmtR(fa.r):"—")+'</b></span><span class="jchip"><i>USDT</i><b class="'+sgn(fa.u)+'">'+(fa.n?fmtU(fa.u):"—")+'</b></span></div>'
    +(S.jview==="gallery"?galleryHTML(L):L.length?monthGroups(L):'<p class="jempty">'+(all.length?"No trades match.":"No trades yet. Tap + New trade to log your first one.")+'</p>');
 }
@@ -2082,6 +2132,7 @@ document.addEventListener("change",function(e){var t=e.target,k=t.getAttribute&&
   else if(k==="thr"){S.dthr=+t.value;save();dFlowHTML()}
   else if(k==="flowcoin"){S.dflow=t.value;save();LIQ.tot=LIQ.tot;FL={};BIG=[];dConnect();dFlowHTML()}});
 document.addEventListener("input",function(e){if(e.target.id==="dNewsQ")dNewsHTML()});
+document.addEventListener("input",function(e){if(e.target.id!=="jsearch")return;JQ=e.target.value.trim();var p=e.target.selectionStart;renderJournal();var n=document.getElementById("jsearch");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="dAdd"){e.preventDefault();dAct("addcoin")}});
 
 function jAutosave(id){var t=jfind(id);if(!t)return;var tx=(jdraft[id]||"").trim(),im=jpend[id]||[];if(tx||im.length){t.notes.push({id:uid(),t:tx,ts:stamp(),imgs:im});jdraft[id]="";jpend[id]=[];save()}}
@@ -2093,7 +2144,7 @@ function jAct(a,id,nid){
   else if(a==="perf"){S.jperf=id}
   else if(a==="rmode"){S.jrange={mode:id,key:""};JSYNC=true}
   else if(a==="qmode"){S.jqr={mode:id,key:""}}
-  else if(a==="freset"){S.jfilter={}}
+  else if(a==="freset"){S.jfilter={};JQ=""}
   else if(a==="view"){S.jview=id}
   else if(a==="brk"){S.jbreak=id}
   else if(a==="disc"){S.jdisc=id}
@@ -2138,7 +2189,7 @@ function act(a,id,nid){
   if(a==="newtrade"){if(typeof rlCoolBlock==="function"&&rlCoolBlock())return;var nw=document.getElementById("jnew");if(S.page!=="journal"){setPage("journal");nw.classList.add("open")}else nw.classList.toggle("open");tbNewLbl();if(nw.classList.contains("open")){nw.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var c=document.getElementById("jf-coin");if(c)c.focus({preventScroll:true})},300)}return}
   if(a==="page"){closeOpen();if(id===S.page){setPage(id);return}moSwap(function(){setPage(id)});return}
   if(a==="j_month"){var mg=document.querySelector('.jmh[data-id="'+id+'"]');MOPEN[id]=!(mg&&mg.getAttribute("aria-expanded")==="true");try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
-  if(a==="j_mall"){var cm=mKey(Date.now()),on=id==="1";document.querySelectorAll(".jmh").forEach(function(b){var k=b.getAttribute("data-id");if(k!==cm)MOPEN[k]=on});try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
+  if(a==="j_mall"){var cm=mKey(Date.now()),on=id==="1";document.querySelectorAll(".jmh").forEach(function(b){var k=b.getAttribute("data-id");if(k!==cm)MOPEN[k]=on});if(!on)Object.keys(MOPEN).forEach(function(k){if(k!==cm)MOPEN[k]=false});try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
   if(a==="rv_kind"){S.rvkind=id;save();rvRender();return}
   if(a==="bt_freset"){S.btfilter={};save();btRender();return}
   if(a==="bt_zoom"){var zt=BT.trades.filter(function(x){return x.id===id})[0],zs=zt&&(zt.shots||{})[nid];if(zs)lbOpen(zs,fxAnn(zt,nid));return}
@@ -2461,15 +2512,44 @@ function discCostHTML(){
 function discHTML(){return '<div class="jgrid jdisc">'+discScoreHTML()+discRateHTML()+discCostHTML()+'</div>'}
 var MOPEN=(function(){try{return JSON.parse(localStorage.getItem("jMonthOpen")||"{}")||{}}catch(e){return {}}})();
 function mKey(ms){var d=new Date(ms);return d.getFullYear()+"-"+d.getMonth()}
-function mIsOpen(mk,G){if(JD)return true;if(G.some(function(t){return t.id===JEXP||t.id===JNEW||t.id===jedit}))return true;if(mk in MOPEN)return !!MOPEN[mk];return mk===mKey(Date.now())}
-function monthGroups(L){var order=[],by={};L.forEach(function(t){var mk=mKey(t.date);if(!by[mk]){by[mk]=[];order.push(mk)}by[mk].push(t)});
- var cur=mKey(Date.now()),past=order.filter(function(m){return m!==cur}),anyOpen=past.some(function(m){return mIsOpen(m,by[m])});
- var h=past.length>1&&!JD?'<div class="jmtools"><button class="sm ghost" data-a="j_mall" data-id="'+(anyOpen?"0":"1")+'">'+(anyOpen?"Collapse past months":"Expand all months")+'</button></div>':"";
- return h+order.map(function(mk){var G=by[mk],D=G.filter(isDone),a=agg(D),op=mIsOpen(mk,G),d=new Date(G[0].date),w=D.filter(function(t){return t.result==="Win"}).length,l=D.filter(function(t){return t.result==="Loss"}).length,o=G.length-D.length;
-  var bar=D.length?'<i class="jmbar"><s class="w" style="flex:'+w+'"></s><s class="be" style="flex:'+(D.length-w-l)+'"></s><s class="l" style="flex:'+l+'"></s></i>':"";
-  return '<div class="jmg'+(op?" open":"")+'"><button class="jmonth jmh" data-a="j_month" data-id="'+mk+'" aria-expanded="'+op+'"><span><i class="jmchev">›</i>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+(mk===cur?' <em class="jmnow">This month</em>':'')+'</span>'
-   +'<span class="jmstats"><em>'+G.length+(G.length===1?" trade":" trades")+(o?" · "+o+" open":"")+'</em><em>'+(a.wr===null?"—":a.wr+"% win")+'</em><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></span>'+bar+'</button>'
-   +(op?'<div class="jmbody">'+G.map(tradeHTML).join("")+'</div>':'')+'</div>'}).join("")}
+var JQ="";
+function jqRe(q){return new RegExp("(^|[^a-z0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i")}
+function jqMatch(t,q){var h=[t.model,(t.models||[]).join(" "),(t.tags||[]).join(" "),t.dir,t.type,t.result].join(" ");(t.notes||[]).forEach(function(n){h+=" "+(n.t||"")});return jqRe(q).test(h)}
+function jqFilter(L,q){q=q.toLowerCase();var bySym=L.filter(function(t){return String(t.sym||"").toLowerCase().indexOf(q)===0});return bySym.length?bySym:L.filter(function(t){return jqMatch(t,q)})}
+function mForce(G){return !!JD||!!JQ||G.some(function(t){return t.id===JEXP||t.id===JNEW||t.id===jedit})}
+function mIsOpen(mk,G){if(mForce(G))return true;if(mk in MOPEN)return !!MOPEN[mk];return mk===mKey(Date.now())}
+function grpHead(act,key,label,G,op,extra){var D=G.filter(isDone),a=agg(D),w=D.filter(function(t){return t.result==="Win"}).length,l=D.filter(function(t){return t.result==="Loss"}).length,o=G.length-D.length;
+ var bar=D.length?'<i class="jmbar"><s class="w" style="flex:'+w+'"></s><s class="be" style="flex:'+(D.length-w-l)+'"></s><s class="l" style="flex:'+l+'"></s></i>':"";
+ return '<button class="jmonth jmh" data-a="'+act+'" data-id="'+key+'" aria-expanded="'+op+'"><span><i class="jmchev">›</i>'+label+(extra||"")+'</span><span class="jmstats"><em>'+G.length+(G.length===1?" trade":" trades")+(o?" · "+o+" open":"")+'</em><em>'+(a.wr===null?"—":a.wr+"% win")+'</em><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></span>'+bar+'</button>'}
+function monthBlock(mk,G,cur){var op=mIsOpen(mk,G),d=new Date(G[0].date);return '<div class="jmg'+(op?" open":"")+'">'+grpHead("j_month",mk,d.toLocaleDateString("en-US",{month:"long",year:"numeric"}),G,op,mk===cur?' <em class="jmnow">This month</em>':'')+(op?'<div class="jmbody'+(mk!==cur?' jshortl':'')+'">'+G.map(mk!==cur?shortRow:tradeHTML).join("")+'</div>':'')+'</div>'}
+function shortRow(t){if(t.id===JEXP||t.id===jedit)return tradeHTML(t);var c=t.result==="Win"?"w":t.result==="Loss"?"l":"be",ms=t.models&&t.models.length?t.models.join(" → "):(t.model||"");
+ return '<div class="jsr '+c+'" data-tid="'+t.id+'" data-a="j_exp" data-id="'+t.id+'"><i class="jsd"></i><b>'+esc(t.sym)+'</b><span class="jsdir" title="'+esc(t.dir||"")+'">'+(t.dir==="Short"?"↘":"↗")+'</span><span class="jsm">'+esc(ms)+'</span><span class="jsdt">'+fmtD(t.date).slice(0,5)+'</span><span class="jsr-r '+sgn(t.r||0)+'">'+(t.r!=null?fmtR(t.r):"—")+'</span></div>'}
+var JOPX={},JOPXT=0;
+function jopPx(OP){var now=Date.now();if(now-JOPXT<60000)return;JOPXT=now;var syms=OP.map(function(t){return t.sym});syms.filter(function(v,i){return syms.indexOf(v)===i}).forEach(function(sym){
+ var q=/^(GOLD|XAU)$/i.test(sym)?"XAUTUSDT":sym.toUpperCase()+"USDT";fetch("https://api.bybit.com/v5/market/tickers?category=linear&symbol="+q).then(function(r){return r.json()}).then(function(j){var x=j&&j.result&&j.result.list&&j.result.list[0];if(x){JOPX[sym]=+x.lastPrice;if(S.page==="journal"){var el=document.getElementById("jpin");if(el)el.outerHTML=openPinHTML(OP)}}}).catch(function(){})})}
+function fmtL(v){return v>=1000?v.toLocaleString("en-US",{maximumFractionDigits:0}):v>=1?(+v.toFixed(4)).toString():(+v.toPrecision(4)).toString()}
+function openPinHTML(OP){if(!OP.length)return "";jopPx(OP);
+ var cards=OP.map(function(t){var P=t.plan||{},en=+P.entry,sl=+P.sl,tp=P.tp&&P.tp.length?+P.tp[P.tp.length-1]:null,tp1=P.tp&&P.tp.length?+P.tp[0]:null,px=JOPX[t.sym],lg=(function(){var c=S.coins.filter(function(x){return x.sym===t.sym})[0];return c?logoHTML(c):esc(t.sym.slice(0,3))})();
+  var days=Math.max(0,Math.floor((Date.now()-(P.opened||t.date))/864e5)),sh=t.dir==="Short",risk=en&&sl?Math.abs(en-sl):0;
+  var liveR=px&&risk?(sh?en-px:px-en)/risk:null,parts=P.partials||[],took=parts.reduce(function(a,x){return a+(+x.pct||0)},0),banked=risk?parts.reduce(function(a,x){return a+(+x.pct||0)/100*(sh?en-x.price:x.price-en)/risk},0):0;
+  var bar="";if(en&&sl&&(tp||tp1)){var lo=Math.min(sl,tp||tp1),hi=Math.max(sl,tp||tp1),pos=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))},inv=sh;var X=function(v){var q=pos(v);return inv?100-q:q};
+   bar='<div class="jop-bar"><i class="jop-risk" style="left:0;width:'+X(en)+'%"></i><i class="jop-rew" style="left:'+X(en)+'%;right:0"></i>'+(P.tp||[]).map(function(v){return '<i class="jop-tk" style="left:'+X(+v)+'%"></i>'}).join("")+parts.map(function(x){return '<i class="jop-pt" style="left:'+X(+x.price)+'%" title="'+x.pct+'% taken"></i>'}).join("")+'<i class="jop-en" style="left:'+X(en)+'%"></i>'+(px?'<i class="jop-px" style="left:'+X(px)+'%"><em>'+fmtL(px)+'</em></i>':'')+'</div>'
+   +'<div class="jop-lbl"><span>SL '+fmtL(sl)+'</span><span>Entry '+fmtL(en)+'</span><span>TP '+fmtL(tp||tp1)+'</span></div>'}
+  var acc=(P.accts||[]).map(function(a){return esc(a.name)}).join(" + ");
+  return '<div class="jop'+(sh?" sh":"")+'" data-a="j_exp" data-id="'+t.id+'"><div class="jop-top"><div class="logo">'+lg+'</div><div class="jop-id"><b>'+esc(t.sym)+'</b><span class="jop-dir">'+(sh?"↘ Short":"↗ Long")+'</span><span class="jop-sub">'+esc(t.models&&t.models.length?t.models.join(" → "):(t.model||""))+' · '+(days?days+(days===1?" day":" days"):"today")+'</span></div>'
+   +'<div class="jop-r"><strong class="'+(liveR==null?"":sgn(liveR))+'">'+(liveR==null?"—":fmtR(Math.round(liveR*100)/100))+'</strong><span>'+(liveR==null?"live R":"live R")+'</span></div></div>'
+   +bar+'<div class="jop-foot">'+(took?'<span class="jop-chip up">'+took+'% taken · '+fmtR(Math.round(banked*100)/100)+' banked</span>':'')+(acc?'<span class="jop-chip">'+acc+'</span>':'')+'<button class="jop-go" data-a="page" data-id="open">Plan &amp; chart ›</button></div></div>'}).join("");
+ var exp=OP.filter(function(t){return t.id===JEXP||t.id===jedit}).map(tradeHTML).join("");
+ return '<div id="jpin" class="jpin"><div class="jpin-h"><i></i>Open now<em>'+OP.length+(OP.length===1?" trade":" trades")+'</em></div><div class="jpin-g">'+cards+'</div>'+exp+'</div>'}
+function monthGroups(L){var OP=L.filter(function(t){return t.result==="Still open"});L=L.filter(function(t){return t.result!=="Still open"});var pin=openPinHTML(OP);if(!L.length)return pin;return pin+monthGroups2(L)}
+function monthGroups2(L){var order=[],by={};L.forEach(function(t){var mk=mKey(t.date);if(!by[mk]){by[mk]=[];order.push(mk)}by[mk].push(t)});
+ var cur=mKey(Date.now()),cy=new Date().getFullYear(),past=order.filter(function(m){return m!==cur}),anyOpen=past.some(function(m){return mIsOpen(m,by[m])||(+m.split("-")[0]<cy&&MOPEN["y"+m.split("-")[0]])});
+ var h=past.length>1&&!JD&&!JQ?'<div class="jmtools"><button class="sm ghost" data-a="j_mall" data-id="'+(anyOpen?"0":"1")+'">'+(anyOpen?"Collapse past months":"Expand all months")+'</button></div>':"";
+ var yrs={},yo=[];order.forEach(function(mk){var y=+mk.split("-")[0];if(y<cy){if(!yrs[y]){yrs[y]=[];yo.push(y)}yrs[y].push(mk)}});
+ order.filter(function(mk){return +mk.split("-")[0]>=cy}).forEach(function(mk){h+=monthBlock(mk,by[mk],cur)});
+ yo.forEach(function(y){var G=[];yrs[y].forEach(function(mk){G=G.concat(by[mk])});var k="y"+y,op=mForce(G)||!!MOPEN[k];
+  h+='<div class="jmg jyg'+(op?" open":"")+'">'+grpHead("j_month",k,String(y),G,op,' <em class="jmnow">'+yrs[y].length+(yrs[y].length===1?" month":" months")+'</em>')+(op?'<div class="jybody">'+yrs[y].map(function(mk){return monthBlock(mk,by[mk],cur)}).join("")+'</div>':'')+'</div>'});
+ return h}
 function tbUpd(){var e=document.getElementById("tbR");if(!e||typeof S==="undefined"||!S)return;var bt=S.page==="backtest",L=bt?((typeof BT!=="undefined"&&BT.trades)||[]):(S.journal||[]),a=agg(L.filter(isDone));e.className="tbr "+sgn(a.r);e.textContent=a.n?(bt?"Backtest ":"")+fmtR(a.r)+" all time":""}
 function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElementById("jnew");if(b&&n)b.textContent=n.classList.contains("open")&&S.page==="journal"?"✕ Close":"+ New trade"}
 (function(){var tb=document.getElementById("topbar");function setH(){document.documentElement.style.setProperty("--tbh",tb.offsetHeight+"px")}setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(tb);addEventListener("resize",setH)})();
