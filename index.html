@@ -1279,10 +1279,10 @@ html.light #fxintro{background:#fff}
 .jmg{margin:0 0 6px}
 .jmh{margin:0!important;width:100%;background:none;border:0;cursor:pointer;padding:12px 6px;border-radius:12px;flex-wrap:wrap;row-gap:6px;text-align:left;font:inherit}
 .jmh:hover{background:var(--hov,rgba(127,127,127,.07))}
-.jmg:not(.open) .jmh{background:var(--card2,rgba(127,127,127,.06))}
+.jmg:not(.open)>.jmh{background:var(--card2,rgba(127,127,127,.06))}
 .jmh>span:first-child{display:flex;align-items:center;gap:8px}
 .jmchev{font-style:normal;display:inline-block;width:12px;color:var(--mut);transition:transform .2s}
-.jmg.open .jmchev{transform:rotate(90deg)}
+.jmg.open>.jmh .jmchev{transform:rotate(90deg)}
 .jmnow{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.14)}
 .jmstats{display:flex;align-items:baseline;gap:14px}
 .jmstats em{font-style:normal;color:var(--mut);font-weight:400;font-size:12px}
@@ -1290,9 +1290,18 @@ html.light #fxintro{background:#fff}
 .jmbar{display:flex;width:100%;height:3px;border-radius:3px;overflow:hidden;gap:2px;opacity:.85}
 .jmbar s{display:block;text-decoration:none}
 .jmbar s.w{background:var(--upc)}.jmbar s.l{background:var(--dnc)}.jmbar s.be{background:var(--mut);opacity:.5}
-.jmg.open .jmbar{display:none}
+.jmg.open>.jmh .jmbar{display:none}
 .jmtools{display:flex;justify-content:flex-end;margin:4px 0 2px}
 @media(max-width:700px){.jmstats{gap:10px}.jmstats em{font-size:11px}.jmh{padding:11px 4px}}
+
+/* Year rows + search (Dec 2026) */
+.jyg>.jmh{background:var(--card,rgba(127,127,127,.09))!important;font-size:15px!important}
+.jyg.open>.jmh{background:none!important}
+.jybody{padding-left:14px;border-left:1px solid var(--line2,rgba(127,127,127,.2));margin:2px 0 10px 10px}
+.jsearch{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--card,rgba(127,127,127,.08));color:var(--mut);min-width:240px;flex:1 1 240px;max-width:360px}
+.jsearch input{border:0!important;background:none!important;outline:0;box-shadow:none!important;color:var(--txt);font:inherit;font-size:14px;padding:11px 0;width:100%}
+.jsearch:focus-within{box-shadow:0 0 0 1px var(--line)}
+@media(max-width:700px){.jsearch{max-width:none;flex-basis:100%;grid-column:1/-1;min-width:0}}
 </style>
 </head>
 <body>
@@ -1735,11 +1744,11 @@ function renderJournal(){
   fitChart();if(chartRO){chartRO.disconnect();var cb=document.getElementById("chartbox");if(cb)chartRO.observe(cb)}
   if(S.page==="backtest")return; /* the Journal page list always shows real trades */
   document.getElementById("jquick").innerHTML=quickHTML();var qin=all.filter(function(t){return inR(t,S.jqr)});
-  var L=qin.filter(passF).sort(function(x,y){return y.date-x.date});if(JD)L=L.filter(function(t){return ymd(t.date)===JD});
+  var L=qin.filter(passF).sort(function(x,y){return y.date-x.date});if(JQ)L=jqFilter(L,JQ);if(JD)L=L.filter(function(t){return ymd(t.date)===JD});
   var F=S.jfilter||{},sel=function(k,label,list){return '<select class="jsel" data-f="'+k+'"><option value="">'+label+'</option>'+list.map(function(x){return '<option'+(F[k]===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'};
   var fa=agg(L.filter(isDone)),act=Object.keys(F).some(function(k){return F[k]});
   document.getElementById("jlist").innerHTML='<div class="jph"><h3>Trades'+(JD?" · "+JD.split("-").reverse().join("/"):"")+'</h3>'+tabs("j_view",S.jview||"list",[["list","List"],["gallery","Gallery"]])+(JD?'<button class="sm ghost" data-a="j_clearday">Show all days</button>':'')+'</div>'
-   +'<div class="jfilters">'+sel("model","All models",MODELS)+sel("dir","Long & short",DIRS)+sel("type","Swing & scalp",TYPES)+sel("res","All results",RES)+(act?'<button class="sm ghost" data-a="j_freset">Reset filters</button>':'')+'</div>'
+   +'<div class="jfilters"><label class="jsearch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="jsearch" type="search" placeholder="Search coin, model, tag, notes" value="'+esc(JQ)+'" autocomplete="off"></label>'+sel("model","All models",MODELS)+sel("dir","Long & short",DIRS)+sel("type","Swing & scalp",TYPES)+sel("res","All results",RES)+(act||JQ?'<button class="sm ghost" data-a="j_freset">Reset filters</button>':'')+'</div>'
    +'<div class="jfstats"><span class="jchip"><i>Trades</i>'+L.length+'</span><span class="jchip"><i>Win rate</i>'+(fa.wr===null?"—":fa.wr+"%")+'</span><span class="jchip"><i>R</i><b class="'+sgn(fa.r)+'">'+(fa.n?fmtR(fa.r):"—")+'</b></span><span class="jchip"><i>USDT</i><b class="'+sgn(fa.u)+'">'+(fa.n?fmtU(fa.u):"—")+'</b></span></div>'
    +(S.jview==="gallery"?galleryHTML(L):L.length?monthGroups(L):'<p class="jempty">'+(all.length?"No trades match.":"No trades yet. Tap + New trade to log your first one.")+'</p>');
 }
@@ -2082,6 +2091,7 @@ document.addEventListener("change",function(e){var t=e.target,k=t.getAttribute&&
   else if(k==="thr"){S.dthr=+t.value;save();dFlowHTML()}
   else if(k==="flowcoin"){S.dflow=t.value;save();LIQ.tot=LIQ.tot;FL={};BIG=[];dConnect();dFlowHTML()}});
 document.addEventListener("input",function(e){if(e.target.id==="dNewsQ")dNewsHTML()});
+document.addEventListener("input",function(e){if(e.target.id!=="jsearch")return;JQ=e.target.value.trim();var p=e.target.selectionStart;renderJournal();var n=document.getElementById("jsearch");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="dAdd"){e.preventDefault();dAct("addcoin")}});
 
 function jAutosave(id){var t=jfind(id);if(!t)return;var tx=(jdraft[id]||"").trim(),im=jpend[id]||[];if(tx||im.length){t.notes.push({id:uid(),t:tx,ts:stamp(),imgs:im});jdraft[id]="";jpend[id]=[];save()}}
@@ -2093,7 +2103,7 @@ function jAct(a,id,nid){
   else if(a==="perf"){S.jperf=id}
   else if(a==="rmode"){S.jrange={mode:id,key:""};JSYNC=true}
   else if(a==="qmode"){S.jqr={mode:id,key:""}}
-  else if(a==="freset"){S.jfilter={}}
+  else if(a==="freset"){S.jfilter={};JQ=""}
   else if(a==="view"){S.jview=id}
   else if(a==="brk"){S.jbreak=id}
   else if(a==="disc"){S.jdisc=id}
@@ -2138,7 +2148,7 @@ function act(a,id,nid){
   if(a==="newtrade"){if(typeof rlCoolBlock==="function"&&rlCoolBlock())return;var nw=document.getElementById("jnew");if(S.page!=="journal"){setPage("journal");nw.classList.add("open")}else nw.classList.toggle("open");tbNewLbl();if(nw.classList.contains("open")){nw.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var c=document.getElementById("jf-coin");if(c)c.focus({preventScroll:true})},300)}return}
   if(a==="page"){closeOpen();if(id===S.page){setPage(id);return}moSwap(function(){setPage(id)});return}
   if(a==="j_month"){var mg=document.querySelector('.jmh[data-id="'+id+'"]');MOPEN[id]=!(mg&&mg.getAttribute("aria-expanded")==="true");try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
-  if(a==="j_mall"){var cm=mKey(Date.now()),on=id==="1";document.querySelectorAll(".jmh").forEach(function(b){var k=b.getAttribute("data-id");if(k!==cm)MOPEN[k]=on});try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
+  if(a==="j_mall"){var cm=mKey(Date.now()),on=id==="1";document.querySelectorAll(".jmh").forEach(function(b){var k=b.getAttribute("data-id");if(k!==cm)MOPEN[k]=on});if(!on)Object.keys(MOPEN).forEach(function(k){if(k!==cm)MOPEN[k]=false});try{localStorage.setItem("jMonthOpen",JSON.stringify(MOPEN))}catch(e){}renderJournal();return}
   if(a==="rv_kind"){S.rvkind=id;save();rvRender();return}
   if(a==="bt_freset"){S.btfilter={};save();btRender();return}
   if(a==="bt_zoom"){var zt=BT.trades.filter(function(x){return x.id===id})[0],zs=zt&&(zt.shots||{})[nid];if(zs)lbOpen(zs,fxAnn(zt,nid));return}
@@ -2461,15 +2471,24 @@ function discCostHTML(){
 function discHTML(){return '<div class="jgrid jdisc">'+discScoreHTML()+discRateHTML()+discCostHTML()+'</div>'}
 var MOPEN=(function(){try{return JSON.parse(localStorage.getItem("jMonthOpen")||"{}")||{}}catch(e){return {}}})();
 function mKey(ms){var d=new Date(ms);return d.getFullYear()+"-"+d.getMonth()}
-function mIsOpen(mk,G){if(JD)return true;if(G.some(function(t){return t.id===JEXP||t.id===JNEW||t.id===jedit}))return true;if(mk in MOPEN)return !!MOPEN[mk];return mk===mKey(Date.now())}
+var JQ="";
+function jqRe(q){return new RegExp("(^|[^a-z0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i")}
+function jqMatch(t,q){var h=[t.model,(t.models||[]).join(" "),(t.tags||[]).join(" "),t.dir,t.type,t.result].join(" ");(t.notes||[]).forEach(function(n){h+=" "+(n.t||"")});return jqRe(q).test(h)}
+function jqFilter(L,q){q=q.toLowerCase();var bySym=L.filter(function(t){return String(t.sym||"").toLowerCase().indexOf(q)===0});return bySym.length?bySym:L.filter(function(t){return jqMatch(t,q)})}
+function mForce(G){return !!JD||!!JQ||G.some(function(t){return t.id===JEXP||t.id===JNEW||t.id===jedit})}
+function mIsOpen(mk,G){if(mForce(G))return true;if(mk in MOPEN)return !!MOPEN[mk];return mk===mKey(Date.now())}
+function grpHead(act,key,label,G,op,extra){var D=G.filter(isDone),a=agg(D),w=D.filter(function(t){return t.result==="Win"}).length,l=D.filter(function(t){return t.result==="Loss"}).length,o=G.length-D.length;
+ var bar=D.length?'<i class="jmbar"><s class="w" style="flex:'+w+'"></s><s class="be" style="flex:'+(D.length-w-l)+'"></s><s class="l" style="flex:'+l+'"></s></i>':"";
+ return '<button class="jmonth jmh" data-a="'+act+'" data-id="'+key+'" aria-expanded="'+op+'"><span><i class="jmchev">›</i>'+label+(extra||"")+'</span><span class="jmstats"><em>'+G.length+(G.length===1?" trade":" trades")+(o?" · "+o+" open":"")+'</em><em>'+(a.wr===null?"—":a.wr+"% win")+'</em><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></span>'+bar+'</button>'}
+function monthBlock(mk,G,cur){var op=mIsOpen(mk,G),d=new Date(G[0].date);return '<div class="jmg'+(op?" open":"")+'">'+grpHead("j_month",mk,d.toLocaleDateString("en-US",{month:"long",year:"numeric"}),G,op,mk===cur?' <em class="jmnow">This month</em>':'')+(op?'<div class="jmbody">'+G.map(tradeHTML).join("")+'</div>':'')+'</div>'}
 function monthGroups(L){var order=[],by={};L.forEach(function(t){var mk=mKey(t.date);if(!by[mk]){by[mk]=[];order.push(mk)}by[mk].push(t)});
- var cur=mKey(Date.now()),past=order.filter(function(m){return m!==cur}),anyOpen=past.some(function(m){return mIsOpen(m,by[m])});
- var h=past.length>1&&!JD?'<div class="jmtools"><button class="sm ghost" data-a="j_mall" data-id="'+(anyOpen?"0":"1")+'">'+(anyOpen?"Collapse past months":"Expand all months")+'</button></div>':"";
- return h+order.map(function(mk){var G=by[mk],D=G.filter(isDone),a=agg(D),op=mIsOpen(mk,G),d=new Date(G[0].date),w=D.filter(function(t){return t.result==="Win"}).length,l=D.filter(function(t){return t.result==="Loss"}).length,o=G.length-D.length;
-  var bar=D.length?'<i class="jmbar"><s class="w" style="flex:'+w+'"></s><s class="be" style="flex:'+(D.length-w-l)+'"></s><s class="l" style="flex:'+l+'"></s></i>':"";
-  return '<div class="jmg'+(op?" open":"")+'"><button class="jmonth jmh" data-a="j_month" data-id="'+mk+'" aria-expanded="'+op+'"><span><i class="jmchev">›</i>'+d.toLocaleDateString("en-US",{month:"long",year:"numeric"})+(mk===cur?' <em class="jmnow">This month</em>':'')+'</span>'
-   +'<span class="jmstats"><em>'+G.length+(G.length===1?" trade":" trades")+(o?" · "+o+" open":"")+'</em><em>'+(a.wr===null?"—":a.wr+"% win")+'</em><b class="'+sgn(a.r)+'">'+(a.n?fmtR(a.r):"—")+'</b></span>'+bar+'</button>'
-   +(op?'<div class="jmbody">'+G.map(tradeHTML).join("")+'</div>':'')+'</div>'}).join("")}
+ var cur=mKey(Date.now()),cy=new Date().getFullYear(),past=order.filter(function(m){return m!==cur}),anyOpen=past.some(function(m){return mIsOpen(m,by[m])||(+m.split("-")[0]<cy&&MOPEN["y"+m.split("-")[0]])});
+ var h=past.length>1&&!JD&&!JQ?'<div class="jmtools"><button class="sm ghost" data-a="j_mall" data-id="'+(anyOpen?"0":"1")+'">'+(anyOpen?"Collapse past months":"Expand all months")+'</button></div>':"";
+ var yrs={},yo=[];order.forEach(function(mk){var y=+mk.split("-")[0];if(y<cy){if(!yrs[y]){yrs[y]=[];yo.push(y)}yrs[y].push(mk)}});
+ order.filter(function(mk){return +mk.split("-")[0]>=cy}).forEach(function(mk){h+=monthBlock(mk,by[mk],cur)});
+ yo.forEach(function(y){var G=[];yrs[y].forEach(function(mk){G=G.concat(by[mk])});var k="y"+y,op=mForce(G)||!!MOPEN[k];
+  h+='<div class="jmg jyg'+(op?" open":"")+'">'+grpHead("j_month",k,String(y),G,op,' <em class="jmnow">'+yrs[y].length+(yrs[y].length===1?" month":" months")+'</em>')+(op?'<div class="jybody">'+yrs[y].map(function(mk){return monthBlock(mk,by[mk],cur)}).join("")+'</div>':'')+'</div>'});
+ return h}
 function tbUpd(){var e=document.getElementById("tbR");if(!e||typeof S==="undefined"||!S)return;var bt=S.page==="backtest",L=bt?((typeof BT!=="undefined"&&BT.trades)||[]):(S.journal||[]),a=agg(L.filter(isDone));e.className="tbr "+sgn(a.r);e.textContent=a.n?(bt?"Backtest ":"")+fmtR(a.r)+" all time":""}
 function tbNewLbl(){var b=document.getElementById("tbNew"),n=document.getElementById("jnew");if(b&&n)b.textContent=n.classList.contains("open")&&S.page==="journal"?"✕ Close":"+ New trade"}
 (function(){var tb=document.getElementById("topbar");function setH(){document.documentElement.style.setProperty("--tbh",tb.offsetHeight+"px")}setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(tb);addEventListener("resize",setH)})();
