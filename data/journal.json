@@ -7146,6 +7146,12 @@
             "ts": "20/12/2026, 05:54",
             "t": "Exposure: this makes me very long (BTC long + LIT runner + BNB). That is why I took only 50% here and only add on strength.",
             "imgs": []
+          },
+          {
+            "id": "bnbl1220n11",
+            "ts": "20/12/2026, 06:05",
+            "imgs": [],
+            "t": "Claude review (at entry)\nDid right: clear HTF reason (12h S/R + PoC flip), entry on the retest not the breakout candle, half size because of exposure, a written add trigger (457), an early exit (448) tighter than the SL, and a time stop for the weekend.\nWatch out: (1) This is really one bet with the BTC long and LIT runner: all three need BTC to hold ~46.1-46.4k. If BTC loses that on the 1h, cut BNB without waiting for 448. (2) TP 500 sits inside the 495-512 supply; your own chart box tops at 495. Take profit or a big partial at ~494 (~3.6R). (3) Adding at 457 with SL still at 439 makes the full position ~1.25R, not 1R. On the add, move the SL to ~445 (under the 12h zone) or add less. (4) Pick an exact time for the time stop (e.g. 17:00 Ljubljana) so it isn't decided by feel.\nLesson: on 17 Dec the problem was longing more coins while already long. This time it's planned and half size, which is the right way, but treat total long exposure as one position."
           }
         ],
         "shots": {
