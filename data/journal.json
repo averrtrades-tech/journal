@@ -7144,13 +7144,13 @@
           {
             "id": "bnbl1220n5",
             "ts": "20/12/2026, 05:54",
-            "t": "Entry: 450.8 on the PoC / 12h S/R retest, 50% size.",
+            "t": "Entry: 450.3 (Bybit/Breakout price; 450.8 on Binance) on the PoC / 12h S/R retest, 50% size.",
             "imgs": []
           },
           {
             "id": "bnbl1220n6",
             "ts": "20/12/2026, 05:54",
-            "t": "Plan: entry 450.8. SL 439 (under the 12h S/R zone). TP 500 (~4.2R, into the 495-512 supply). 1R = 11.8.",
+            "t": "Plan: entry 450.3. SL 439 (under the 12h S/R zone). TP 500 (~4.4R, into the 495-512 supply). 1R = 11.3.",
             "imgs": []
           },
           {
@@ -7235,7 +7235,7 @@
           "exit": ""
         },
         "plan": {
-          "entry": 450.8,
+          "entry": 450.3,
           "sl": 439,
           "tp": [
             500
