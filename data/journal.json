@@ -7194,6 +7194,12 @@
             "ts": "20/12/2026, 14:36",
             "t": "Claude review (update 14:36)\nOversized: the double entry was an accident, but keeping it was a choice that broke your own 50% plan, and it showed in the chart-watching. Fix size errors right away, every time.\nAdd: funded is ALREADY at full size, so the 457 add is eval only (+$50). Add only on a 1h close above 457 that holds, not on the spike wick.\nProtect: BNB is ~+0.5R, not big yet. The move came from one Sunday 1-min candle in thin liquidity, which can fully retrace before futures open. Once 457 flips, move SL to ~445-446 (under the 12h zone / PoC) so the trade can't turn into a full loss.\nTP: still ~494 (front of the 495-512 supply).",
             "imgs": []
+          },
+          {
+            "id": "bnbl1220n16",
+            "ts": "20/12/2026, 14:50",
+            "imgs": [],
+            "t": "Update (14:50): after the add, funded was actually risking $75 (1.5x the normal $50) because of the accidental double entry plus the add. Oversized confirmed."
           }
         ],
         "shots": {
@@ -7207,8 +7213,8 @@
             500
           ],
           "opened": 1797742440000,
-          "risk": 100,
-          "accounts": "Funded $50 (accidental double entry = full size) + Eval $50 (50%, +50% on 457 flip)",
+          "risk": 125,
+          "accounts": "Funded $75 (double entry + add = 1.5x normal) + Eval $50",
           "exit": [
             {
               "type": "close",
@@ -7239,7 +7245,7 @@
           "accts": [
             {
               "name": "Funded",
-              "risk": 50
+              "risk": 75
             },
             {
               "name": "Eval",
