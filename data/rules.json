@@ -14,8 +14,10 @@
     {"id": "m2", "g": "Mindset", "t": "Set the bias before the session. Only flip on an HTF close.", "short": "Bias before the session", "tag": "Change of bias"},
     {"id": "m3", "g": "Mindset", "t": "Treat the BTC 45k long as already stopped out.", "short": "BTC long is already stopped", "tag": ""},
     {"id": "m4", "g": "Mindset", "t": "Trade London and New York opens only.", "short": "London / NY opens only", "tag": "Bad entry time", "chk": "Inside the London or New York open"},
+    {"id": "m5", "g": "Mindset", "t": "No trades in the first 30 minutes after waking up.", "short": "Awake 30 min first", "tag": ""},
     {"id": "x1", "g": "Exits", "t": "Take TP1 where the plan says. No moving targets.", "short": "TP1 where planned", "tag": "Greedy"},
     {"id": "x2", "g": "Exits", "t": "Exit rule hit means close. No holding and hoping.", "short": "Exit rule hit = close", "tag": "Held too long"},
-    {"id": "x3", "g": "Exits", "t": "Never move the stop further away.", "short": "Never widen the stop", "tag": "Moved stop"}
+    {"id": "x3", "g": "Exits", "t": "Never move the stop further away.", "short": "Never widen the stop", "tag": "Moved stop"},
+    {"id": "x4", "g": "Exits", "t": "Scalps get a 15 to 20 minute time limit, set before entry. Hasn't moved by then? Close at BE or a small loss, never add.", "short": "Scalp time limit", "tag": ""}
   ]
 }
