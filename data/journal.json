@@ -7499,6 +7499,12 @@
         ],
         "notes": [
           {
+            "id": "bnbs1222nacc",
+            "ts": "22/12/2026, 21:45",
+            "t": "Accounts: taken on both Breakout accounts. Lost $40 on Funded and $100 on the 10k evaluation ($140 total). Logged as one trade at -1R.",
+            "imgs": []
+          },
+          {
             "id": "bnbs1222n0",
             "ts": "22/12/2026, 21:37",
             "t": "1h: BNB pumped from ~445 into the range high area. Shorted into the confluence of the 0.65 to 0.75 fib of the last leg down (457.3 to 435), the range PoC (~450.8) and the relatively equal highs (~448.6) that the pump just ran. Range high ~454.2, range low ~429.",
@@ -7563,7 +7569,19 @@
           "opened": 1797971820000,
           "exit": [],
           "add": [],
-          "runner": []
+          "runner": [],
+          "risk": 140,
+          "accounts": "Funded $40 + Eval $100",
+          "accts": [
+            {
+              "name": "Funded",
+              "risk": 40
+            },
+            {
+              "name": "Eval",
+              "risk": 100
+            }
+          ]
         }
       }
     ],
