@@ -7489,12 +7489,14 @@
         "type": "Swing",
         "dir": "Short",
         "model": "",
-        "result": "Still open",
-        "r": null,
+        "result": "Loss",
+        "r": -1,
         "usdt": null,
         "date": 1797971820000,
         "id": "bnbs1222",
-        "tags": [],
+        "tags": [
+          "Early entry"
+        ],
         "notes": [
           {
             "id": "bnbs1222n0",
@@ -7528,6 +7530,24 @@
             "id": "bnbs1222n4",
             "ts": "22/12/2026, 21:37",
             "t": "Claude review (at entry)\nDid right: shorted the top of the range instead of the middle, with several levels lining up, after the equal highs were already run. SL and TP were set, and ~5.8R pays well for the risk.\nWatch out: (1) The 1h candle was still open with ~23 min left, at its highs, with no rejection yet. That goes against my own rule \"Wait for the close\". (2) SL 455.38 is above the range high but below the 19 and 20 Dec highs (~457.2 to 457.5). A sweep of those highs stops the trade out even if the idea is right. (3) BTC was ~46.4k, still above its range high (~46.1k) and above the 46k level where I plan to relong. A 4h close above 46k works against this short. (4) A BTC short on top would be the same bet twice, so split the risk. (5) High-impact US news on 23 Dec at 14:30 (Core PCE, GDP, jobless claims).\nBetter execution: wait for the 1h close back below the PoC (~450.8), then short. Or put the SL above 457.5 with smaller size.\nLesson: a level is where to look for a short. The rejection is the trigger.",
+            "imgs": []
+          },
+          {
+            "id": "bnbs1222n5",
+            "ts": "22/12/2026, 21:42",
+            "t": "CLOSED: stopped out at 455.38 around 21:41, about 4 minutes after entry. Logged as a full stop, -1R.",
+            "imgs": []
+          },
+          {
+            "id": "bnbs1222n6",
+            "ts": "22/12/2026, 21:42",
+            "t": "LESSON (mine): again a bad trade, just rushed. I didn't wait for LTF structure.",
+            "imgs": []
+          },
+          {
+            "id": "bnbs1222n7",
+            "ts": "22/12/2026, 21:42",
+            "t": "Claude review (close)\nDid right: the stop was in place and respected, and I named the mistake straight away.\nDid wrong: shorted while the pump was still running, with no LTF structure and the 1h candle still open.\nWhat happened: BTC pushed from ~46.5k to ~46.9k in one minute (21:41), straight at its PoC, and BNB went with it to ~455.6 (Hyperliquid price), just past the SL.\nBetter execution: set an alert at the level, then wait for a lower high and a break of the last low on the 5m or 15m. No break = no short. Here that never came before the stop, so waiting would have saved the full 1R.\nLesson: same pattern as the SOL long the day before: a fast entry in the heat of the move. The level was fine, the trigger was missing.",
             "imgs": []
           }
         ],
