@@ -464,7 +464,8 @@
    "impact": "Medium",
    "time": 1797951600000,
    "forecast": "101.6",
-   "previous": "103.3"
+   "previous": "103.3",
+   "actual": "92.2"
   },
   {
    "id": "c-durable-goods-orders-m-m-20261223",
@@ -720,5 +721,5 @@
    "md": "**\ud83d\uddd3 Week ahead, Dec 21 \u2013 27 (Christmas week)**\n- **Tue 16:00:** CB consumer confidence (forecast 101.6), medium.\n- **Wed 14:30:** the big one. Core PCE (0.2%), final GDP (4.3%), durable goods and jobless claims all at once (claims moved up a day for Christmas).\n- **Thu:** markets close early. **Fri:** closed for Christmas.\n- **Plan:** no new entries from 14:00 to 15:00 on Wed. Holiday liquidity is thin, so expect odd wicks Thu to Sun."
   }
  },
- "updated": 1797789128961
+ "updated": 1797975915200
 }
