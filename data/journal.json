@@ -7488,7 +7488,7 @@
         "sym": "BNB",
         "type": "Swing",
         "dir": "Short",
-        "model": "",
+        "model": "No plan",
         "result": "Loss",
         "r": -1,
         "usdt": null,
@@ -7496,7 +7496,8 @@
         "id": "bnbs1222",
         "tags": [
           "Early entry",
-          "FOMO"
+          "FOMO",
+          "Change of bias"
         ],
         "notes": [
           {
@@ -7555,6 +7556,18 @@
             "id": "bnbs1222n7",
             "ts": "22/12/2026, 21:42",
             "t": "Claude review (close)\nDid right: the stop was in place and respected, and I named the mistake straight away.\nDid wrong: shorted while the pump was still running, with no LTF structure and the 1h candle still open.\nWhat happened: BTC pushed from ~46.5k to ~46.9k in one minute (21:41), straight at its PoC, and BNB went with it to ~455.6 (Hyperliquid price), just past the SL.\nBetter execution: set an alert at the level, then wait for a lower high and a break of the last low on the 5m or 15m. No break = no short. Here that never came before the stop, so waiting would have saved the full 1R.\nLesson: same pattern as the SOL long the day before: a fast entry in the heat of the move. The level was fine, the trigger was missing.",
+            "imgs": []
+          },
+          {
+            "id": "bnbs1222n8",
+            "ts": "22/12/2026, 21:53",
+            "t": "🧠 MINDSET (why I was short): I turned overly bearish again after being bullish, and bullish seems to have been the right side. I saw a BTC setup on X from someone skilled and thought it had to play out. So I was trying to short a move that would have had my BTC swing long from a couple of days ago in profit.",
+            "imgs": []
+          },
+          {
+            "id": "bnbs1222n9",
+            "ts": "22/12/2026, 21:53",
+            "t": "Claude review (bias)\nThe real mistake came before the entry: the short idea was borrowed, so there was no plan of my own to say when it was wrong. My own plan was to relong BTC on a 46k reclaim, and BTC was already above 46k when I shorted.\nLesson: someone else's setup is an idea to check against my own plan, not a trade. Only flip bias on an HTF close.",
             "imgs": []
           }
         ],
