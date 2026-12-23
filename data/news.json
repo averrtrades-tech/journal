@@ -474,8 +474,9 @@
    "country": "USD",
    "impact": "Medium",
    "time": 1798032600000,
-   "forecast": "",
-   "previous": "0.2%"
+   "forecast": "-0.7%",
+   "previous": "0.2%",
+   "actual": "-1.6%"
   },
   {
    "id": "ff-660e702849",
@@ -485,7 +486,9 @@
    "impact": "High",
    "time": 1798032600000,
    "forecast": "0.2%",
-   "previous": "0.3%"
+   "previous": "0.3%",
+   "actual": "0.2%",
+   "note": "In line (0.2% vs 0.2%), but core PCE y/y rose to 3.4%, a 3-year high."
   },
   {
    "id": "ff-0d4b3c7b70",
@@ -495,7 +498,9 @@
    "impact": "High",
    "time": 1798032600000,
    "forecast": "4.3%",
-   "previous": "4.3%"
+   "previous": "4.3%",
+   "actual": "4.3%",
+   "note": "In line, unrevised at 4.3%."
   },
   {
    "id": "ff-18dc2f0bc7",
@@ -514,8 +519,10 @@
    "country": "USD",
    "impact": "High",
    "time": 1798032600000,
-   "forecast": "",
-   "previous": "181K"
+   "forecast": "190K",
+   "previous": "181K",
+   "actual": "181K",
+   "note": "Lower than expected (181K vs 190K), still very low."
   },
   {
    "id": "c-new-home-sales-20261223",
@@ -721,5 +728,5 @@
    "md": "**\ud83d\uddd3 Week ahead, Dec 21 \u2013 27 (Christmas week)**\n- **Tue 16:00:** CB consumer confidence (forecast 101.6), medium.\n- **Wed 14:30:** the big one. Core PCE (0.2%), final GDP (4.3%), durable goods and jobless claims all at once (claims moved up a day for Christmas).\n- **Thu:** markets close early. **Fri:** closed for Christmas.\n- **Plan:** no new entries from 14:00 to 15:00 on Wed. Holiday liquidity is thin, so expect odd wicks Thu to Sun."
   }
  },
- "updated": 1797975915200
+ "updated": 1798062319349
 }
