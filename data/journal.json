@@ -7620,7 +7620,9 @@
         "usdt": null,
         "date": 1798038120000,
         "id": "btcs1223",
-        "tags": [],
+        "tags": [
+          "Greedy"
+        ],
         "notes": [
           {
             "id": "btcs1223m0",
@@ -7700,9 +7702,15 @@
             "imgs": []
           },
           {
+            "id": "btcs1223m12",
+            "ts": "23/12/2026, 17:26",
+            "t": "MISTAKE (mine): I didn't take partials at that low. I was in big profit, around $130, and we were at very strong support plus a sweep of a low. (Tagged Greedy, the closest one on the mistakes list.)",
+            "imgs": []
+          },
+          {
             "id": "btcs1223m11",
             "ts": "23/12/2026, 17:24",
-            "t": "Claude review (close)\nDid right: a clear thesis from the daily to the 1m, confirmed by order flow, and the first leg worked right away. The stop at breakeven kept a $66 risk trade at 0R.\nWhat happened: price fell to ~46,138 at 16:19, 17 minutes after the entry. That is ~2R with the SL at 47,100 (~1.5R with 47,200). It swept the earlier low (~46,230) inside the demand zone (45.9k to 46.3k), bounced, and ground back up to the entry over the next hour.\nWhat could be better: TP1 (45.6k) was below the demand zone, so the trade had to break support before it paid anything. There was no planned partial at the low or in demand.\nBetter execution: when a demand zone sits before TP1, plan a partial there before the entry. For example, 33% off at 46,230 would have banked about +0.4R to +0.6R, with the rest at BE.\nLesson: moving to BE protects from a loss, only a partial pays. The first opposing level should be the first place to take something off.",
+            "t": "Claude review (close)\nDid right: a clear thesis from the daily to the 1m, confirmed by order flow, and the first leg worked right away. The stop at breakeven kept a $66 risk trade at 0R.\nWhat happened: price fell to ~46,138 at 16:19, 17 minutes after the entry. That is ~2R, about $130 in profit. It swept the earlier low (~46,230) inside the demand zone (45.9k to 46.3k), bounced, and ground back up to the entry over the next hour.\nWhat could be better: TP1 (45.6k) was below the demand zone, so the trade had to break support before it paid anything. There was no planned partial at the low or in demand.\nBetter execution: when a demand zone sits before TP1, plan a partial there before the entry. For example, 33% off at 46,230 would have banked about +0.6R, with the rest at BE.\nLesson: moving to BE protects from a loss, only a partial pays. The first opposing level should be the first place to take something off.",
             "imgs": []
           }
         ],
