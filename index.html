@@ -1221,6 +1221,9 @@ html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);backgrou
 .xyw{max-width:1040px}
 .xyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .xyw .xpimg{aspect-ratio:4/5}
+.xym .xpimg{aspect-ratio:4/3}
+.xym .xyg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.xym .xyl{margin-top:0}
 .xyy{margin-left:auto;width:auto}
 .xyt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .xyt button{padding:0;border:0;background:none;color:inherit;cursor:pointer;font:500 12px Inter,sans-serif;display:flex;flex-direction:column;gap:7px;align-items:center;min-width:0}
@@ -1232,7 +1235,7 @@ html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);backgrou
 .xyl textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;resize:vertical;background:transparent;border:1px solid rgba(84,168,255,.22);border-radius:12px;color:inherit;font:14px/1.5 Inter,sans-serif;padding:12px}
 .xyc{text-align:right;font-size:12px;opacity:.6;margin-top:4px}.xyc.over{color:#ff8a8a;opacity:1}
 .xyw .xpa{justify-content:flex-start}
-@media(max-width:760px){.xyg{grid-template-columns:minmax(0,1fr);gap:16px}.xyw .xpa button{flex:1 1 44%}.hero .hshare+.hshare{right:58px}}
+@media(max-width:760px){.xyg{grid-template-columns:minmax(0,1fr);gap:16px}.xym .xyg{grid-template-columns:minmax(0,1fr)}.xyw .xpa button{flex:1 1 44%}.hero .hshare+.hshare{right:58px}}
 .calx{margin-left:auto}
 .calx+*{margin-left:10px}
 .xpbtn svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
@@ -3524,37 +3527,41 @@ var XP=(function(){
     m.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.ys)return pick(b.dataset.ys);var a=b.dataset.yb,o=C[cur],nm=y+"-"+cur;if(!a)return;
       postAct(a,b,o&&o.cv,nm,ta)});
     pick(cur);make()}
-  /* --- 6. month performance: the PnL calendar as a card. Same trades and days as the Calendar panel, R only --- */
+  /* --- 6. month performance: the PnL calendar as an image. Same trades and days as the Calendar panel, R only --- */
   function mMonths(){var o={};JL().filter(isDone).forEach(function(t){o[ymd(t.date).slice(0,7)]=1});return Object.keys(o).sort().reverse()}
   function mData(k){var p=k.split("-"),y=+p[0],m=+p[1]-1,T=JL().filter(function(t){return isDone(t)&&ymd(t.date).slice(0,7)===k}).sort(function(a,b){return a.date-b.date}),D=yStat(T),now=new Date();
     D.k=k;D.y=y;D.m=m;D.name=new Date(y,m,1).toLocaleDateString("en-US",{month:"long"});D.len=new Date(y,m+1,0).getDate();D.off=(new Date(y,m,1).getDay()+6)%7;D.now=now.getFullYear()===y&&now.getMonth()===m;D.last=D.now?now.getDate():D.len;D.bt=S.page==="backtest";D.days={};
     T.forEach(function(t){var n=new Date(t.date).getDate(),o=D.days[n]=D.days[n]||{r:0,n:0,s:[]};o.r+=t.r||0;o.n++;if(t.result==="Loss"&&t.r==null)o.nl=1;if(o.s.indexOf(t.sym)<0)o.s.push(t.sym)});
     D.mx=0;Object.keys(D.days).forEach(function(n){var o=D.days[n];o.r=Math.round(o.r*100)/100;D.mx=Math.max(D.mx,Math.abs(o.r));if(!D.bd||o.r>D.bd.r)D.bd=o});return D}
-  function mDraw(D){var b=base((D.bt?"Backtest · ":"")+(D.now&&D.last<D.len?"1–"+D.last+" "+MN[D.m]+" "+D.y:String(D.y))),x=b.x,s=D.name+" performance";
-    fit(x,s,W-2*P,112,400);var fs=+/(\d+(?:\.\d+)?)px/.exec(x.font)[1];yTxt(x,s,P-3,312,fs,"#fff");
-    /* result on the left, two facts on the right */
-    var rs=r2(D.r),neg=D.r<0,g=x.createLinearGradient(0,350,0,490);if(neg){g.addColorStop(0,"#e3e8ef");g.addColorStop(1,"#8b95a5")}else{g.addColorStop(0,"#fff");g.addColorStop(1,"#7cc0ff")}
-    var bw=yGlow(x,rs,P-5,482,168,"left",g);yTxt(x,"R",P+bw+6,482,76,neg?"#8b95a5":BL);
-    var fx=W-P;[[D.wr+"%","win rate"],[String(D.n),D.n===1?"trade":"trades"]].forEach(function(q){var w=Math.max(yTxt(x,q[0],fx,444,72,"#fff","right"),yTxt(x,q[1],fx,482,25,"rgba(255,255,255,.6)","right"));fx-=w+52});
-    var gap=12,cw=(W-2*P-gap*6)/7,rows=Math.ceil((D.off+D.len)/7),y0=572,ch=Math.min(cw,(1246-y0-gap*(rows-1))/rows);
-    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d,i){yTxt(x,d,P+i*(cw+gap)+cw/2,y0-20,22,"rgba(255,255,255,.5)","center")});
-    for(var n=1;n<=D.len;n++){var i=D.off+n-1,X=P+(i%7)*(cw+gap),Y=y0+Math.floor(i/7)*(ch+gap),o=D.days[n],q=o&&D.mx?Math.abs(o.r)/D.mx:0,win=o&&o.r>0,loss=o&&(o.r<0||!o.r&&o.nl); /* nl = a loss with no R logged */
-      /* the bigger the day, the brighter the cell */
-      x.save();shRR(x,X,Y,cw,ch,20);
-      if(win){x.shadowColor="rgba(84,168,255,"+(.35+.6*q)+")";x.shadowBlur=14+46*q;var c=x.createLinearGradient(X,Y,X+cw,Y+ch);c.addColorStop(0,"rgba("+Math.round(70+80*q)+","+Math.round(130+75*q)+",255,"+(.4+.6*q)+")");c.addColorStop(1,"rgba(37,99,225,"+(.3+.65*q)+")");x.fillStyle=c}
-      else x.fillStyle=loss?"rgba(120,130,146,"+(.2+.2*q)+")":o?"rgba(255,255,255,.05)":"rgba(255,255,255,"+(n<=D.last?.035:.012)+")";
-      x.fill();x.restore();if(loss)yHatch(x,X,Y,cw,ch,20);
-      shRR(x,X,Y,cw,ch,20);x.lineWidth=2;x.strokeStyle=win?"rgba(170,215,255,"+(.45+.5*q)+")":loss?"rgba(255,255,255,.18)":o?"rgba(255,255,255,.42)":"rgba(255,255,255,.07)";x.stroke();
-      yTxt(x,String(n),X+(ch<115?12:15),Y+(ch<115?25:30),ch<115?18:20,o?"rgba(255,255,255,.75)":"rgba(255,255,255,"+(n<=D.last?.32:.18)+")","left",500);
-      if(!o)continue;
-      var v=o.r?r2(o.r):loss?"Loss":"0";fit(x,v,cw-14,46,400);yTxt(x,v,X+cw/2,Y+ch/2+(ch<115?14:18),+/(\d+(?:\.\d+)?)px/.exec(x.font)[1],loss?"#d3d8df":"#fff","center");
-      var c2=o.s.length>2?o.n+" trades":o.s.join(" ");x.font="500 19px "+F;if(x.measureText(c2).width>cw-16)c2=o.n+(o.n===1?" trade":" trades");yTxt(x,c2,X+cw/2,Y+ch-(ch<115?10:14),19,loss?"rgba(255,255,255,.6)":"rgba(255,255,255,.85)","center",500)}
-    return b.cv}
+  /* the app's own calendar (same cells, Week column) at 1600x1200, plus logo, month title and a glow that grows with the win */
+  function mDraw(D){var W=1600,H=1200,P=72,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=fxCtx(cv.getContext("2d"));
+    x.fillStyle="#090d14";x.fillRect(0,0,W,H);
+    var g=x.createRadialGradient(W*.8,0,0,W*.8,0,1000);g.addColorStop(0,"rgba(84,168,255,.2)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    var id=x.getImageData(0,0,W,H),d=id.data;for(var i=0;i<d.length;i+=4){var z=(Math.random()-.5)*12;d[i]+=z;d[i+1]+=z;d[i+2]+=z}x.putImageData(id,0,0);x.textBaseline="alphabetic";
+    var lg=shLogo(),tx=P;if(lg&&lg.complete&&lg.naturalWidth){var lh=170,lw=lg.naturalWidth/lg.naturalHeight*lh;x.drawImage(lg,P-12,34,lw,lh);tx=P+lw+22}
+    var part=D.now&&D.last<D.len;yTxt(x,D.name+" performance",tx,140,88,"#fff");
+    var rw=yTxt(x,"R",W-P,140,52,D.r<0?"#8b95a5":BL,"right");yGlow(x,r2(D.r),W-P-rw-6,140,88,"right",D.r<0?"#c3cad4":"#fff");
+    var gap=12,ww=196,cw=(W-2*P-ww-gap*7)/7,rows=Math.ceil((D.off+D.len)/7),y0=274,ch=(1110-y0-gap*(rows-1))/rows,wk=[],wm=0;
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun","Week"].forEach(function(n,i){yTxt(x,n,P+i*(cw+gap)+(i===7?ww:cw)/2,y0-22,24,"rgba(255,255,255,.55)","center",500)});
+    function cell(X,Y,w,o,q,num,dim){var win=o&&o.r>0,loss=o&&(o.r<0||!o.r&&o.nl); /* nl = a loss with no R logged */
+      x.save();shRR(x,X,Y,w,ch,18);
+      if(win){x.shadowColor="rgba(84,168,255,"+(.3+.6*q)+")";x.shadowBlur=12+44*q;var c=x.createLinearGradient(X,Y,X+w,Y+ch);c.addColorStop(0,"rgba("+Math.round(60+80*q)+","+Math.round(125+75*q)+",255,"+(.34+.62*q)+")");c.addColorStop(1,"rgba(37,99,225,"+(.26+.66*q)+")");x.fillStyle=c}
+      else x.fillStyle=loss?"rgba(139,149,165,"+(.16+.16*q)+")":"rgba(255,255,255,"+(dim?.008:.022)+")";x.fill();x.restore();
+      shRR(x,X,Y,w,ch,18);x.lineWidth=2;x.strokeStyle=win?"rgba(150,205,255,"+(.5+.45*q)+")":loss?"rgba(170,180,195,.42)":"rgba(255,255,255,"+(dim?.06:.1)+")";x.stroke();
+      var top=num!=null;if(top)yTxt(x,String(num),X+18,Y+34,23,o?"rgba(255,255,255,.75)":"rgba(255,255,255,"+(dim?.22:.4)+")","left",500);
+      if(!o)return;
+      var v=loss&&!o.r?"Loss":(o.r?r2(o.r):"0")+"R",by=top?Y+ch-48:Y+ch/2+4;yTxt(x,v,X+18,by,34,loss?"#c9d0da":"#fff","left",600);yTxt(x,yN(o.n),X+18,by+30,21,win?"rgba(255,255,255,.85)":"rgba(255,255,255,.55)","left")}
+    for(var n=1;n<=D.len;n++){var o=D.days[n],w=Math.floor((D.off+n-1)/7);if(o){var a=wk[w]=wk[w]||{r:0,n:0};a.r=Math.round((a.r+o.r)*100)/100;a.n+=o.n;if(o.nl)a.nl=1;}}
+    wk.forEach(function(a){wm=Math.max(wm,Math.abs(a.r))});
+    for(n=1;n<=D.len;n++){var k=D.off+n-1,o=D.days[n];cell(P+(k%7)*(cw+gap),y0+Math.floor(k/7)*(ch+gap),cw,o,o&&D.mx?Math.abs(o.r)/D.mx:0,n,n>D.last)}
+    wk.forEach(function(a,i){cell(P+7*(cw+gap),y0+i*(ch+gap),ww,a,wm?Math.abs(a.r)/wm*.55:0)});
+    yTxt(x,(D.bt?"Backtest · ":"")+(part?"1–"+D.last+" "+D.name+" "+D.y:D.name+" "+D.y),P,H-36,25,"rgba(255,255,255,.5)");yTxt(x,XH,W-P,H-36,26,"rgba(255,255,255,.65)","right",500);
+    return cv}
   function monthCard(k){return cardReady().then(function(){return mDraw(mData(k))})}
   function monthText(k){var D=mData(k),so=D.now&&D.last<D.len;return (D.bt?"Backtest: ":"")+D.name+" performance"+(so?" so far":"")+": "+r2(D.r)+"R\n\n"+yN(D.n)+": "+D.w+" W, "+D.l+" L, "+D.b+" BE\n"+D.wr+"% win rate"+(D.bd&&D.bd.r>0?"\nBest day: "+r2(D.bd.r)+"R ("+D.bd.s.join(", ")+")":"")+"\n\nEvery trade logged. "+(so?"How is your "+D.name+" going?":"How was your "+D.name+"?")}
   function monthUI(k){var L=mMonths();if(!L.length)return;if(L.indexOf(k)<0)k=L[0];var cv=null;
     var m=modal('<div class="xph"><b>Share month on X</b><select class="xyy" aria-label="Month">'+L.map(function(q){var p=q.split("-");return '<option value="'+q+'"'+(q===k?" selected":"")+'>'+new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</option>'}).join("")+'</select><button class="xpx" data-xp="close" aria-label="Close">✕</button></div><div class="xyg"><div class="xpimg"></div><div class="xys">'+postPane()+'</div></div>');
-    m.querySelector(".xpp").classList.add("xyw");var ta=m.querySelector("textarea");
+    m.querySelector(".xpp").classList.add("xyw","xym");var ta=m.querySelector("textarea");ta.rows=10;
     function make(){var kk=k,w=m.querySelector(".xpimg");cv=null;w.innerHTML='<p class="jempty">Making image…</p>';ta.value=monthText(k);postCount(m);
       monthCard(k).then(function(c){if(kk!==k||!m.isConnected)return;cv=c;var i=new Image();i.alt=mData(k).name+" performance calendar";i.src=c.toDataURL("image/jpeg",.9);w.innerHTML="";w.appendChild(i)})}
     ta.addEventListener("input",function(){postCount(m)});
