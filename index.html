@@ -1221,6 +1221,9 @@ html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);backgrou
 .xyw{max-width:1040px}
 .xyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .xyw .xpimg{aspect-ratio:4/5}
+.xym .xpimg{aspect-ratio:4/3}
+.xym .xyg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.xym .xyl{margin-top:0}
 .xyy{margin-left:auto;width:auto}
 .xyt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .xyt button{padding:0;border:0;background:none;color:inherit;cursor:pointer;font:500 12px Inter,sans-serif;display:flex;flex-direction:column;gap:7px;align-items:center;min-width:0}
@@ -1232,7 +1235,9 @@ html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);backgrou
 .xyl textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;resize:vertical;background:transparent;border:1px solid rgba(84,168,255,.22);border-radius:12px;color:inherit;font:14px/1.5 Inter,sans-serif;padding:12px}
 .xyc{text-align:right;font-size:12px;opacity:.6;margin-top:4px}.xyc.over{color:#ff8a8a;opacity:1}
 .xyw .xpa{justify-content:flex-start}
-@media(max-width:760px){.xyg{grid-template-columns:minmax(0,1fr);gap:16px}.xyw .xpa button{flex:1 1 44%}.hero .hshare+.hshare{right:58px}}
+@media(max-width:760px){.xyg{grid-template-columns:minmax(0,1fr);gap:16px}.xym .xyg{grid-template-columns:minmax(0,1fr)}.xyw .xpa button{flex:1 1 44%}.hero .hshare+.hshare{right:58px}}
+.calx{margin-left:auto}
+.calx+*{margin-left:10px}
 .xpbtn svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
 .otft .xpbtn{margin-left:auto}.otft .xpbtn+button{margin-left:0}
 .xprv{float:right;margin:14px 0 6px 12px}
@@ -1879,7 +1884,7 @@ var chartRO=window.ResizeObserver?new ResizeObserver(function(){fitChart()}):nul
 function calHTML(){
   var m=S.jmetric||"usdt",y=JM.y,mo=JM.m,off=(new Date(y,mo,1).getDay()+6)%7,all={},f=function(v){return m==="r"?fmtR(v):fmtU(v)};
   JL().forEach(function(t){var o=all[ymd(t.date)]=all[ymd(t.date)]||{n:0,s:0,c:0,r:0};o.n++;if(t.result!=="Still open"){o.c++;o.s+=(m==="r"?t.r:t.usdt)||0;o.r+=t.r||0}});
-  var h='<section class="jpanel"><div class="jph"><h3>Calendar</h3>'+tabs("j_metric",m,[["usdt","USDT"],["r","R"]])+'</div><div class="jph"><button class="sm ghost" data-a="j_month" data-id="-1">‹</button><b>'+new Date(y,mo,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</b><button class="sm ghost" data-a="j_month" data-id="1">›</button></div><div class="cal">';
+  var h='<section class="jpanel"><div class="jph"><h3>Calendar</h3>'+(JL().some(function(t){return isDone(t)&&ymd(t.date).slice(0,7)===y+"-"+pad2(mo+1)})?'<button class="sm ghost xpbtn calx" data-xp="month" data-id="'+y+"-"+pad2(mo+1)+'" title="Share this month on X">'+xIco()+' Share month</button>':'')+tabs("j_metric",m,[["usdt","USDT"],["r","R"]])+'</div><div class="jph"><button class="sm ghost" data-a="j_month" data-id="-1">‹</button><b>'+new Date(y,mo,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</b><button class="sm ghost" data-a="j_month" data-id="1">›</button></div><div class="cal">';
   DNAMES.forEach(function(d){h+='<div class="cwd">'+d+'</div>'});h+='<div class="cwd">Week</div>';
   var cn=function(n){return '<u class="cn">'+n+(n===1?" trade":" trades")+'</u>'};
   for(var i=0;i<42;i++){
@@ -3495,30 +3500,77 @@ var XP=(function(){
     y+=166+G;var M=D.ms.map(function(m){return [m.k,m.d]}).slice(0,2);if(!M.length)M=[["Longs",String(D.longs)],["Shorts",String(D.n-D.longs)]];
     var w3=(w-G*(M.length-1))/M.length;M.forEach(function(m,i){var X=P+i*(w3+G);yBox(x,X,y,w3,104,!!D.ms.length);yTxt(x,m[0],X+30,y+64,31,"#fff","left",500);yTxt(x,m[1],X+w3-30,y+64,28,"rgba(255,255,255,.75)","right")});return b.cv}
   var YDRAW={score:yScore,turn:yTurn,every:yEvery,year:yYear};
-  function yearCard(k,y){var fr=document.fonts&&document.fonts.load?Promise.all(['400 60px "Instrument Serif"',"400 30px Inter","500 30px Inter","600 30px Inter"].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve(),lg=shLogo();
-    return Promise.all([fr,lg.decode?lg.decode().catch(function(){}):null]).then(function(){return YDRAW[k](yData(y))})}
+  function cardReady(){var fr=document.fonts&&document.fonts.load?Promise.all(['400 60px "Instrument Serif"',"400 30px Inter","500 30px Inter","600 30px Inter"].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve(),lg=shLogo();
+    return Promise.all([fr,lg.decode?lg.decode().catch(function(){}):null])}
+  function yearCard(k,y){return cardReady().then(function(){return YDRAW[k](yData(y))})}
   function yearText(k,y){var D=yData(y),bt=D.best?r1(D.best.r||0)+" ("+D.best.sym+" "+(D.best.dir||"").toLowerCase()+")":"–",ms=D.ms.map(function(m){return m.k+" on "+m.d+"."}).join(" ");
     if(k==="turn")return yHead(D).join("\n")+"\n\n"+(ms?ms+"\n\n":"")+D.y+": "+yN(D.n)+", "+D.wr+"% win rate, "+r2(D.r)+"R."+(D.turn&&D.r<0?"\n\nStill red on the year. But look at the right side of that curve.":"");
     if(k==="every")return "I logged every trade I took in "+D.y+".\n\n"+yN(D.n)+": "+D.w+" wins, "+D.l+" losses, "+D.b+" breakeven. "+r2(D.r)+"R.\n\nMost people only post the blue bars.";
     if(k==="year")return "My "+D.y+" as a trader.\n\n"+r2(D.r)+"R over "+yN(D.n)+", "+D.wr+"% win rate\nMost traded: "+D.top+"\nBest trade: "+bt+(D.bm?"\nBest month: "+D.bm.m+" ("+r1(D.bm.r)+")":"")+(ms?"\n\n"+ms:"")+"\n\nWhat did yours look like?";
     return "My "+D.y+" trading results, nothing hidden:\n\n"+yN(D.n)+"\n"+D.wr+"% win rate\n"+r2(D.r)+"R\nBest trade "+bt+"\n\nWould you post yours?"}
+  /* post text + buttons, shared by the year and month windows */
+  function postPane(){return '<label class="xyl">Post text<textarea rows="8"></textarea></label><div class="xyc"></div><div class="xpa"><button class="sm" data-yb="img">'+xIco()+' Copy image</button><button class="sm ghost" data-yb="txt">Copy text</button><button class="sm ghost" data-yb="x">Open X with text</button><button class="sm ghost" data-yb="save">Save / share</button></div><p class="xpn">Copy the image, open X with the text filled in, then paste the image into the post. R only, no money amounts.</p>'}
+  function postCount(m){var n=m.querySelector("textarea").value.length,e=m.querySelector(".xyc");e.textContent=n+"/280";e.classList.toggle("over",n>280)}
+  function postAct(a,b,cv,nm,ta){if(a==="img"&&cv)copyCv(cv,b,nm);else if(a==="save"&&cv)saveCv(cv,b,nm);
+    else if(a==="txt")navigator.clipboard.writeText(ta.value).then(function(){flashB(b,"✓ Copied")},function(){ta.focus();ta.select()});
+    else if(a==="x")window.open("https://x.com/intent/post?text="+encodeURIComponent(ta.value),"_blank","noopener")}
   function yearUI(y){var Y=yYears();if(!Y.length){modal('<div class="xph"><b>No closed trades yet</b><button class="xpx" data-xp="close">✕</button></div>');return}
     y=Y.indexOf(+y)>=0?+y:yearNow();var cur=YS[0][0],C={};
-    var m=modal('<div class="xph"><b>Share your year on X</b>'+(Y.length>1?'<select class="xyy" aria-label="Year">'+Y.map(function(q){return '<option'+(q===y?" selected":"")+'>'+q+'</option>'}).join("")+'</select>':'')+'<button class="xpx" data-xp="close" aria-label="Close">✕</button></div><div class="xyg"><div class="xpimg"><p class="jempty">Making images…</p></div><div class="xys"><div class="xyt">'+YS.map(function(s){return '<button data-ys="'+s[0]+'"><i></i><span>'+s[1]+'</span></button>'}).join("")+'</div><label class="xyl">Post text<textarea rows="8"></textarea></label><div class="xyc"></div><div class="xpa"><button class="sm" data-yb="img">'+xIco()+' Copy image</button><button class="sm ghost" data-yb="txt">Copy text</button><button class="sm ghost" data-yb="x">Open X with text</button><button class="sm ghost" data-yb="save">Save / share</button></div><p class="xpn">Copy the image, open X with the text filled in, then paste the image into the post. R only, no money amounts.</p></div></div>');
+    var m=modal('<div class="xph"><b>Share your year on X</b>'+(Y.length>1?'<select class="xyy" aria-label="Year">'+Y.map(function(q){return '<option'+(q===y?" selected":"")+'>'+q+'</option>'}).join("")+'</select>':'')+'<button class="xpx" data-xp="close" aria-label="Close">✕</button></div><div class="xyg"><div class="xpimg"><p class="jempty">Making images…</p></div><div class="xys"><div class="xyt">'+YS.map(function(s){return '<button data-ys="'+s[0]+'"><i></i><span>'+s[1]+'</span></button>'}).join("")+'</div>'+postPane()+'</div></div>');
     m.querySelector(".xpp").classList.add("xyw");var ta=m.querySelector("textarea");
-    function count(){var n=ta.value.length,e=m.querySelector(".xyc");e.textContent=n+"/280";e.classList.toggle("over",n>280)}
+    function count(){postCount(m)}
     function show(){[].forEach.call(m.querySelectorAll("[data-ys]"),function(b){b.classList.toggle("on",b.dataset.ys===cur);b.setAttribute("aria-pressed",b.dataset.ys===cur)});var o=C[cur];if(!o)return;var w=m.querySelector(".xpimg");w.innerHTML="";var i=new Image();i.alt=y+" results card";i.src=o.u;w.appendChild(i)}
     function pick(k){cur=k;ta.value=yearText(k,y);count();show()}
     function make(){C={};var yy=y;YS.reduce(function(p,s){return p.then(function(){if(yy!==y||!m.isConnected)return;return yearCard(s[0],yy).then(function(cv){if(yy!==y)return;C[s[0]]={cv:cv,u:cv.toDataURL("image/jpeg",.9)};m.querySelector('[data-ys="'+s[0]+'"] i').style.backgroundImage="url("+C[s[0]].u+")";if(s[0]===cur)show()})})},Promise.resolve())}
     ta.addEventListener("input",count);
     var sel=m.querySelector(".xyy");if(sel)sel.addEventListener("change",function(){y=+sel.value;make();pick(cur)});
     m.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.ys)return pick(b.dataset.ys);var a=b.dataset.yb,o=C[cur],nm=y+"-"+cur;if(!a)return;
-      if(a==="img"&&o)copyCv(o.cv,b,nm);else if(a==="save"&&o)saveCv(o.cv,b,nm);
-      else if(a==="txt")navigator.clipboard.writeText(ta.value).then(function(){flashB(b,"✓ Copied")},function(){ta.focus();ta.select()});
-      else if(a==="x")window.open("https://x.com/intent/post?text="+encodeURIComponent(ta.value),"_blank","noopener")});
+      postAct(a,b,o&&o.cv,nm,ta)});
     pick(cur);make()}
+  /* --- 6. month performance: the PnL calendar as an image. Same trades and days as the Calendar panel, R only --- */
+  function mMonths(){var o={};JL().filter(isDone).forEach(function(t){o[ymd(t.date).slice(0,7)]=1});return Object.keys(o).sort().reverse()}
+  function mData(k){var p=k.split("-"),y=+p[0],m=+p[1]-1,T=JL().filter(function(t){return isDone(t)&&ymd(t.date).slice(0,7)===k}).sort(function(a,b){return a.date-b.date}),D=yStat(T),now=new Date();
+    D.k=k;D.y=y;D.m=m;D.name=new Date(y,m,1).toLocaleDateString("en-US",{month:"long"});D.len=new Date(y,m+1,0).getDate();D.off=(new Date(y,m,1).getDay()+6)%7;D.now=now.getFullYear()===y&&now.getMonth()===m;D.last=D.now?now.getDate():D.len;D.bt=S.page==="backtest";D.days={};
+    T.forEach(function(t){var n=new Date(t.date).getDate(),o=D.days[n]=D.days[n]||{r:0,n:0,s:[]};o.r+=t.r||0;o.n++;if(t.result==="Loss"&&t.r==null)o.nl=1;if(o.s.indexOf(t.sym)<0)o.s.push(t.sym)});
+    D.mx=0;Object.keys(D.days).forEach(function(n){var o=D.days[n];o.r=Math.round(o.r*100)/100;D.mx=Math.max(D.mx,Math.abs(o.r));if(!D.bd||o.r>D.bd.r)D.bd=o});return D}
+  /* the app's own calendar (same cells, Week column) at 1600x1200, plus logo, month title and a glow that grows with the win */
+  function mDraw(D){var W=1600,H=1200,P=72,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=fxCtx(cv.getContext("2d"));
+    x.fillStyle="#090d14";x.fillRect(0,0,W,H);
+    var g=x.createRadialGradient(W*.8,0,0,W*.8,0,1000);g.addColorStop(0,"rgba(84,168,255,.2)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    var id=x.getImageData(0,0,W,H),d=id.data;for(var i=0;i<d.length;i+=4){var z=(Math.random()-.5)*12;d[i]+=z;d[i+1]+=z;d[i+2]+=z}x.putImageData(id,0,0);x.textBaseline="alphabetic";
+    var lg=shLogo(),tx=P;if(lg&&lg.complete&&lg.naturalWidth){var lh=170,lw=lg.naturalWidth/lg.naturalHeight*lh;x.drawImage(lg,P-12,34,lw,lh);tx=P+lw+22}
+    var part=D.now&&D.last<D.len;yTxt(x,D.name+" performance",tx,140,88,"#fff");
+    var rw=yTxt(x,"R",W-P,140,52,D.r<0?"#8b95a5":BL,"right");yGlow(x,r2(D.r),W-P-rw-6,140,88,"right",D.r<0?"#c3cad4":"#fff");
+    var gap=12,ww=196,cw=(W-2*P-ww-gap*7)/7,rows=Math.ceil((D.off+D.len)/7),y0=274,ch=(1110-y0-gap*(rows-1))/rows,wk=[],wm=0;
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun","Week"].forEach(function(n,i){yTxt(x,n,P+i*(cw+gap)+(i===7?ww:cw)/2,y0-22,24,"rgba(255,255,255,.55)","center",500)});
+    function cell(X,Y,w,o,q,num,dim){var win=o&&o.r>0,loss=o&&(o.r<0||!o.r&&o.nl); /* nl = a loss with no R logged */
+      x.save();shRR(x,X,Y,w,ch,18);
+      if(win){x.shadowColor="rgba(84,168,255,"+(.3+.6*q)+")";x.shadowBlur=12+44*q;var c=x.createLinearGradient(X,Y,X+w,Y+ch);c.addColorStop(0,"rgba("+Math.round(60+80*q)+","+Math.round(125+75*q)+",255,"+(.34+.62*q)+")");c.addColorStop(1,"rgba(37,99,225,"+(.26+.66*q)+")");x.fillStyle=c}
+      else x.fillStyle=loss?"rgba(139,149,165,"+(.16+.16*q)+")":"rgba(255,255,255,"+(dim?.008:.022)+")";x.fill();x.restore();
+      shRR(x,X,Y,w,ch,18);x.lineWidth=2;x.strokeStyle=win?"rgba(150,205,255,"+(.5+.45*q)+")":loss?"rgba(170,180,195,.42)":"rgba(255,255,255,"+(dim?.06:.1)+")";x.stroke();
+      var top=num!=null;if(top)yTxt(x,String(num),X+18,Y+34,23,o?"rgba(255,255,255,.75)":"rgba(255,255,255,"+(dim?.22:.4)+")","left",500);
+      if(!o)return;
+      var v=loss&&!o.r?"Loss":(o.r?r2(o.r):"0")+"R",by=top?Y+ch-48:Y+ch/2+4;yTxt(x,v,X+18,by,34,loss?"#c9d0da":"#fff","left",600);yTxt(x,yN(o.n),X+18,by+30,21,win?"rgba(255,255,255,.85)":"rgba(255,255,255,.55)","left")}
+    for(var n=1;n<=D.len;n++){var o=D.days[n],w=Math.floor((D.off+n-1)/7);if(o){var a=wk[w]=wk[w]||{r:0,n:0};a.r=Math.round((a.r+o.r)*100)/100;a.n+=o.n;if(o.nl)a.nl=1;}}
+    wk.forEach(function(a){wm=Math.max(wm,Math.abs(a.r))});
+    for(n=1;n<=D.len;n++){var k=D.off+n-1,o=D.days[n];cell(P+(k%7)*(cw+gap),y0+Math.floor(k/7)*(ch+gap),cw,o,o&&D.mx?Math.abs(o.r)/D.mx:0,n,n>D.last)}
+    wk.forEach(function(a,i){cell(P+7*(cw+gap),y0+i*(ch+gap),ww,a,wm?Math.abs(a.r)/wm*.55:0)});
+    yTxt(x,(D.bt?"Backtest · ":"")+(part?"1–"+D.last+" "+D.name+" "+D.y:D.name+" "+D.y),P,H-36,25,"rgba(255,255,255,.5)");yTxt(x,XH,W-P,H-36,26,"rgba(255,255,255,.65)","right",500);
+    return cv}
+  function monthCard(k){return cardReady().then(function(){return mDraw(mData(k))})}
+  function monthText(k){var D=mData(k),so=D.now&&D.last<D.len;return (D.bt?"Backtest: ":"")+D.name+" performance"+(so?" so far":"")+": "+r2(D.r)+"R\n\n"+yN(D.n)+": "+D.w+" W, "+D.l+" L, "+D.b+" BE\n"+D.wr+"% win rate"+(D.bd&&D.bd.r>0?"\nBest day: "+r2(D.bd.r)+"R ("+D.bd.s.join(", ")+")":"")+"\n\nEvery trade logged. "+(so?"How is your "+D.name+" going?":"How was your "+D.name+"?")}
+  function monthUI(k){var L=mMonths();if(!L.length)return;if(L.indexOf(k)<0)k=L[0];var cv=null;
+    var m=modal('<div class="xph"><b>Share month on X</b><select class="xyy" aria-label="Month">'+L.map(function(q){var p=q.split("-");return '<option value="'+q+'"'+(q===k?" selected":"")+'>'+new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</option>'}).join("")+'</select><button class="xpx" data-xp="close" aria-label="Close">✕</button></div><div class="xyg"><div class="xpimg"></div><div class="xys">'+postPane()+'</div></div>');
+    m.querySelector(".xpp").classList.add("xyw","xym");var ta=m.querySelector("textarea");ta.rows=10;
+    function make(){var kk=k,w=m.querySelector(".xpimg");cv=null;w.innerHTML='<p class="jempty">Making image…</p>';ta.value=monthText(k);postCount(m);
+      monthCard(k).then(function(c){if(kk!==k||!m.isConnected)return;cv=c;var i=new Image();i.alt=mData(k).name+" performance calendar";i.src=c.toDataURL("image/jpeg",.9);w.innerHTML="";w.appendChild(i)})}
+    ta.addEventListener("input",function(){postCount(m)});
+    m.querySelector(".xyy").addEventListener("change",function(){k=this.value;make()});
+    m.addEventListener("click",function(e){var b=e.target.closest("[data-yb]");if(b)postAct(b.dataset.yb,b,cv,k+"-performance",ta)});
+    make()}
   function run(a,id){if(a==="close")return close();
     if(a==="year")return yearUI(id);
+    if(a==="month")return monthUI(id);
     if(a==="week"){var r=(window.RV&&RV.list||[]).filter(function(x){return x.id===id})[0];if(r&&r.period)preview((r.kind==="monthly"?"Monthly":"Weekly")+" recap card",revCard(r),"recap-"+r.period.from);return}
     var t=findT(id);if(!t)return;var nm=(t.sym+"-"+a).toLowerCase();
     if(a==="menu")menu(t);else if(a==="card")preview("Trade card",tradeCard(t),nm);else if(a==="thread")threadUI(t);
@@ -3526,7 +3578,7 @@ var XP=(function(){
     else if(a==="result")preview("Result card",resultCard(t),nm)}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xp]");if(b){e.preventDefault();e.stopPropagation();run(b.dataset.xp,b.dataset.id)}},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,run:run};
+  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,run:run};
 })();
 /* ===== Brand effects (Dec 2026) =====
    Grain layer, win / loss moment on the total R card, once-a-day logo intro, notes on screenshots (drawn by the DW module).
