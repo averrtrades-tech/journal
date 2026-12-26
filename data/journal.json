@@ -7759,7 +7759,7 @@
           {
             "id": "btcl1226m0",
             "ts": "26/12/2026, 11:25",
-            "t": "Account: Breakout FUNDED only. Risk $50.",
+            "t": "Accounts: Breakout FUNDED (risk $50) and EVAL (risk $100). One trade, logged once at 1R.",
             "imgs": []
           },
           {
@@ -7815,12 +7815,16 @@
             "Entry is approximate (read from the chart)",
             "Scalp time limit: 15 to 20 minutes, never add"
           ],
-          "risk": 50,
-          "accounts": "Funded $50",
+          "risk": 150,
+          "accounts": "Funded $50 + Eval $100",
           "accts": [
             {
               "name": "Funded",
               "risk": 50
+            },
+            {
+              "name": "Eval",
+              "risk": 100
             }
           ]
         }
