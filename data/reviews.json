@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "reviews": [
+  {
+   "id": "weekly-2026-11-30",
+   "kind": "weekly",
+   "date": 1796648400000,
+   "title": "Week of Nov 30 – Dec 6",
+   "period": {
+    "from": "2026-11-30",
+    "to": "2026-12-06"
+   },
+   "summary": "2 trades · 0% win rate · −2.0R",
+   "md": "**📊 Week Nov 30 – Dec 6: weekly review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 2 trades, 0W / 2L, **−2.0R**\n- **Weekend:** no trades\n- **Full week:** 2 trades, 0% win rate, **−2.0R**.\n- **Average loss −1.0R.** No wins this week.\n- **Still open:** GOLD long, Trend Continuation, since Wed.\n\n**Backtest (Bybit demo):** no trades yet (demo started Dec 8).\n\n**🏆 Best trade:** none, both trades were full −1R losses.\n**💀 Worst trade:** BTC long, Trend Continuation, **−1.0R** on Mon. No notes, so there's no record of which trend you were following.\n\n**Mistakes:**\n- **None tagged.** Two full losses with no notes usually hide at least one. Tag every loss.\n\n**Models:**\n- **Trend Continuation:** 1 trade, −1.0R ❌\n- **Range Deviation:** 1 trade, −1.0R ❌\n\n**⚠ Rule breaks:** 2 trades with no notes.\n\n**🎯 Focus for next week:** write one line before every entry: model, stop and reason. No line, no trade."
+  },
+  {
+   "id": "weekly-2026-12-11",
+   "kind": "weekly",
+   "date": 1797015273114,
+   "title": "Week of Dec 7 – 11",
+   "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-11"
+   },
+   "summary": "Live: 3 trades taken · 1 closed · −0.35R",
+   "md": "**📊 Week Dec 7 – 11: Friday review** (corrected 14 Dec)\n\n**Live (Breakout)**\n- **Mon–Fri:** 3 trades taken. 1 closed (0W / 1L, **−0.35R**), 2 still open on Friday evening (BTC short and LIT short, both with partials taken).\n- **Average loss −0.35R.**\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.61R**\n\n**🏆 Best trade:** none closed as a win yet. The LIT short had about +1.1R locked with partials.\n**💀 Worst trade:** BTC short, Range Deviation, **−0.35R** on Mon. You got in early with no written plan, and it stopped out.\n\n**Mistakes (live):**\n- **Early entry ×1:** −0.35R\n- **No plan ×1:** −0.35R\n\n**Mistakes (backtest):** Early entry, No plan and FOMO, all on the SOL short, −0.61R.\n\n**Models:**\n- **Range Deviation:** 1 closed trade, −0.35R ❌\n\n**📰 News trades:** none.\n\n**⚠ Rule breaks:** 1 trade with no plan (BTC short, Mon).\n\n**🎯 Focus for next week:** wait for the LTF trigger (MSB + retrace) before you enter. Early entry showed up three times this week (BTC Mon, LIT, SOL demo), and your LIT add on the 1h MSB was the cleanest entry of the week."
+  },
+  {
+   "id": "weekend-2026-12-13",
+   "kind": "weekend",
+   "date": 1797188212129,
+   "title": "Week of Dec 7 – 13 (Sunday)",
+   "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+   },
+   "summary": "Live: 3 trades · 67% win rate · +5.15R · weekend: no trades",
+   "md": "**📊 Week Dec 7 – 13: Sunday review** (corrected 14 Dec)\n\n**Live (Breakout)**\n- **Mon–Fri:** 3 trades, 2W / 1L, **+5.15R**\n- **Weekend:** no trades\n- **Full week:** 3 trades, 67% win rate, **+5.15R**. With no weekend trades, the week's total stays the same.\n- **Average win +2.75R, average loss −0.35R.**\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.61R**\n\n**🏆 Best trade:** LIT short, S/R flip, **+3.0R**. You only added after a real 1h trigger (MSB, retrace, SFP) and took partials at the levels you had planned.\n**💀 Worst trade:** BTC short, Range Deviation, **−0.35R** on Mon. You got in early with no plan and got lost in the LTF noise.\n\n**Mistakes (live):**\n- **Early entry ×2:** −0.35R (the LIT short was early too, but it still won)\n- **No plan ×1:** −0.35R\n- **Lost in LTF noise ×1:** −0.35R\n\n**Mistakes (backtest):** Early entry, No plan and FOMO, all on the SOL short, −0.61R.\n\n**Models:**\n- **S/R flip:** 1 trade, +3.0R ✅ (LIT short)\n- **Range Deviation:** 2 trades, +2.15R ✅ (BTC short +2.5R, BTC short −0.35R)\n\n**📰 News trades:** none.\n\n**⚠ Rule breaks:** 1 trade with no plan (BTC short, Mon). No weekend trades and no trades taken after 2 losses.\n\n**🎯 Focus for next week:** do it the way you did the BTC Wed and LIT trades: an HTF thesis first, an LTF trigger before you enter, and partials at planned levels. Your only loss this week was the one trade that skipped all three."
+  },
+  {
+   "id": "weekly-2026-12-18",
+   "kind": "weekly",
+   "date": 1797620021426,
+   "title": "Week of Dec 14 – 18",
+   "period": {
+    "from": "2026-12-14",
+    "to": "2026-12-18"
+   },
+   "summary": "Live: 5 trades taken · 3 closed · +1.0R · 2 open",
+   "md": "**📊 Week Dec 14 – 18: Friday review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 5 trades taken. 3 closed: 1W / 1L / 1BE, **+1.0R**\n- **Average win +2.0R, average loss −1.0R.**\n- **Still open:** BTC long (Range Deviation, from 45k) and LIT long (Breakout, half closed at ~2.48 for about +0.53R banked, stop trailed to 2.05).\n- **🏆 First payout:** $52.19 from the funded account on Dec 15. That was your biggest goal of the year.\n\n**Backtest (Bybit demo):** no trades this week.\n\n**🏆 Best trade:** LIT short, Range Deviation, **+2.0R**. You added only after the 1h lost the VAL, trailed the stop twice, and took 75% off at real confluence. Closing the funded side locked in the payout.\n**💀 Worst trade:** HYPE long, VAH/VAL flip, **−1.0R**. You bought and then added before the breakout you were trading, with the stop right under obvious liquidity. As your own note says, waiting for your planned retest level would have put this trade in profit at about 3.2R.\n\n**Mistakes (closed trades):**\n- **Early entry ×2:** −1.0R (the LIT one still won)\n- **FOMO, Greedy, Poor SL placement, Oversized ×1 each:** −1.0R, all on the HYPE long\n- **Revenge trading, No plan, Overtrading ×1 each:** 0R (ENA short, closed at BE)\n- **Change of bias, Held too long ×1 each:** on the LIT short, which still won +2R\n\n**Models:**\n- **Range Deviation:** 1 closed, +2.0R ✅ (BTC long still open)\n- **VAH/VAL flip:** 1 trade, −1.0R ❌\n- **No plan:** 1 trade, 0R (ENA)\n- **Breakout:** LIT long still open\n\n**📰 News trades:** none.\n\n**⚠ Rule breaks:** You held two trades after your own written exit rule had triggered (BTC on the 4h close below 43k, LIT on the 4h close below 2.12). You took the ENA short right after the HYPE loss. You had 3 longs open at the same time.\n\n**🎯 Focus for next week:** no more than 2 trades open at once. A third trade only comes after one of them is closed. This week's only real loss was the third long, and the ENA revenge trade came straight out of it."
+  },
+  {
+   "id": "weekend-2026-12-20",
+   "kind": "weekend",
+   "date": 1797793015450,
+   "title": "Week of Dec 14 – 20 (Sunday)",
+   "period": {
+    "from": "2026-12-14",
+    "to": "2026-12-20"
+   },
+   "summary": "Live: 6 trades · 50% win rate · +2.02R · weekend: 1 trade, BE",
+   "md": "**📊 Week Dec 14 – 20: Sunday review** (updated 23 Dec, all trades closed)\n\n**Live (Breakout)**\n- **Mon–Fri:** 5 trades, 3W / 1L / 1BE, **+2.02R**\n- **Weekend:** 1 trade (BNB long), closed at BE, **0R**\n- **Full week:** 6 trades, 50% win rate, **+2.02R**. The weekend didn't change the total. Closing BNB at BE before the futures open saved you a full loss, because price went through your stop the next day.\n- **Average win +1.01R, average loss −1.0R.**\n\n**Backtest (Bybit demo):** no trades.\n\n**🏆 Best trade:** LIT short, Range Deviation, **+2.0R**. You added after a real 1h trigger, trailed the stop twice and took 75% off at real confluence, and it brought your first payout.\n**💀 Worst trade:** HYPE long, VAH/VAL flip, **−1.0R**. You bought before the breakout and the stop sat under obvious liquidity. Waiting for your planned retest would have made it about +3.2R.\n\n**Mistakes:**\n- **Early entry ×2:** −1.0R (the LIT short one still won)\n- **FOMO, Greedy, Poor SL placement ×1 each:** −1.0R (all on HYPE)\n- **Oversized ×2:** −1.0R (HYPE, plus BNB at BE)\n- **Revenge trading, No plan, Overtrading ×1 each:** 0R (ENA)\n\n**Models:**\n- **Range Deviation:** 2 trades, +2.1R ✅ (LIT short +2.0R, BTC long +0.1R)\n- **Breakout:** 1 trade, +0.92R ✅ (LIT long)\n- **S/R flip:** 1 trade, 0R (BNB long)\n- **VAH/VAL flip:** 1 trade, −1.0R ❌\n- **No plan:** 1 trade, 0R (ENA)\n\n**📰 News trades:** none.\n\n**⚠ Rule breaks:** You held BTC and LIT after your own written 4h exit rules had triggered. You took ENA straight after the HYPE loss. You had 3 longs open at once, twice.\n\n**🎯 Focus:** no more than 2 trades open at once, and a runner counts as one. Your exits were good this week: BTC, LIT and BNB were all closed by your own rules into weakness."
+  },
+  {
+   "id": "monthly-2026-12",
+   "kind": "monthly",
+   "date": 1798025146321,
+   "title": "December 2026 (so far, to Dec 23)",
+   "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-23"
+   },
+   "summary": "Live: 14 trades · 43% win rate · +6.77R · max DD −3.0R",
+   "md": "**📊 December 2026 so far (Dec 1 – 23): monthly review**\n\n**Live (Breakout)**\n- **December:** 14 trades, 6W / 6L / 2BE, 43% win rate, **+6.77R**, expectancy **+0.48R** per trade\n- **November:** 10 trades, 2W / 8L, 20% win rate, **+0.98R**, expectancy +0.10R\n- **Max drawdown:** −3.0R, from the +9.77R peak after the LIT long (Dec 16) down to +6.77R now. You're still in it.\n- **Two halves:** Dec 1–16 was 9 trades for **+9.77R**. Dec 17–23 was 5 trades for **−3.0R**.\n- **🏆 First payout:** $52.19 on Dec 15.\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.61R**\n\n**Expectancy by model:**\n- **S/R flip:** 2 trades, +3.0R, **+1.50R** per trade ✅\n- **Range Deviation:** 5 trades, +3.25R, **+0.65R** ✅\n- **Trend Continuation:** 1 trade, +3.0R ✅ (GOLD)\n- **Breakout:** 2 trades, +0.52R, +0.26R\n- **VAH/VAL flip:** 1 trade, −1.0R ❌\n- **No plan:** 3 trades, −2.0R, **−0.67R** ❌\n\n**Expectancy by side:**\n- **Short:** 7 trades, +5.15R, **+0.74R** ✅\n- **Long:** 7 trades, +1.62R, +0.23R\n\n**Mistake trend (Dec vs Nov):**\n- **Early entry:** 7 ↑ (3 in Nov), −3.75R on the losers\n- **FOMO:** 4 ↑ (2) · **No plan:** 4 ↑ (3) · **Oversized:** 3 ↑ (0)\n- **Change of bias, Poor SL placement:** 3 each ↑ · **Greedy, Revenge trading, Lost in LTF noise:** 2 each\n- (Several mistake types only exist since Dec 12, so November undercounts them.)\n\n**📰 News trades:** none this month.\n\n**🔎 Pattern:** your planned swings made the month (GOLD +3R, BTC +2.5R, LIT +3R, LIT +2R). Every loss after Dec 16 was a scalp or no-plan trade taken while other trades were open or right after a loss (HYPE, SOL, BNB short).\n\n**Grade: C+.** It was your best month so far in R and win rate, and it brought your first payout. But you gave back 3R in the last week on trades your own rules would have stopped.\n\n**🎯 Goals for the rest of December and January:**\n- No trade without a written plan. No-plan trades cost −2.0R this month.\n- No more than 2 trades open at once.\n- Wait for the LTF trigger before entering. Early entry was your most common mistake (×7)."
+  },
+  {
+   "id": "weekly-2026-12-25",
+   "kind": "weekly",
+   "date": 1798224845268,
+   "title": "Week of Dec 21 – 25",
+   "period": {
+    "from": "2026-12-21",
+    "to": "2026-12-25"
+   },
+   "summary": "Live: 3 trades · 0W / 2L / 1BE · −2.0R",
+   "md": "**📊 Week Dec 21 – 25: Friday review**\n\n**Live (Breakout)**\n- **Mon–Fri:** 3 trades, 0W / 2L / 1BE, **−2.0R**\n- **Average loss −1.0R.** No wins this week.\n\n**Backtest (Bybit demo):** 1 trade, 0W / 1L, **−0.2R** (BTC short Fri; no model or notes yet)\n\n**🏆 Best trade:** BTC short, Trend Continuation, **0R** (Wed). You had a clear thesis from the daily down to the 1m, order flow backed it up, and moving the stop to BE kept a $66 risk at zero. The only miss was not taking a partial at the low (Greedy).\n**💀 Worst trade:** SOL long, No plan, **−1.0R** (Mon). You rushed in minutes after waking up, bought the top of a 1m bounce, and added while it chopped, so risk grew to 1.4x.\n\n**Mistakes:**\n- **Early entry ×2:** −2.0R\n- **FOMO ×2:** −2.0R\n- **No plan, Oversized, Poor SL placement ×1 each:** −1.0R (SOL)\n- **Change of bias ×1:** −1.0R (BNB short, an idea borrowed from X)\n- **Greedy ×1:** 0R (BTC short, no partial at the low)\n\n**Models:**\n- **No plan:** 2 trades, −2.0R ❌ (SOL long, BNB short)\n- **Trend Continuation:** 1 trade, 0R (BTC short)\n\n**📰 News trades:** none. The BTC short came 92 minutes after PCE, GDP and Claims.\n\n**⚠ Rule breaks:** 2 trades with no plan of your own. You added to a losing scalp (SOL), and you shorted BNB against your own plan to re-long BTC above 46k.\n\n**🎯 Focus for next week:** only trade your own written plan. If the idea came from X or from a rush after waking up, skip it. Both losses this week had no plan of yours behind them, and the one trade with a real plan didn't lose."
+  }
+ ]
+}
