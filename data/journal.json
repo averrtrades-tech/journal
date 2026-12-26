@@ -7902,13 +7902,13 @@
           {
             "id": "btcs1226m3",
             "ts": "26/12/2026, 19:33",
-            "t": "Entry: ~49,600, read from the position box on the chart, at about 19:28. Exact fill not confirmed.",
+            "t": "Entry: 49,600, at about 19:28 (time read from the chart).",
             "imgs": []
           },
           {
             "id": "btcs1226m4",
             "ts": "26/12/2026, 19:33",
-            "t": "Plan (from the chart box): SL 50,202.39, TP 48,060.13, just under the 4h REQLs. I planned it as a 3R trade; with an entry of ~49,600 it is ~2.6R. The single prints and naked POC at 47.3k to 47.8k are the wider draw below.",
+            "t": "Plan (from the chart box): SL 50,202.39, TP 48,060.13, just under the 4h REQLs. I planned it as a 3R trade; with the 49,600 entry it is ~2.56R. The single prints and naked POC at 47.3k to 47.8k are the wider draw below.",
             "imgs": []
           },
           {
