@@ -7967,6 +7967,18 @@
             "ts": "26/12/2026, 19:40",
             "t": "MISTAKE (mine): I didn't wait for a LTF entry, I just entered at 49,600. (Tagged Early entry.)",
             "imgs": []
+          },
+          {
+            "id": "btcs1226m12",
+            "ts": "27/12/2026, 00:25",
+            "t": "ADD + SL trailed: added to the position at 49,270 and trailed the SL to 49,800 for everything. Why: we are trading into the middle of the daily VWAP and a level we couldn't break the entire day, then broke it and now accepted back below. TP is the same (48,060). Size of the add to be confirmed.",
+            "imgs": []
+          },
+          {
+            "id": "btcs1226m13",
+            "ts": "27/12/2026, 00:25",
+            "t": "Claude review (add)\nDid right: added while the trade was in profit, after a break and acceptance back below a level, not to fix a losing entry. The SL moved in the trade's favour. The 21:00 4h candle also closed back below Tuesday's high.\nRisk check: at 49,800 the first entry loses ~0.33R. An add of the same size loses another ~0.88R, so ~1.2R in total. The total stays within 1R only if the add is about 75% of the original size or less.\nReward: at the TP the first entry makes ~2.56R, and a same-size add another ~2R.",
+            "imgs": []
           }
         ],
         "shots": {
@@ -7982,6 +7994,7 @@
           "exit": [],
           "add": [],
           "runner": [
+            "SL trailed to 49,800 (whole position). Added at 49,270, size to be confirmed",
             "Intraday swing: may take longer because it is the weekend",
             "Wider draw below the TP: 47.3k to 47.8k (single prints + naked POC)"
           ],
@@ -7995,6 +8008,12 @@
             {
               "name": "Eval",
               "risk": 100
+            }
+          ],
+          "slMoves": [
+            {
+              "price": 49800,
+              "ts": 1798327470000
             }
           ]
         },
