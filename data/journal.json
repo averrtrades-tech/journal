@@ -7887,7 +7887,7 @@
           {
             "id": "btcs1226m5",
             "ts": "26/12/2026, 19:33",
-            "t": "Accounts: Breakout FUNDED (risk $50) and EVAL (risk $100). One trade, logged once at 1R.",
+            "t": "Accounts: Breakout FUNDED (risk $50 at the entry) and EVAL (risk $100). One trade, logged once at 1R. After the add at 49,270: total risk $60 on funded and $140 on eval at the 49,800 SL.",
             "imgs": []
           },
           {
@@ -7971,13 +7971,13 @@
           {
             "id": "btcs1226m12",
             "ts": "27/12/2026, 00:25",
-            "t": "ADD + SL trailed: added to the position at 49,270 and trailed the SL to 49,800 for everything. Why: we are trading into the middle of the daily VWAP and a level we couldn't break the entire day, then broke it and now accepted back below. TP is the same (48,060). Size of the add to be confirmed.",
+            "t": "ADD + SL trailed: added to the position at 49,270 and trailed the SL to 49,800 for everything. Why: we are trading into the middle of the daily VWAP and a level we couldn't break the entire day, then broke it and now accepted back below. TP is the same (48,060). Total risk is now $60 on funded and $140 on eval. (Worked out by Claude, reading those as the total for the whole position: the add is about 1x the first size on funded and 1.2x on eval, average entry ~49,436 and ~49,419.)",
             "imgs": []
           },
           {
             "id": "btcs1226m13",
             "ts": "27/12/2026, 00:25",
-            "t": "Claude review (add)\nDid right: added while the trade was in profit, after a break and acceptance back below a level, not to fix a losing entry. The SL moved in the trade's favour. The 21:00 4h candle also closed back below Tuesday's high.\nRisk check: at 49,800 the first entry loses ~0.33R. An add of the same size loses another ~0.88R, so ~1.2R in total. The total stays within 1R only if the add is about 75% of the original size or less.\nReward: at the TP the first entry makes ~2.56R, and a same-size add another ~2R.",
+            "t": "Claude review (add)\nDid right: added while the trade was in profit, after a break and acceptance back below a level, not to fix a losing entry. The SL moved in the trade's favour. The 21:00 4h candle also closed back below Tuesday's high.\nRisk check: total risk went from $150 to $200, so ~1.33R of the original risk (1.2R funded, 1.4R eval). A full stop at 49,800 now costs more than the first stop would have, even though the SL moved closer. Keeping it at 1R needed an add of about 75% of the first size.\nReward: at the TP the whole position makes ~4.8R of the original risk (~4.5R funded, ~5R eval), or ~3.6 times what is at risk now.",
             "imgs": []
           }
         ],
@@ -7994,20 +7994,24 @@
           "exit": [],
           "add": [],
           "runner": [
-            "SL trailed to 49,800 (whole position). Added at 49,270, size to be confirmed",
+            "SL trailed to 49,800 (whole position). Added at 49,270, average entry ~49,425",
             "Intraday swing: may take longer because it is the weekend",
             "Wider draw below the TP: 47.3k to 47.8k (single prints + naked POC)"
           ],
           "risk": 150,
-          "accounts": "Funded $50 + Eval $100",
+          "accounts": "Funded $60 + Eval $140 (after the add; started at $50 + $100)",
           "accts": [
             {
               "name": "Funded",
-              "risk": 50
+              "risk": 60,
+              "entry": 49436,
+              "sl": 49800
             },
             {
               "name": "Eval",
-              "risk": 100
+              "risk": 140,
+              "entry": 49419,
+              "sl": 49800
             }
           ],
           "slMoves": [
