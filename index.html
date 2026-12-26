@@ -1264,6 +1264,14 @@ html.light .xpp{background:#fff;color:#0b1220}
 .xpl button:hover{border-color:rgba(84,168,255,.55);background:rgba(84,168,255,.12)}
 .xpl b{font-size:15px;font-weight:500}.xpl span{font-size:12.5px;opacity:.6}
 .xpt{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.xcw{font-size:13px;line-height:1.5;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(84,168,255,.25);background:rgba(84,168,255,.08)}
+.xce{margin-top:14px;font-size:13.5px}.xce summary{cursor:pointer;opacity:.75}
+.xcf{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.xcr{display:grid;grid-template-columns:92px 1fr 72px 1.4fr;gap:8px;align-items:center}.xcl{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.xcf input,.xcf select{width:100%;min-width:0;box-sizing:border-box;margin:0}
+.xcs{background:#0b1220;color:inherit;font:inherit;font-size:13px;border:1px solid rgba(84,168,255,.3);border-radius:8px;padding:6px 8px;max-width:180px}html.light .xcs{background:#fff}
+.xcf select{background:transparent;color:inherit;border:1px solid rgba(84,168,255,.22);border-radius:10px;padding:0 10px}.xcf select option{color:#0b1220;background:#fff}
+@media(max-width:640px){.xcr{grid-template-columns:1fr 72px}.xcr span,.xcr input[type=datetime-local]{grid-column:1/-1}.xcr i{display:none}}
 .xpo{border:1px solid rgba(84,168,255,.18);border-radius:14px;padding:12px;background:rgba(255,255,255,.025)}
 .xpoh{display:flex;justify-content:space-between;font-size:12px;opacity:.65;margin-bottom:6px}.xpoh em{font-style:normal}.xpoh em.over{color:#ff8a8a;opacity:1}
 .xpo textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;background:transparent;border:1px solid rgba(255,255,255,.08);border-radius:10px;color:inherit;font:14px/1.5 Inter,sans-serif;padding:10px}
@@ -2042,7 +2050,7 @@ function breakdownHTML(){
   function add(k,t){(g[k]=g[k]||[]).push(t)}
   D.forEach(function(t){if(mode==="model"){var ms=mods(t);if(!ms.length)add("—",t);else ms.forEach(function(x){add(x,t)})}else if(mode==="type")add(t.type||"—",t);else if(mode==="dir")add(t.dir,t);else{var tg=t.tags||[];if(!tg.length)add("No mistake tags",t);else tg.forEach(function(x){add(x,t)})}});
   var mx=rmax(Object.keys(g).map(function(k){return agg(g[k]).r}));var rows=Object.keys(g).map(function(k){return {k:k,a:agg(g[k])}}).sort(function(x,y){return (y.a.r-x.a.r)||(y.a.u-x.a.u)}).map(function(o){var a=o.a;return '<tr><td>'+esc(o.k)+'</td><td>'+a.n+'</td><td>'+a.wr+'%</td><td class="'+sgn(a.r)+'">'+fmtR(a.r/a.n)+'</td><td class="'+sgn(a.r)+' rb"'+rbw(a.r,mx)+'>'+fmtR(a.r)+'</td><td class="'+sgn(a.u)+'">'+fmtU(a.u)+'</td></tr>'}).join("");
-  return '<section class="jpanel"><div class="jph"><h3>Breakdown <span class="jsub">· '+esc(rangeLabel())+'</span></h3>'+tabs("j_brk",mode,[["model","Model"],["type","Type"],["dir","Direction"],["tag","Mistakes"]])+'</div>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Group</th><th>Trades</th><th>Win</th><th>Avg R</th><th>R</th><th>USDT</th></tr>'+rows+'</table></div>':'<p class="jempty">No closed trades in this period.</p>')+'</section>';
+  return '<section class="jpanel"><div class="jph"><h3>Breakdown <span class="jsub">· '+esc(rangeLabel())+'</span></h3>'+tabs("j_brk",mode,[["model","Model"],["type","Type"],["dir","Direction"],["tag","Mistakes"]])+(mode==="model"&&rows?'<button class="sm ghost xpbtn" data-xp="model" title="Share model stats on X">'+xIco()+' Stats card</button>':'')+'</div>'+(rows?'<div class="jscroll"><table class="jtable"><tr><th>Group</th><th>Trades</th><th>Win</th><th>Avg R</th><th>R</th><th>USDT</th></tr>'+rows+'</table></div>':'<p class="jempty">No closed trades in this period.</p>')+'</section>';
 }
 function curMonthKey(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)}
 function reviewHTML(){
@@ -2668,7 +2676,7 @@ function rvRender(){
   var el=document.getElementById("rvWrap");if(!el||!RV)return;
   var k=S.rvkind||"all",L=RV.list.slice().sort(function(a,b){return (b.date||0)-(a.date||0)}).filter(function(r){return k==="all"||r.kind===k});
   var names={weekly:"Weekly",weekend:"Weekend",monthly:"Monthly"};
-  var head='<div class="jph"><h3>Reviews</h3>'+tabs("rv_kind",k,[["all","All"],["weekly","Weekly"],["weekend","Weekend"],["monthly","Monthly"]])+'</div>'
+  var head='<div class="jph"><h3>Reviews</h3>'+tabs("rv_kind",k,[["all","All"],["weekly","Weekly"],["weekend","Weekend"],["monthly","Monthly"]])+'<button class="sm ghost xpbtn" data-xp="levels" title="Share your key levels on X">'+xIco()+' Weekly levels</button></div>'
     +'<p class="hint" style="margin:0 0 4px">Written by Claude every Friday and Sunday around 8 PM, and on the 1st of each month around 10 AM.</p>';
   var body=!RV.loaded?'<p class="jempty">Loading reviews…</p>':!L.length?'<p class="jempty">'+(RV.list.length?"No reviews of this kind yet.":"No reviews yet. The first one arrives on Friday around 8 PM.")+'</p>'
     :L.map(function(r,i){return '<details class="rvcard"'+(i===0?" open":"")+'><summary><span class="rvk '+esc(r.kind||"")+'">'+esc(names[r.kind]||r.kind||"Review")+'</span><span class="rvt">'+esc(r.title||"")+'</span>'+(r.summary?'<span class="rvs">'+esc(r.summary)+'</span>':"")+'</summary><div class="rvb">'+(r.period&&r.kind!=="weekend"?'<button class="sm ghost xpbtn xprv" data-xp="week" data-id="'+esc(r.id)+'">'+xIco()+' Recap card</button>':'')+rvMd(r.md)+'</div></details>'}).join("");
@@ -3501,7 +3509,7 @@ var XP=(function(){
     pr.then(function(cv){var w=m.querySelector(".xpimg");w.innerHTML="";var i=new Image();i.src=cv.toDataURL("image/jpeg",.85);w.appendChild(i);
       m.querySelector('[data-xpb="copy"]').onclick=function(){copyCv(cv,this,name)};m.querySelector('[data-xpb="save"]').onclick=function(){saveCv(cv,this,name)}}).catch(function(e){var w=m.querySelector(".xpimg p");if(w)w.textContent=e&&e.message||"Could not make the image. Try again."})}
   function menu(t){var pl=planOf(t),o=[["card","Trade card","Coin, R, entry and exit charts"],["thread","Recap thread","Ready-to-post X thread from your notes"]];
-    if(pl)o.push(isDone(t)?["plan","Plan card","Entry, stop, targets and your thesis"]:["plan","Open trade card","Live chart, current R, entry, stop and target"]);if(pl&&isDone(t))o.push(["result","Result card","Matches the plan card, with the outcome"]);
+    if(pl)o.push(isDone(t)?["plan","Plan card","Entry, stop, targets and your thesis"]:["plan","Open trade card","Live chart, current R, entry, stop and target"]);if(pl&&isDone(t))o.push(["result","Result card","Matches the plan card, with the outcome"]);if(pl)o.push(["replay","Trade replay","Video of the trade, with partials and stop moves. Ends on a closing card"]);
     modal('<div class="xph"><b>Share '+esc(t.sym)+' '+esc((t.dir||"").toLowerCase())+' on X</b><button class="xpx" data-xp="close">✕</button></div><div class="xpl">'+o.map(function(a){return '<button data-xp="'+a[0]+'" data-id="'+esc(t.id)+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></button>'}).join("")+'</div>')}
   function threadUI(t){var L=thread(t),m=modal('<div class="xph"><b>Thread draft · '+L.length+' posts</b><button class="xpx" data-xp="close">✕</button></div><p class="xpn" style="margin-top:0">Edit any post. Post 1 first, then reply to it with post 2, and so on. Copy each post\'s text and chart as you go.</p><div class="xpt">'+L.map(function(p,i){return '<div class="xpo"><div class="xpoh"><span>'+(i+1)+'/'+L.length+'</span><em data-c="'+i+'">'+p.t.length+'/280</em></div><textarea data-i="'+i+'" rows="4">'+esc(p.t)+'</textarea>'+(p.img?'<img src="'+p.img+'" alt="">':'')+'<div class="xpa"><button class="sm ghost" data-xt="'+i+'">Copy text</button>'+(p.img?'<button class="sm ghost" data-xi="'+i+'">Copy chart</button>':'')+'</div></div>'}).join("")+'</div><div class="xpa"><button class="sm" data-xall="1">Copy all text</button></div>');
     m.addEventListener("input",function(e){var i=e.target.dataset.i;if(i!=null){L[i].t=e.target.value;var c=m.querySelector('[data-c="'+i+'"]');c.textContent=e.target.value.length+"/280";c.classList.toggle("over",e.target.value.length>280)}});
@@ -3687,14 +3695,17 @@ var XP=(function(){
   function run(a,id){if(a==="close")return close();
     if(a==="year")return yearUI(id);
     if(a==="month")return monthUI(id);
+    if(a==="model"||a==="levels")return more(a,id);
     if(a==="week"){var r=(window.RV&&RV.list||[]).filter(function(x){return x.id===id})[0];if(r&&r.period)preview((r.kind==="monthly"?"Monthly":"Weekly")+" recap card",revCard(r),"recap-"+r.period.from);return}
     var t=findT(id);if(!t)return;var nm=(t.sym+"-"+a).toLowerCase();
     if(a==="menu")menu(t);else if(a==="card")preview("Trade card",tradeCard(t),nm);else if(a==="thread")threadUI(t);
     else if(a==="plan"){if(planOf(t)){if(isDone(t))preview("Plan card",planCard(t),nm);else{preview("Open trade card",openCard(t),t.sym.toLowerCase()+"-open-trade");document.querySelector(".xpp").classList.add("xym","xyo")}}else modal('<div class="xph"><b>No plan found</b><button class="xpx" data-xp="close">✕</button></div><p class="xpn">Add a note that starts with "Plan:" and has the entry, SL and TP, then try again.</p>')}
-    else if(a==="result")preview("Result card",resultCard(t),nm)}
+    else if(a==="result")preview("Result card",resultCard(t),nm);else if(a==="replay")more(a,t)}
+  /* trade replay, model stats and weekly levels live in lib/x-cards.js, loaded on first use */
+  function more(a,v){if(window.XC)return XC.run(a,v);var s=document.createElement("script");s.src="lib/x-cards.js?v=1";s.onload=function(){XC.run(a,v)};s.onerror=function(){s.remove();modal('<div class="xph"><b>Could not load this</b><button class="xpx" data-xp="close">✕</button></div><p class="xpn">Check your connection and try again.</p>')};document.head.appendChild(s)}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xp]");if(b){e.preventDefault();e.stopPropagation();run(b.dataset.xp,b.dataset.id)}},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,openCard:openCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,vData:vData,run:run};
+  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,openCard:openCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,vData:vData,run:run,modal:modal,copyCv:copyCv,saveCv:saveCv};
 })();
 /* ===== Brand effects (Dec 2026) =====
    Grain layer, win / loss moment on the total R card, once-a-day logo intro, notes on screenshots (drawn by the DW module).
