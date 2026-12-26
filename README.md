@@ -32,6 +32,9 @@ Menu → **Backtest** shows trades from the Bybit demo account (100k) with the s
 ## Draw on screenshots
 Open any picture (trade entry/exit, trade notes, Backtest, coin notes) and press **Draw**. Tools: pen, arrow, line, box, text, trade plan (entry/stop/target with the R), eraser, undo/redo; mouse wheel or two fingers zoom. Click a drawing to move, reshape, recolour, resize, edit or delete it. **Copy image** copies the picture with the drawing on it. Drawings are saved in the browser of that device (and in the exported backup), not in `data/journal.json`.
 
+## Month video for X
+Dashboard or Backtest → Calendar → **Share month** → **Video** makes a 15-second "<Month> in review" MP4 (1920×1080, no sound, R only) in the browser. Open trades are not counted. The drawing is in `lib/month-video.js`; `lib/video-export.js` (shared, any canvas) and `lib/mp4-muxer.js` (MIT) write the MP4 file. Needs Chrome, Edge or Safari.
+
 ## Install as an app
 The journal can be installed so it opens in its own window with its own icon. It keeps syncing from `data/journal.json` like the web page.
 
