@@ -7876,6 +7876,12 @@
             ]
           },
           {
+            "id": "btcs1226m8",
+            "ts": "26/12/2026, 19:36",
+            "t": "Model: LTF trend continuation, plus a range deviation (the sweep of Tuesday's high on the 4h, then acceptance back below it).",
+            "imgs": []
+          },
+          {
             "id": "btcs1226m0",
             "ts": "26/12/2026, 19:33",
             "t": "1h (TPO + CVD): lower highs in price since the 50.67k high, while CVD makes roughly equal highs. That is my divergence: the same buying gets less price. (I wrote \"lower lows\", but my lines are on the highs, so Claude logged it as lower highs.) Levels read by Claude: today VAH 49,550, POC 49,300, VAL 48,850.",
@@ -7946,7 +7952,11 @@
               "risk": 100
             }
           ]
-        }
+        },
+        "models": [
+          "Trend Continuation",
+          "Range Deviation"
+        ]
       }
     ],
     "reviews": {
