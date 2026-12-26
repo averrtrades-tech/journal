@@ -1,0 +1,16 @@
+{
+  "week": "2026-12-28",
+  "coins": {
+    "BTC": {
+      "tf": "240",
+      "levels": [
+        {"p": 50670, "t": "Friday's high"},
+        {"p": 49590, "t": "Tuesday's high, swept Friday"},
+        {"p": 48600, "t": "Demand, Saturday's low"},
+        {"p": 48100, "t": "Relative equal lows"},
+        {"p": 47270, "to": 47840, "t": "Naked POC + single prints"},
+        {"p": 46000, "t": "Reclaim level"}
+      ]
+    }
+  }
+}
