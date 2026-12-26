@@ -1222,6 +1222,7 @@ html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);backgrou
 .xyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .xyw .xpimg{aspect-ratio:4/5}
 .xym .xpimg{aspect-ratio:4/3}
+.xyo{max-width:820px}
 .xym .xyg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
 .xym .xyl{margin-top:0}
 .xyy{margin-left:auto;width:auto}
@@ -3032,7 +3033,7 @@ var OT=(function(){
       +'<div class="otch"><div class="otchh"><b>'+esc(bsym(P.symbol||t.sym))+'</b><span class="otpill">Bybit perp</span><div class="ottf">'+["15","60","240","720"].map(function(x){return '<button data-ottf="'+x+'" data-id="'+id+'"'+(x===tf?' class="on"':'')+'>'+TFN[x]+'</button>'}).join("")+'</div></div><div class="otcv" id="otcv-'+id+'"><div class="otmsg">Loading chart…</div></div></div></div>'
       +'<div class="otbar" data-k="bar"></div>'
       +'<div class="otgrid"><div class="otb" data-k="ex"></div><div class="otb" data-k="ad"></div><div class="otb"><h5>Runner plan</h5>'+(P.runner||[]).map(function(x){return '<div class="otr"><div class="otst dot"></div><div class="t">'+esc(x)+'</div></div>'}).join("")+'</div></div>'
-      +'<div data-k="lk"></div><div class="otft"><span data-k="up"></span><button class="sm ghost xpbtn" data-xp="plan" data-id="'+id+'">'+xIco()+' Share plan</button><button class="sm ghost" data-otopen="'+id+'">Open in journal</button></div></section>'}
+      +'<div data-k="lk"></div><div class="otft"><span data-k="up"></span><button class="sm ghost xpbtn" data-xp="plan" data-id="'+id+'">'+xIco()+' Share trade</button><button class="sm ghost" data-otopen="'+id+'">Open in journal</button></div></section>'}
   function barHTML(t,p){var P=t.plan,tp=+(P.tp&&P.tp[0])||P.entry,L=isL(t),lo=L?P.sl:tp,hi=L?tp:P.sl,sp=hi-lo||1,pos=function(v){return Math.max(0,Math.min(100,(v-lo)/sp*100))},
       e=pos(P.entry),d=dp(P.entry),tpR=rOf(t,tp),h='';
     var ex=fullExit(P),xl=ex?(ex.below!=null?+ex.below:+ex.above):null;
@@ -3115,7 +3116,14 @@ var OT=(function(){
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ottf],[data-otopen]");if(!b)return;
     if(b.hasAttribute("data-ottf")){tfSel[b.getAttribute("data-id")]=b.getAttribute("data-ottf");paint();refresh()}
     else{JEXP=b.getAttribute("data-otopen");setPage("journal");setTimeout(function(){var r=document.querySelector('.trade[data-tid="'+JEXP+'"]');if(r)r.scrollIntoView({block:"center"})},80)}});
-  return {paint:paint,refresh:refresh}})();
+  /* what the chart shows right now (timeframe, zoom, position box, live price), for the X card. P = plan, for trades without t.plan */
+  function snap(t,P){var id=t.id,sym=bsym(P.symbol||t.sym),tf=tfSel[id]||"60",TF=TFMS[tf];
+    return fetchK(sym,tf).then(function(A){if(!A||!A.length)throw new Error("No Bybit chart for "+sym+" right now. Try again in a moment.");
+      var h=CH[id],v=h&&h.el&&h.el.isConnected&&h.tf===tf?h.ch.timeScale().getVisibleLogicalRange():null,n=A.length,op=+P.opened||t.date;
+      var mk=A.filter(function(c){return c.t<=op}).pop(),a0=mk?mk.t:op,d=(S.otpos||{})[id],k=TK[sym];if(!(d&&d.a&&d.b>d.a))d={a:a0,b:Math.max(A[n-1].t+5*TF,a0+20*TF)};
+      return {A:A,TF:TF,tfn:TFN[tf],sym:sym,from:v?v.from:Math.max(0,n-110),to:v?v.to:n+6,a:(d.a-A[0].t)/TF,b:(d.b-A[0].t)/TF,mk:mk?A.indexOf(mk):-1,
+        price:k&&Date.now()-k.ts<6e4?k.p:A[n-1].c,partials:t.plan?ladder(t).filter(function(x){return !x.tp}):[]}})}
+  return {paint:paint,refresh:refresh,snap:snap}})();
 (function(){var rj=renderJournal;renderJournal=function(){var r=rj.apply(this,arguments);try{if(S.page==="open")OT.paint()}catch(e){}return r}})();
 if(S.page==="open")OT.paint();
 /* ===== Rules page, pinned rules strip, pre-trade check, cool-down lock (Dec 2026) =====
@@ -3394,6 +3402,64 @@ var XP=(function(){
       tiles(x,y+20,150,[["Entry",fp(pl.entry)],["Stop",fp(pl.sl)],[pl.tp.length>1?"TP1 / TP2":"Target",tps||"–"]],40);
       if(rs.length){x.fillStyle="rgba(255,255,255,.6)";x.font="400 28px "+F;var s="Planned: ",v=rs.length>1?Math.min.apply(0,rs).toFixed(1)+"R to "+Math.max.apply(0,rs).toFixed(1)+"R":rs[0].toFixed(1)+"R";x.fillText(s,P,y+230);var sw=x.measureText(s).width;x.fillStyle="#fff";x.fillText(v,P+sw,y+230)}
       return b.cv})}
+  /* --- open trade: the app's own Bybit chart (same timeframe, zoom and position box), current R, SL-entry-TP bar --- */
+  function openCard(t){var P=t.plan&&t.plan.entry&&t.plan.sl?t.plan:planOf(t);
+    return Promise.all([OT.snap(t,P),cardReady()]).then(function(z){return oDraw(t,P,z[0])})}
+  function oDraw(t,P,D){var W=1600,H=1200,M=72,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=fxCtx(cv.getContext("2d")),GR="#8f98a6",L=isLong(t);
+    var en=+P.entry,sl=+P.sl,tps=(P.tp||[]).map(Number).filter(Boolean),tp=tps[0]||null,p=D.price,r=rAt(t,p,P),rs=function(v){return (v<0?"−":"+")+Math.abs(v).toFixed(2)};
+    var dc=en>=1000?0:en>=100?1:en>=10?2:en>=1?4:5,f=function(v){return (+v).toLocaleString("en-US",{minimumFractionDigits:dc,maximumFractionDigits:dc})};
+    x.fillStyle="#090d14";x.fillRect(0,0,W,H);
+    var g=x.createRadialGradient(W*.8,0,0,W*.8,0,1000);g.addColorStop(0,"rgba(84,168,255,.2)");g.addColorStop(1,"rgba(84,168,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    var id=x.getImageData(0,0,W,H),d=id.data;for(var i=0;i<d.length;i+=4){var q=(Math.random()-.5)*12;d[i]+=q;d[i+1]+=q;d[i+2]+=q}x.putImageData(id,0,0);x.textBaseline="alphabetic";
+    /* header: logo, coin, current R */
+    var lg=shLogo(),tx=M;if(lg&&lg.complete&&lg.naturalWidth){var lh=170,lw=lg.naturalWidth/lg.naturalHeight*lh;x.drawImage(lg,M-12,34,lw,lh);tx=M+lw+22}
+    yTxt(x,t.sym+" "+(t.dir||"Long").toLowerCase(),tx,128,88,"#fff");yTxt(x,"Open since "+dd(+P.opened||t.date),tx,176,27,"rgba(255,255,255,.6)");
+    var rw=yTxt(x,"R",W-M,128,60,r<0?"#8b95a5":BL,"right");yGlow(x,rs(r),W-M-rw-6,128,104,"right",r<0?"#c3cad4":"#fff");yTxt(x,"Current R",W-M,176,27,"rgba(255,255,255,.6)","right");
+    /* chart */
+    var X=M,Y=232,CW=W-2*M,CH=628,ax=196,ft=48,pw=CW-ax,ph=CH-ft,A=D.A,sp=D.to-D.from,bw=pw/sp,cx=function(i){return X+(i-D.from)*bw};
+    var vis=A.filter(function(c,i){return i>=D.from-1&&i<=D.to}),lv=[en,sl,p].concat(tp?[tp]:[]);
+    var mn=Math.min.apply(null,lv.concat(vis.map(function(c){return c.l}))),mx=Math.max.apply(null,lv.concat(vis.map(function(c){return c.h}))),rg=(mx-mn)||1;mn-=rg*.07;mx+=rg*.07;
+    var cy=function(v){return Y+(mx-v)/(mx-mn)*ph};
+    shRR(x,X,Y,CW,CH,18);x.fillStyle="rgba(4,7,12,.6)";x.fill();x.strokeStyle="rgba(84,168,255,.2)";x.lineWidth=2;x.stroke();
+    x.save();shRR(x,X,Y,CW,CH,18);x.clip();x.beginPath();x.rect(X,Y,pw,ph);x.clip();
+    var bx=Math.max(X,cx(D.a)),bz=Math.min(X+pw,cx(D.b));
+    if(bz>bx){if(tp){g=x.createLinearGradient(0,cy(en),0,cy(tp));g.addColorStop(0,"rgba(84,168,255,.05)");g.addColorStop(1,"rgba(84,168,255,.26)");x.fillStyle=g;x.fillRect(bx,Math.min(cy(en),cy(tp)),bz-bx,Math.abs(cy(tp)-cy(en)))}
+      x.fillStyle="rgba(143,152,166,.17)";x.fillRect(bx,Math.min(cy(en),cy(sl)),bz-bx,Math.abs(cy(sl)-cy(en)))}
+    var cw=Math.max(3,Math.min(26,bw*.66));
+    A.forEach(function(c,i){if(i<D.from-1||i>D.to+1)return;var up=c.c>=c.o,m=Math.round(cx(i)),a=cy(Math.max(c.o,c.c)),b=cy(Math.min(c.o,c.c)),w=Math.round(cw/2)*2,hh=Math.max(2,b-a),col=up?BL:GR;
+      x.fillStyle=col;x.fillRect(m-1,cy(c.h),2,Math.max(0,a-cy(c.h)));x.fillRect(m-1,b,2,Math.max(0,cy(c.l)-b));
+      if(up||w<6)x.fillRect(m-w/2,a,w,hh);else{x.strokeStyle=col;x.lineWidth=2;x.strokeRect(m-w/2+1,a+1,w-2,Math.max(1,hh-2))}});
+    if(bz>bx){x.fillStyle="#fff";x.fillRect(bx,cy(en)-1,bz-bx,2);D.partials.forEach(function(o){x.save();x.setLineDash([3,6]);x.strokeStyle=BL;x.lineWidth=2;x.beginPath();x.moveTo(bx,cy(o.price));x.lineTo(bz,cy(o.price));x.stroke();x.restore()})}
+    x.save();x.setLineDash([4,7]);x.strokeStyle="rgba(124,192,255,.75)";x.lineWidth=2;x.beginPath();x.moveTo(X,cy(p));x.lineTo(X+pw,cy(p));x.stroke();x.restore();
+    var mk=A[D.mk];if(mk&&D.mk>=D.from&&D.mk<=D.to){var ex=cx(D.mk),ey=L?cy(mk.l)+14:cy(mk.h)-14,s=L?1:-1;x.fillStyle="#fff";x.beginPath();x.moveTo(ex,ey);x.lineTo(ex-13,ey+s*18);x.lineTo(ex+13,ey+s*18);x.fill();x.fillRect(ex-4,s>0?ey+18:ey-32,8,14)}
+    x.restore();
+    x.font="500 25px "+F;shRR(x,X+12,Y+14,x.measureText(D.sym+" · "+D.tfn).width+24,42,9);x.fillStyle="rgba(4,7,12,.8)";x.fill();
+    yTxt(x,D.sym+" · "+D.tfn,X+24,Y+44,25,"rgba(255,255,255,.7)","left",500);
+    /* price labels: spread out so they never overlap */
+    var tags=[{v:en,k:"Entry",bg:"#e8edf5",c:"#090d14"},{v:sl,k:"SL",bg:"#59626f",c:"#fff"},{v:p,k:"",bg:"#1d62c4",c:"#fff"}].concat(tps.map(function(v,i){return {v:v,k:tps.length>1?"TP"+(i+1):"TP",bg:BL,c:"#04101f"}}),D.partials.map(function(o,i){return {v:o.price,k:"P"+(i+1),bg:"#12233a",c:"#a9d3ff"}}))
+      .filter(function(o){return o.v>=mn&&o.v<=mx}).sort(function(a,b){return b.v-a.v}),th=38,gp=th+4;
+    tags.forEach(function(o,i){o.y=Math.max(cy(o.v)-th/2,i?tags[i-1].y+gp:Y+6)});
+    for(i=tags.length-1;i>=0;i--)tags[i].y=Math.min(tags[i].y,i<tags.length-1?tags[i+1].y-gp:Y+ph-th);
+    tags.forEach(function(o){shRR(x,X+pw+4,o.y,ax-14,th,7);x.fillStyle=o.bg;x.fill();if(o.k)yTxt(x,o.k,X+pw+14,o.y+27,21,o.c,"left",500);yTxt(x,f(o.v),X+CW-20,o.y+27,22,o.c,"right",600)});
+    var hrs=[1,2,4,6,12,24,48,96,168,336,720],st=hrs.filter(function(h){return h*36e5/D.TF*bw>=170})[0]||720,hq=function(ms){return Math.floor((ms/6e4-new Date(ms).getTimezoneOffset())/60/st)};
+    A.forEach(function(c,i){if(!i||hq(c.t)===hq(A[i-1].t))return;var m=cx(i);if(m<X+60||m>X+pw-60)return;var o=new Date(c.t),nd=st>=24||o.getDate()!==new Date(A[i-1].t).getDate();yTxt(x,nd?dd(c.t):pad2(o.getHours())+":"+pad2(o.getMinutes()),m,Y+CH-18,22,"rgba(255,255,255,.45)","center")});
+    /* progress bar, same direction as in the app: low price left, high price right */
+    var lo=Math.min(sl,tp||en),hi=Math.max(sl,tp||en),px=function(v){return M+Math.max(0,Math.min(1,(v-lo)/((hi-lo)||1)))*CW},by=946,bh=18,e=px(en),n=px(p),sx=px(sl);
+    x.save();shRR(x,M,by,CW,bh,bh/2);x.clip();x.fillStyle="rgba(143,152,166,.24)";x.fillRect(Math.min(e,sx),by,Math.abs(sx-e),bh);
+    x.strokeStyle="rgba(255,255,255,.1)";x.lineWidth=2;for(i=Math.min(e,sx)-bh;i<Math.max(e,sx);i+=12){x.save();x.beginPath();x.rect(Math.min(e,sx),by,Math.abs(sx-e),bh);x.clip();x.beginPath();x.moveTo(i,by+bh);x.lineTo(i+bh,by);x.stroke();x.restore()}
+    if(tp){var ux=px(tp);g=x.createLinearGradient(e,0,ux,0);g.addColorStop(0,"rgba(84,168,255,.14)");g.addColorStop(1,"rgba(84,168,255,.4)");x.fillStyle=g;x.fillRect(Math.min(e,ux),by,Math.abs(ux-e),bh)}x.restore();
+    x.save();if(r>=0){x.shadowColor=BL;x.shadowBlur=26}x.fillStyle=r>=0?BL:"rgba(200,206,214,.6)";x.fillRect(Math.min(e,n),by,Math.abs(n-e),bh);x.restore();
+    x.fillStyle="#fff";x.fillRect(e-1.5,by-9,3,bh+18);
+    x.save();x.shadowColor="rgba(150,205,255,.95)";x.shadowBlur=30;x.fillStyle="#fff";x.beginPath();x.arc(n,by+bh/2,16,0,7);x.fill();x.restore();
+    x.font="600 25px "+F;var pt=f(p),bw2=x.measureText(pt).width+28,b0=Math.max(M,Math.min(W-M-bw2,n-bw2/2));shRR(x,b0,by-60,bw2,40,9);x.fillStyle="#fff";x.fill();yTxt(x,pt,b0+14,by-31,25,"#090d14","left",600);
+    /* levels sit under the bar at their own spot; the entry moves aside when it is close to an end */
+    function lev(k,v,rr,al,at,lim){x.font="600 42px "+F;var w=x.measureText(f(v)).width,rt=rr==null?"":rs(rr).replace(/\.?0+$/,"")+"R";x.font="500 27px "+F;var w2=rt?x.measureText(rt).width+14:0,ww=Math.max(w+w2,130),X0=al==="l"?at:al==="r"?at-ww:Math.max(lim[0],Math.min(lim[1]-ww,at-ww/2));
+      if(al==="r")X0=at-Math.max(w+w2,0);yTxt(x,k,al==="r"?at:al==="l"?at:X0+ww/2,by+66,25,"rgba(255,255,255,.6)",al==="r"?"right":al==="l"?"left":"center");
+      if(al==="c")X0+=(ww-w-w2)/2;yTxt(x,f(v),X0,by+114,42,"#fff","left",600);if(rt)yTxt(x,rt,X0+w+14,by+114,27,rr>0?"#7cc0ff":"#a3adba","left",500);return [X0,X0+w+w2]}
+    var S0=["Stop loss",sl,-1],T0=tp?[tps.length>1?"Take profit 1":"Take profit",tp,rAt(t,tp,P)]:null,le=L?S0:T0,ri=L?T0:S0,l1=M,r1x=W-M;
+    if(le)l1=lev(le[0],le[1],le[2],"l",M)[1]+44;if(ri)r1x=lev(ri[0],ri[1],ri[2],"r",W-M)[0]-44;lev("Entry",en,null,"c",e,[l1,r1x]);
+    var nw=new Date();yTxt(x,dd(nw)+" "+nw.getFullYear()+", "+pad2(nw.getHours())+":"+pad2(nw.getMinutes()),M,H-36,25,"rgba(255,255,255,.5)");yTxt(x,XH,W-M,H-36,26,"rgba(255,255,255,.65)","right",500);
+    return cv}
   function resultCard(t){var pl=planOf(t),z=exitImg(t);return load(z&&z.src).then(function(im){var b=base(""),x=b.x;
       pillR(x,"✓ Result · "+(t.result||""),true);pills(x,214,chips(t));bigR(x,462,t.r||0);
       chart(x,im,P,510,W-2*P,450,z?z.cap:"");
@@ -3425,9 +3491,9 @@ var XP=(function(){
   function saveCv(cv,btn,name){cv.toBlob(function(blob){fb2(blob)});function fb2(blob){var f=new File([blob],name+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+".png";document.body.appendChild(a);a.click();a.remove();flashB(btn,"Saved")}}}
   function preview(title,pr,name){var m=modal('<div class="xph"><b>'+esc(title)+'</b><button class="xpx" data-xp="close">✕</button></div><div class="xpimg"><p class="jempty">Making image…</p></div><div class="xpa"><button class="sm ghost" data-xpb="save">Save / share</button><button class="sm" data-xpb="copy">'+xIco()+' Copy image</button></div><p class="xpn">Copy, then paste it into a new post on X.</p>');
     pr.then(function(cv){var w=m.querySelector(".xpimg");w.innerHTML="";var i=new Image();i.src=cv.toDataURL("image/jpeg",.85);w.appendChild(i);
-      m.querySelector('[data-xpb="copy"]').onclick=function(){copyCv(cv,this,name)};m.querySelector('[data-xpb="save"]').onclick=function(){saveCv(cv,this,name)}})}
+      m.querySelector('[data-xpb="copy"]').onclick=function(){copyCv(cv,this,name)};m.querySelector('[data-xpb="save"]').onclick=function(){saveCv(cv,this,name)}}).catch(function(e){var w=m.querySelector(".xpimg p");if(w)w.textContent=e&&e.message||"Could not make the image. Try again."})}
   function menu(t){var pl=planOf(t),o=[["card","Trade card","Coin, R, entry and exit charts"],["thread","Recap thread","Ready-to-post X thread from your notes"]];
-    if(pl)o.push(["plan","Plan card","Entry, stop, targets and your thesis"]);if(pl&&isDone(t))o.push(["result","Result card","Matches the plan card, with the outcome"]);
+    if(pl)o.push(isDone(t)?["plan","Plan card","Entry, stop, targets and your thesis"]:["plan","Open trade card","Live chart, current R, entry, stop and target"]);if(pl&&isDone(t))o.push(["result","Result card","Matches the plan card, with the outcome"]);
     modal('<div class="xph"><b>Share '+esc(t.sym)+' '+esc((t.dir||"").toLowerCase())+' on X</b><button class="xpx" data-xp="close">✕</button></div><div class="xpl">'+o.map(function(a){return '<button data-xp="'+a[0]+'" data-id="'+esc(t.id)+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></button>'}).join("")+'</div>')}
   function threadUI(t){var L=thread(t),m=modal('<div class="xph"><b>Thread draft · '+L.length+' posts</b><button class="xpx" data-xp="close">✕</button></div><p class="xpn" style="margin-top:0">Edit any post. Post 1 first, then reply to it with post 2, and so on. Copy each post\'s text and chart as you go.</p><div class="xpt">'+L.map(function(p,i){return '<div class="xpo"><div class="xpoh"><span>'+(i+1)+'/'+L.length+'</span><em data-c="'+i+'">'+p.t.length+'/280</em></div><textarea data-i="'+i+'" rows="4">'+esc(p.t)+'</textarea>'+(p.img?'<img src="'+p.img+'" alt="">':'')+'<div class="xpa"><button class="sm ghost" data-xt="'+i+'">Copy text</button>'+(p.img?'<button class="sm ghost" data-xi="'+i+'">Copy chart</button>':'')+'</div></div>'}).join("")+'</div><div class="xpa"><button class="sm" data-xall="1">Copy all text</button></div>');
     m.addEventListener("input",function(e){var i=e.target.dataset.i;if(i!=null){L[i].t=e.target.value;var c=m.querySelector('[data-c="'+i+'"]');c.textContent=e.target.value.length+"/280";c.classList.toggle("over",e.target.value.length>280)}});
@@ -3589,11 +3655,11 @@ var XP=(function(){
     if(a==="week"){var r=(window.RV&&RV.list||[]).filter(function(x){return x.id===id})[0];if(r&&r.period)preview((r.kind==="monthly"?"Monthly":"Weekly")+" recap card",revCard(r),"recap-"+r.period.from);return}
     var t=findT(id);if(!t)return;var nm=(t.sym+"-"+a).toLowerCase();
     if(a==="menu")menu(t);else if(a==="card")preview("Trade card",tradeCard(t),nm);else if(a==="thread")threadUI(t);
-    else if(a==="plan"){if(planOf(t))preview("Plan card",planCard(t),nm);else modal('<div class="xph"><b>No plan found</b><button class="xpx" data-xp="close">✕</button></div><p class="xpn">Add a note that starts with "Plan:" and has the entry, SL and TP, then try again.</p>')}
+    else if(a==="plan"){if(planOf(t)){if(isDone(t))preview("Plan card",planCard(t),nm);else{preview("Open trade card",openCard(t),t.sym.toLowerCase()+"-open-trade");document.querySelector(".xpp").classList.add("xym","xyo")}}else modal('<div class="xph"><b>No plan found</b><button class="xpx" data-xp="close">✕</button></div><p class="xpn">Add a note that starts with "Plan:" and has the entry, SL and TP, then try again.</p>')}
     else if(a==="result")preview("Result card",resultCard(t),nm)}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xp]");if(b){e.preventDefault();e.stopPropagation();run(b.dataset.xp,b.dataset.id)}},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,run:run};
+  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,openCard:openCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,run:run};
 })();
 /* ===== Brand effects (Dec 2026) =====
    Grain layer, win / loss moment on the total R card, once-a-day logo intro, notes on screenshots (drawn by the DW module).
