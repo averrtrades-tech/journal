@@ -7851,7 +7851,7 @@
       },
       {
         "sym": "BTC",
-        "type": "Scalp",
+        "type": "Swing",
         "dir": "Short",
         "model": "Trend Continuation",
         "result": "Still open",
@@ -7859,7 +7859,9 @@
         "usdt": null,
         "date": 1798309680000,
         "id": "btcs1226",
-        "tags": [],
+        "tags": [
+          "Early entry"
+        ],
         "notes": [
           {
             "id": "btcs1226m5",
@@ -7922,13 +7924,19 @@
           {
             "id": "btcs1226m4",
             "ts": "26/12/2026, 19:33",
-            "t": "Plan (from the chart box): SL 50,202.39, TP 48,060.13, just under the 4h REQLs. I planned it as a 3R trade; with the 49,600 entry it is ~2.56R. The single prints and naked POC at 47.3k to 47.8k are the wider draw below.",
+            "t": "Plan (from the chart box): SL 50,202.39, TP 48,060.13, just under the 4h REQLs. I planned it as a 3R trade; with the 49,600 entry it is ~2.56R. The single prints and naked POC at 47.3k to 47.8k are the wider draw below. This is more of an intraday swing than a scalp, and since it's the weekend it could take a bit longer to play out.",
             "imgs": []
           },
           {
             "id": "btcs1226m6",
             "ts": "26/12/2026, 19:33",
-            "t": "Claude review (at entry)\nDid right: sold into resistance instead of chasing a drop, with an SL above today's high (~50,100) and a target zone where several things line up (naked POC, single prints). The CVD divergence adds a reason.\nWatch out: (1) No rejection yet. The 30m candle was still open and closing strong at ~49,620, above the VWAP band and the resistance line. My rule is to wait for the close. (2) The SL is above today's high but below last night's wick (~50,250), so a sweep of that wick stops the trade out. (3) This flips from long to short about 20 minutes after the long's TP, on a Saturday evening, outside the London and New York opens. (4) VWAP (~49,250) and today's low (~48,600) come before the target.\nManagement: scalp time limit of 15 to 20 minutes, until about 19:48, never add. Partial at ~48,600 (~1.7R), the demand that bounced price today.\nBetter execution: wait for a 15m or 30m close back below ~49,550, then short, with the SL above 50,250.\nLesson: to be added at the close.",
+            "t": "Claude review (at entry)\nDid right: sold into resistance instead of chasing a drop, with an SL above today's high (~50,100) and a target zone where several things line up (naked POC, single prints). The CVD divergence adds a reason.\nWatch out: (1) No rejection yet. The 30m candle was still open and closing strong at ~49,620, above the VWAP band and the resistance line. My rule is to wait for the close. (2) The SL is above today's high but below last night's wick (~50,250), so a sweep of that wick stops the trade out. (3) This flips from long to short about 20 minutes after the long's TP, on a Saturday evening, outside the London and New York opens. (4) VWAP (~49,250) and today's low (~48,600) come before the target.\nManagement: intraday swing, so no scalp time limit. Partial at ~48,600 (~1.7R), the demand that bounced price today.\nBetter execution: wait for a 15m or 30m close back below ~49,550, then short, with the SL above 50,250.\nLesson: to be added at the close.",
+            "imgs": []
+          },
+          {
+            "id": "btcs1226m10",
+            "ts": "26/12/2026, 19:40",
+            "t": "MISTAKE (mine): I didn't wait for a LTF entry, I just entered at 49,600. (Tagged Early entry.)",
             "imgs": []
           }
         ],
@@ -7945,7 +7953,7 @@
           "exit": [],
           "add": [],
           "runner": [
-            "Scalp time limit: 15 to 20 minutes, never add",
+            "Intraday swing: may take longer because it is the weekend",
             "Wider draw below the TP: 47.3k to 47.8k (single prints + naked POC)"
           ],
           "risk": 150,
