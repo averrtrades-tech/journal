@@ -1222,6 +1222,14 @@ html.light .hero .hshare{color:#0b1220;border-color:rgba(31,111,214,.3);backgrou
 .xyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .xyw .xpimg{aspect-ratio:4/5}
 .xym .xpimg{aspect-ratio:4/3}
+.xvid .xpimg{aspect-ratio:16/9}
+.xpimg canvas{display:block;width:100%;border-radius:14px;cursor:pointer}
+.xvt{display:inline-flex;gap:4px;padding:3px;margin-bottom:14px;border-radius:10px;border:1px solid rgba(84,168,255,.22)}
+.xvt button{border:0;background:none;color:inherit;opacity:.65;font:500 13px Inter,sans-serif;padding:7px 14px;border-radius:7px;cursor:pointer}
+.xvt button:hover{opacity:1}
+.xvt [aria-pressed=true]{opacity:1;background:rgba(84,168,255,.2)}
+.xvb{font-variant-numeric:tabular-nums}
+.xym:not(.xvid) .xvb,.xym:not(.xvid) .xvn,.xvid [data-yb=img],.xvid [data-yb=save]{display:none}
 .xyo{max-width:820px}
 .xym .xyg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
 .xym .xyl{margin-top:0}
@@ -3640,15 +3648,42 @@ var XP=(function(){
     return cv}
   function monthCard(k){return cardReady().then(function(){return mDraw(mData(k))})}
   function monthText(k){var D=mData(k),so=D.now&&D.last<D.len;return (D.bt?"Backtest: ":"")+D.name+" performance"+(so?" so far":"")+": "+r2(D.r)+"R\n\n"+yN(D.n)+": "+D.w+" W, "+D.l+" L, "+D.b+" BE\n"+D.wr+"% win rate"+(D.bd&&D.bd.r>0?"\nBest day: "+r2(D.bd.r)+"R ("+D.bd.s.join(", ")+")":"")+"\n\nEvery trade logged. "+(so?"How is your "+D.name+" going?":"How was your "+D.name+"?")}
-  function monthUI(k){var L=mMonths();if(!L.length)return;if(L.indexOf(k)<0)k=L[0];var cv=null;
-    var m=modal('<div class="xph"><b>Share month on X</b><select class="xyy" aria-label="Month">'+L.map(function(q){var p=q.split("-");return '<option value="'+q+'"'+(q===k?" selected":"")+'>'+new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</option>'}).join("")+'</select><button class="xpx" data-xp="close" aria-label="Close">✕</button></div><div class="xyg"><div class="xpimg"></div><div class="xys">'+postPane()+'</div></div>');
-    m.querySelector(".xpp").classList.add("xyw","xym");var ta=m.querySelector("textarea");ta.rows=10;
+  /* --- 7. "<Month> in review" video, made in the browser (lib/month-video.js, loaded on first use) --- */
+  function vData(k){var D=mData(k),v=[0],pk=0,dd=0,gp=0,gl=0,w=[],l=[],av=function(a){return a.length?a.reduce(function(s,q){return s+q},0)/a.length:null};
+    var T=JL().filter(function(t){return isDone(t)&&ymd(t.date).slice(0,7)===k}).sort(function(a,b){return a.date-b.date});
+    T.forEach(function(t){var r=t.r||0,c=Math.round((v[v.length-1]+r)*1e4)/1e4;v.push(c);pk=Math.max(pk,c);dd=Math.min(dd,c-pk);if(r>0)gp+=r;else gl-=r;if(t.result==="Win")w.push(r);else if(t.result==="Loss"&&t.r!=null)l.push(r)});
+    return {year:D.y,month:D.m,upto:D.now&&D.last<D.len?D.last:0,bt:D.bt,v:v,ms:[],n:D.n,wr:D.wr,aw:av(w),al:av(l),pf:gl?gp/gl:null,dd:dd,tr:T.map(function(t){return [t.sym,t.dir||"",new Date(t.date).getDate(),t.r||0,t.result]})}}
+  var vLib;function vReady(){function js(u){return new Promise(function(ok,no){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=function(){s.remove();no(new Error("Could not load the video maker. Check your internet and try again."))};document.head.appendChild(s)})}
+    if(!vLib){vLib=Promise.all([js("lib/month-video.js"),js("lib/mp4-muxer.js"),js("lib/video-export.js")]);vLib.catch(function(){vLib=null})}
+    return Promise.all([vLib,cardReady(),document.fonts&&document.fonts.load?document.fonts.load('italic 400 60px "Instrument Serif"').catch(function(){}):null])}
+  function saveVid(blob,name){var f=new File([blob],name+".mp4",{type:"video/mp4"}),touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+    if(touch&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(function(){});
+    var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name+".mp4";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},6e4)}
+  function monthUI(k){var L=mMonths();if(!L.length)return;if(L.indexOf(k)<0)k=L[0];var cv=null,vid=false,job=0,blob=null;
+    var m=modal('<div class="xph"><b>Share month on X</b><select class="xyy" aria-label="Month">'+L.map(function(q){var p=q.split("-");return '<option value="'+q+'"'+(q===k?" selected":"")+'>'+new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</option>'}).join("")+'</select><button class="xpx" data-xp="close" aria-label="Close">✕</button></div><div class="xvt" role="group" aria-label="Format"><button data-vt="0" aria-pressed="true">Calendar image</button><button data-vt="1" aria-pressed="false">Video</button></div><div class="xyg"><div><div class="xpimg"></div><p class="xpn xvn"></p></div><div class="xys">'+postPane()+'</div></div>');
+    var box=m.querySelector(".xpp");box.classList.add("xym","xyw");var ta=m.querySelector("textarea");ta.rows=10;
+    var vb=document.createElement("button");vb.className="sm xvb";vb.dataset.yb="vid";m.querySelector(".xpa").prepend(vb);var hint=m.querySelector(".xys .xpn"),h0=hint.textContent;
+    function vLabel(){vb.disabled=false;vb.textContent=blob?(window.matchMedia&&matchMedia("(pointer:coarse)").matches?"Save / share video":"Save again"):"Export video"}
+    /* live preview: plays once, click plays it again */
+    function play(){var id=++job,kk=k,w=m.querySelector(".xpimg"),n=JL().filter(function(t){return !isDone(t)&&ymd(t.date).slice(0,7)===k}).length;blob=null;vLabel();cv=null;
+      m.querySelector(".xvn").textContent="15 seconds, full HD, no sound. Click the preview to play it again."+(n?" "+n+(n===1?" open trade isn't":" open trades aren't")+" counted yet.":"");
+      w.innerHTML='<p class="jempty">Loading preview…</p>';ta.value=monthText(k);postCount(m);
+      vReady().then(function(){if(id!==job||!m.isConnected)return;var c=document.createElement("canvas");c.width=1280;c.height=720;c.setAttribute("role","img");c.setAttribute("aria-label",mData(kk).name+" in review video preview");w.innerHTML="";w.appendChild(c);
+        var d=MonthVideo.make(c,vData(kk),shLogo()),run=0;
+        function go(){var r=++run,t0=performance.now();(function f(){if(r!==run||id!==job||!m.isConnected)return;var t=(performance.now()-t0)/1000;if(!vb.disabled)d(Math.min(t,MonthVideo.DUR));if(t<MonthVideo.DUR)requestAnimationFrame(f)})()}
+        c.onclick=go;if(FXB.rm())d(MonthVideo.DUR);else go()}).catch(function(e){if(id===job)w.innerHTML='<p class="jempty">'+esc(e&&e.message||"Could not make the preview.")+'</p>'})}
+    function exportVid(){var id=job,nm=k+"-in-review";if(blob)return saveVid(blob,nm);vb.disabled=true;vb.textContent="Making video… 0%";
+      vReady().then(function(){var c=document.createElement("canvas");c.width=1920;c.height=1080;return VX.make({canvas:c,draw:MonthVideo.make(c,vData(k),shLogo()),dur:MonthVideo.DUR,fps:60,onProgress:function(q){if(id===job)vb.textContent="Making video… "+Math.round(q*100)+"%"},isCancelled:function(){return id!==job||!m.isConnected}})})
+        .then(function(o){if(!o||id!==job||!m.isConnected)return;var b=blob=o.blob;vLabel();if(!(window.matchMedia&&matchMedia("(pointer:coarse)").matches))saveVid(b,nm)})
+        .catch(function(e){if(id!==job)return;vLabel();hint.textContent=e&&e.message||"Could not make the video. Try again."})}
+    function show(){job++;box.classList.toggle("xvid",vid);[].forEach.call(m.querySelectorAll("[data-vt]"),function(b){b.setAttribute("aria-pressed",String((b.dataset.vt==="1")===vid))});hint.textContent=vid?"Export the video, open X with the text filled in, then add the video to the post. R only, no money amounts.":h0;if(vid)play();else make()}
     function make(){var kk=k,w=m.querySelector(".xpimg");cv=null;w.innerHTML='<p class="jempty">Making image…</p>';ta.value=monthText(k);postCount(m);
-      monthCard(k).then(function(c){if(kk!==k||!m.isConnected)return;cv=c;var i=new Image();i.alt=mData(k).name+" performance calendar";i.src=c.toDataURL("image/jpeg",.9);w.innerHTML="";w.appendChild(i)})}
+      monthCard(k).then(function(c){if(kk!==k||vid||!m.isConnected)return;cv=c;var i=new Image();i.alt=mData(k).name+" performance calendar";i.src=c.toDataURL("image/jpeg",.9);w.innerHTML="";w.appendChild(i)})}
     ta.addEventListener("input",function(){postCount(m)});
-    m.querySelector(".xyy").addEventListener("change",function(){k=this.value;make()});
-    m.addEventListener("click",function(e){var b=e.target.closest("[data-yb]");if(b)postAct(b.dataset.yb,b,cv,k+"-performance",ta)});
-    make()}
+    m.querySelector(".xyy").addEventListener("change",function(){k=this.value;show()});
+    m.addEventListener("click",function(e){var q=e.target.closest("[data-vt]");if(q){if((q.dataset.vt==="1")!==vid){vid=!vid;show()}return}
+      var b=e.target.closest("[data-yb]");if(!b)return;if(b.dataset.yb==="vid")exportVid();else postAct(b.dataset.yb,b,cv,k+"-performance",ta)});
+    show()}
   function run(a,id){if(a==="close")return close();
     if(a==="year")return yearUI(id);
     if(a==="month")return monthUI(id);
@@ -3659,7 +3694,7 @@ var XP=(function(){
     else if(a==="result")preview("Result card",resultCard(t),nm)}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xp]");if(b){e.preventDefault();e.stopPropagation();run(b.dataset.xp,b.dataset.id)}},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,openCard:openCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,run:run};
+  return {planOf:planOf,thread:thread,tradeCard:tradeCard,revCard:revCard,planCard:planCard,openCard:openCard,resultCard:resultCard,yearCard:yearCard,yearText:yearText,yearNow:yearNow,monthCard:monthCard,monthText:monthText,vData:vData,run:run};
 })();
 /* ===== Brand effects (Dec 2026) =====
    Grain layer, win / loss moment on the total R card, once-a-day logo intro, notes on screenshots (drawn by the DW module).
