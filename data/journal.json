@@ -7795,13 +7795,13 @@
           {
             "id": "btcl1226m3",
             "ts": "26/12/2026, 11:25",
-            "t": "Plan: entry ~48,890 (APPROXIMATE, read from the chart, to be corrected), SL 48,600.60, TP 49,675.10. That is about 2.7R.",
+            "t": "Plan: entry ~48,890 (APPROXIMATE, read from the chart, to be corrected), SL 48,600.60, final TP 49,600 (first drawn at 49,675.10). That is about 2.45R.",
             "imgs": []
           },
           {
             "id": "btcl1226m4",
             "ts": "26/12/2026, 11:25",
-            "t": "Claude review (at entry)\nDid right: waited for the 15m close back above the swept low instead of buying the wick. The sweep came on clearly less volume than the first dump into the low, so sellers were weaker the second time. SL and TP were set from the start, on real levels.\nWatch out: (1) The SL sits exactly on the wick low, with no room below it. My rule says the stop goes beyond structure. (2) This is a long against the 15m trend: lower highs since 50.6k. (3) The target is broken demand reached from below, so it can act as resistance: take the TP there, don't hold for more. The TP at 49,675 is at the very top of the single print, so price has to fill all of it. 49,600 (today's VAH, just inside the single print) is safer and still about 2.45R. (4) This morning's high at ~49,290 comes first, about 1.4R, then yesterday's POC at 49,450, about 1.9R. (5) It is Saturday, outside the London and New York opens.\nManagement: scalp time limit of 15 to 20 minutes from the entry (until about 11:37), no adding.\nBetter execution: after the close back above the low, place a limit on a small pullback, with the SL a bit under the wick. If it doesn't fill, let it go.",
+            "t": "Claude review (at entry)\nDid right: waited for the 15m close back above the swept low instead of buying the wick. The sweep came on clearly less volume than the first dump into the low, so sellers were weaker the second time. SL and TP were set from the start, on real levels.\nWatch out: (1) The SL sits exactly on the wick low, with no room below it. My rule says the stop goes beyond structure. (2) This is a long against the 15m trend: lower highs since 50.6k. (3) The target is broken demand reached from below, so it can act as resistance: take the TP there, don't hold for more. Final TP moved to 49,600 (today's VAH, just inside the single print), so price doesn't have to fill all of it. (4) This morning's high at ~49,290 comes first, about 1.4R, then yesterday's POC at 49,450, about 1.9R. (5) It is Saturday, outside the London and New York opens.\nManagement: scalp time limit of 15 to 20 minutes from the entry (until about 11:37), no adding.\nBetter execution: after the close back above the low, place a limit on a small pullback, with the SL a bit under the wick. If it doesn't fill, let it go.",
             "imgs": []
           }
         ],
@@ -7812,7 +7812,7 @@
           "entry": 48890,
           "sl": 48600.6,
           "tp": [
-            49675.1
+            49600
           ],
           "opened": 1798280220000,
           "exit": [],
