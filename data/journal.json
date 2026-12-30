@@ -7875,8 +7875,8 @@
         "type": "Swing",
         "dir": "Short",
         "model": "Trend Continuation",
-        "result": "Still open",
-        "r": null,
+        "result": "Loss",
+        "r": -0.3,
         "usdt": null,
         "date": 1798309680000,
         "id": "btcs1226",
@@ -7979,6 +7979,18 @@
             "ts": "27/12/2026, 00:25",
             "t": "Claude review (add)\nDid right: added while the trade was in profit, after a break and acceptance back below a level, not to fix a losing entry. The SL moved in the trade's favour. The 21:00 4h candle also closed back below Tuesday's high.\nRisk check: total risk went from $150 to $200, so ~1.33R of the original risk (1.2R funded, 1.4R eval). A full stop at 49,800 now costs more than the first stop would have, even though the SL moved closer. Keeping it at 1R needed an add of about 75% of the first size.\nReward: at the TP the whole position makes ~4.8R of the original risk (~4.5R funded, ~5R eval), or ~3.6 times what is at risk now.",
             "imgs": []
+          },
+          {
+            "id": "btcs1226m14",
+            "ts": "30/12/2026, 16:00",
+            "t": "CLOSED: stopped out at the trailed SL, 49,800, on 27 Dec at about 09:25 (time from Hyperliquid candles). Result -0.3R (my number). (Added by Claude: -0.33R is the first entry alone. With the add at 49,270 and the $60 / $140 risk noted on 27 Dec, the full stop would be about -1.33R.)",
+            "imgs": []
+          },
+          {
+            "id": "btcs1226m15",
+            "ts": "30/12/2026, 16:00",
+            "t": "Claude review (close)\nDid right: trailed the SL in my favour, so the first entry lost ~0.33R instead of 1R, and I let the stop do its job.\nDid wrong: entered without LTF structure, then added on a weekend before the low had broken.\nWhat happened: price never reached the TP before the stop. It ran to ~50,380 later that day, then fell to ~47,670 on Monday 28 Dec, through the 48,060 TP. The original 50,202 SL would have been hit as well.\nBetter execution: wait for the sweep of the highs and a break of the last low before shorting.\nLesson: the direction was right but the entry came before the sweep. Same mistake as PUMP on 30 Dec.",
+            "imgs": []
           }
         ],
         "shots": {
@@ -8019,7 +8031,11 @@
               "price": 49800,
               "ts": 1798327470000
             }
-          ]
+          ],
+          "closed": {
+            "price": 49800,
+            "ts": 1798359900000
+          }
         },
         "models": [
           "Trend Continuation",
@@ -8040,6 +8056,12 @@
           "Early entry"
         ],
         "notes": [
+          {
+            "id": "pumps1230nacc",
+            "ts": "30/12/2026, 16:00",
+            "t": "Account: Breakout FUNDED only.",
+            "imgs": []
+          },
           {
             "id": "pumps1230n0",
             "ts": "30/12/2026, 15:50",
@@ -8065,7 +8087,7 @@
           {
             "id": "pumps1230n3",
             "ts": "30/12/2026, 15:50",
-            "t": "Plan (from the chart box): SL 0.003610, above the sweep high. TP 0.002999. That is ~4.4R.",
+            "t": "Plan (from the chart box): SL 0.003610, above the sweep high. TP 0.002999. Planned as a ~4R trade (4.36R from the chart box).",
             "imgs": []
           },
           {
@@ -8106,7 +8128,8 @@
           "exit": [],
           "add": [],
           "runner": [],
-          "accts": []
+          "accts": [],
+          "accounts": "Funded"
         }
       }
     ],
