@@ -8145,6 +8145,12 @@
         "tags": [],
         "notes": [
           {
+            "id": "btcs1231nacc",
+            "ts": "31/12/2026, 01:07",
+            "t": "Accounts: Breakout FUNDED (risk $50) and EVAL (risk $100). One trade, logged once at 1R.",
+            "imgs": []
+          },
+          {
             "id": "btcs1231n0",
             "ts": "31/12/2026, 01:03",
             "t": "BTC plan, made on 30 Dec: BTC first sweeps Monday's high and the poor highs, then goes lower toward Monday's low. (Added by Claude: both were swept before this entry. Poor highs ~49,280, Monday's high ~49,420.)",
@@ -8183,13 +8189,25 @@
           {
             "id": "btcs1231n5",
             "ts": "31/12/2026, 01:03",
-            "t": "Plan (from the chart box): SL 50,464.36, TP 47,614.23 (Monday's low). About 4.1R.",
+            "t": "Plan: SL 50,550, TP ~47,500, at Monday's low with the EQLs. About 3.7R from the ~49,903 entry. (The chart box showed 50,464 and 47,614; these are my confirmed numbers.) This is a swing.",
+            "imgs": []
+          },
+          {
+            "id": "btcs1231n7",
+            "ts": "31/12/2026, 01:07",
+            "t": "Model: VAH/VAL flip, because we are now trading into the VAH.",
+            "imgs": []
+          },
+          {
+            "id": "btcs1231n8",
+            "ts": "31/12/2026, 01:07",
+            "t": "BTC plan going forward: higher in early January, to around 53k to 55k. Either on a flip of 50k, or after taking out the EQLs at Monday's low. (Added by Claude: the EQL route fits this short, TP first and then look for longs. A 50k flip works against it and would come before the SL at 50,550.)",
             "imgs": []
           },
           {
             "id": "btcs1231n6",
             "ts": "31/12/2026, 01:03",
-            "t": "Claude review (at entry)\nDid right: followed my own BTC plan. I let BTC take the poor highs and Monday's high first, waited for a LTF sweep, and entered after the 15m candle closed back down. That is the patience that was missing on PUMP the same day. Entry, SL and TP all sit at real levels.\nWatch out: (1) The SL is about $5 below the 27 Dec high (~50,470). A sweep of that high stops me out even if the idea is right. The 25 Dec high is ~50,670. (2) I entered 15 minutes before the 1h, 4h and daily close. All three then closed at ~49,992, above the VAH line and the nPOC, so the HTF has not rejected yet. (3) There was no 15m MSB: the pump from ~48,200 made higher lows. (4) Monday's high (~49,420) is now below price and can act as support. (5) US jobless claims at 14:30 on 31 Dec.\nBetter execution: wait for the 01:00 close, or a 15m break of the last low (~49,730), before shorting. SL a bit above 50,470.\nLesson: to be added at the close.",
+            "t": "Claude review (at entry)\nDid right: followed my own BTC plan. I let BTC take the poor highs and Monday's high first, waited for a LTF sweep, and entered after the 15m candle closed back down. That is the patience that was missing on PUMP the same day. Entry, SL and TP all sit at real levels.\nWatch out: (1) The SL at 50,550 is above the 27 Dec high (~50,470), which is good, but below the 25 Dec high (~50,670). (2) I entered 15 minutes before the 1h, 4h and daily close. All three then closed at ~49,992, above the VAH line and the nPOC, so the HTF has not rejected yet. (3) There was no 15m MSB: the pump from ~48,200 made higher lows. (4) Monday's high (~49,420) is now below price and can act as support. (5) US jobless claims at 14:30 on 31 Dec.\nBetter execution: wait for the 01:00 close, or a 15m break of the last low (~49,730), before shorting.\nLesson: to be added at the close.",
             "imgs": []
           }
         ],
@@ -8198,15 +8216,28 @@
         },
         "plan": {
           "entry": 49903,
-          "sl": 50464.36,
+          "sl": 50550,
           "tp": [
-            47614.23
+            47500
           ],
           "opened": 1798674300000,
           "exit": [],
           "add": [],
-          "runner": [],
-          "accts": []
+          "runner": [
+            "After the EQLs are taken: look for longs, 53k to 55k in early January"
+          ],
+          "accts": [
+            {
+              "name": "Funded",
+              "risk": 50
+            },
+            {
+              "name": "Eval",
+              "risk": 100
+            }
+          ],
+          "risk": 150,
+          "accounts": "Funded $50 + Eval $100"
         }
       }
     ],
