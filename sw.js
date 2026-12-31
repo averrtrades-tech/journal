@@ -22,6 +22,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;      // other sites: untouched
   if (url.pathname.indexOf("/data/") !== -1) return;     // trade data: always network, never cached
+  if (url.pathname.indexOf("/goals/") !== -1) return;    // goals app has its own service worker
 
   if (req.mode === "navigate") {
     // The page: always try the newest version first, fall back to the saved copy when offline.

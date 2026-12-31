@@ -42,3 +42,6 @@ The journal can be installed so it opens in its own window with its own icon. It
 - **iPhone (Safari):** open the live page, tap the **Share** button, scroll down and tap **Add to Home Screen**, then **Add**.
 
 `sw.js` only keeps a copy of the page so the app opens without internet. It never caches anything in `data/`, so trades always load fresh. App updates arrive on their own the next time the app is opened.
+
+## Goals app (Prelomnica 2027)
+`goals/` is a separate installable app for 2027 goals, live at https://averrtrades-tech.github.io/journal/goals/. It holds no personal data: goals, notes, photos and videos are saved in the private repo `averrtrades-tech/prelomnica-data` through a fine-grained token that stays on each device. It reads trades from `data/journal.json` here to fill in monthly R. `goals/index.html` is built from separate source files and has the fonts embedded. The journal's `sw.js` ignores `/goals/`, which has its own service worker.
