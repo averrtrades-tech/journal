@@ -563,7 +563,9 @@
    "impact": "High",
    "time": 1798723800000,
    "forecast": "",
-   "previous": "181K"
+   "previous": "181K",
+   "actual": "188K",
+   "note": "Up 6K but still below expectations, 2026 ends with the lowest claims average since 1969."
   },
   {
    "id": "c-ism-manufacturing-pmi-20270104",
@@ -744,5 +746,5 @@
    "md": "**\ud83d\uddd3 Week ahead, Dec 28 \u2013 Jan 3 (New Year week)**\n- **Wed 20:00:** FOMC minutes from the Dec 9 hike. Watch for how many members want more hikes.\n- **Thu 14:30:** jobless claims (could move to Wed because of New Year's Day).\n- **Fri:** closed for New Year's Day.\n- **Plan:** thin holiday liquidity all week. No new entries 30 min either side of the minutes."
   }
  },
- "updated": 1798667107544
+ "updated": 1798753516943
 }
