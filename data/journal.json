@@ -8280,6 +8280,2306 @@
             "ts": 1798676759000
           }
         }
+      },
+      {
+        "sym": "PEPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Win",
+        "r": 2.27,
+        "usdt": 134,
+        "date": 1741780800000,
+        "id": "n259f4l7",
+        "notes": [
+          {
+            "id": "n259f4l7h",
+            "t": "Imported from Notion weekly recap (10-16 March 2025). ROI +509%. R = the planned RR of 2.27, assuming TP was hit (closed RR was left empty in Notion). The text and pictures on this Notion page were copied from the BOME short, so they are only on the BOME trade. P&L: +134 USDT.",
+            "ts": "12 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "AVAX",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Win",
+        "r": null,
+        "usdt": 5.5,
+        "date": 1741780860000,
+        "id": "n25axyoe",
+        "notes": [
+          {
+            "id": "n25axyoeh",
+            "t": "Imported from Notion weekly recap (10-16 March 2025). ROI +20%. R not written in Notion. P&L: +5.5 USDT.",
+            "ts": "12 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "INJ",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": null,
+        "usdt": -11.6,
+        "date": 1741780920000,
+        "id": "n25yzgch",
+        "notes": [
+          {
+            "id": "n25yzgchh",
+            "t": "Imported from Notion weekly recap (10-16 March 2025). ROI -58%. R not written in Notion. P&L: -11.6 USDT.",
+            "ts": "12 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "TON",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Win",
+        "r": null,
+        "usdt": 0.2,
+        "date": 1741780980000,
+        "id": "n25nyg0d",
+        "notes": [
+          {
+            "id": "n25nyg0dh",
+            "t": "Imported from Notion weekly recap (10-16 March 2025). ROI +3.3%. R not written in Notion. P&L: +0.2 USDT.",
+            "ts": "12 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "ONDO",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "",
+        "result": "Loss",
+        "r": null,
+        "usdt": -4.4,
+        "date": 1741781040000,
+        "id": "n25b96em",
+        "notes": [
+          {
+            "id": "n25b96emh",
+            "t": "Imported from Notion weekly recap (10-16 March 2025). ROI -12%. R not written in Notion. P&L: -4.4 USDT.",
+            "ts": "12 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "BOME",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -12.6,
+        "date": 1742299200000,
+        "id": "n25mboz3",
+        "notes": [
+          {
+            "id": "n25mboz3h",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). ROI -44%. Planned RR 2.27. P&L: -12.6 USDT.",
+            "ts": "18 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25mboz30",
+            "t": "4H: price dropped below an important level and I see a lot of low-resistance liquidity below. Very small risk; I hope to be out of the trade by tomorrow, before FOMC.",
+            "ts": "18 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25mboz3-1.jpg"
+            ]
+          },
+          {
+            "id": "n25mboz31",
+            "t": "We just tapped the low, so I would expect a bounce now. The daily still has to close below the level if I want to go lower, so it was a bit silly to enter 2 hours before the daily close.",
+            "ts": "18 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25mboz3-2.jpg"
+            ]
+          },
+          {
+            "id": "n25mboz32",
+            "t": "SL hit.",
+            "ts": "18 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25mboz3-3.jpg"
+            ]
+          },
+          {
+            "id": "n25mboz33",
+            "t": "Why it failed, ETH: ETH was at the bottom of its wedge, already bouncing, and it did bounce.",
+            "ts": "18 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25mboz3-4.jpg"
+            ]
+          },
+          {
+            "id": "n25mboz34",
+            "t": "Why it failed, BTC: BTC was above its trendline, retested it and also went higher.",
+            "ts": "18 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25mboz3-5.jpg"
+            ]
+          },
+          {
+            "id": "n25mboz35",
+            "t": "Lesson: look at the other charts before going into any trade. The risk was small, lost $12, move on.",
+            "ts": "18 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25mboz3-1.jpg",
+          "exit": "data/img/notion/n25mboz3-3.jpg"
+        }
+      },
+      {
+        "sym": "AAVE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Win",
+        "r": 3,
+        "usdt": 28,
+        "date": 1742472000000,
+        "id": "n25w7bh8",
+        "notes": [
+          {
+            "id": "n25w7bh8h",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). Entry 174.52, SL 169.01, TP 198.89 (from the chart). ROI +143%. Planned RR 4.42, closed at 3R. P&L: +28 USDT.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25w7bh80",
+            "t": "4H: if we hold above the box we will probably hit TP today.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25w7bh8-1.jpg"
+            ]
+          },
+          {
+            "id": "n25w7bh81",
+            "t": "If we drop below the box I take 75% profit and add back to the position around $184.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25w7bh8-2.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25w7bh8-1.jpg"
+        }
+      },
+      {
+        "sym": "WIF",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Win",
+        "r": 2.6,
+        "usdt": 29,
+        "date": 1742472060000,
+        "id": "n25mnhpc",
+        "notes": [
+          {
+            "id": "n25mnhpch",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). ROI +149%. Planned RR 2.6. P&L: +29 USDT.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25mnhpc0",
+            "t": "HTF: a very clean trade. Breakout of the trendline, retest, then a pump to the upper resistance.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25mnhpc-1.jpg"
+            ]
+          },
+          {
+            "id": "n25mnhpc1",
+            "t": "What I did right: no FOMO, proper risk management, and I did not stretch the TP to some silly level. Shame we did not get a 4H close above the box, because then WIF would have flown to about 0.57.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25mnhpc2",
+            "t": "This trade covered the losses from BOME and WLD.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25mnhpc-1.jpg"
+        }
+      },
+      {
+        "sym": "NEAR",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Win",
+        "r": 3.1,
+        "usdt": 51,
+        "date": 1742472120000,
+        "id": "n25hi9xf",
+        "notes": [
+          {
+            "id": "n25hi9xfh",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). Entry 2.684, SL 2.594, TP 3.555 (from the chart). ROI +250%. Planned RR 5, closed at 3.1R. P&L: +51 USDT.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25hi9xf0",
+            "t": "Took 75% profit at the box.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25hi9xf-1.jpg"
+            ]
+          },
+          {
+            "id": "n25hi9xf1",
+            "t": "Next: wait for us to flip the box and add on the retest, or for a retest of the lower box and add there.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25hi9xf-1.jpg"
+        }
+      },
+      {
+        "sym": "WLD",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -16,
+        "date": 1742472180000,
+        "id": "n253r2lu",
+        "notes": [
+          {
+            "id": "n253r2luh",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). ROI -65%. Planned RR 5. P&L: -16 USDT.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n253r2lu0",
+            "t": "One of the trades I FOMO-ed into, and the result shows it. I thought it had already closed a 4H above, so I wanted to long the return to the entry.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n253r2lu-1.jpg"
+            ]
+          },
+          {
+            "id": "n253r2lu1",
+            "t": "I missed the moment it came back to the entry and longed a bit later, when price was already 1% above it. A dumb decision and obvious FOMO.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n253r2lu2",
+            "t": "The second option for this trade hit SL too, so WLD is clearly very weak.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "FOMO",
+          "Late entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n253r2lu-1.jpg"
+        }
+      },
+      {
+        "sym": "SUI",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -24,
+        "date": 1742472240000,
+        "id": "n257283z",
+        "notes": [
+          {
+            "id": "n257283zh",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). ROI -104%. Planned RR 8. P&L: -24 USDT.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n257283z0",
+            "t": "Another trade I did not put much thought or effort into, and the result is what it is.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n257283z-1.jpg"
+            ]
+          },
+          {
+            "id": "n257283z1",
+            "t": "The setup itself looked phenomenal for higher. The problem was that I FOMO-ed in again and because of that risked and lost much more than I had originally planned.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n257283z2",
+            "t": "We will probably bounce from the lower box, but it would have made sense to first squeeze out the longs with SL under those two relative equal lows. It all depends on ETH: if ETH turns and pumps, SUI will too.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "FOMO",
+          "Oversized"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n257283z-1.jpg"
+        }
+      },
+      {
+        "sym": "ETH",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Win",
+        "r": 3.2,
+        "usdt": 34,
+        "date": 1742472300000,
+        "id": "n25e1bvp",
+        "notes": [
+          {
+            "id": "n25e1bvph",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). Entry 1,955.77, SL 1,916.58, TP 2,151.57 (from the chart). ROI +226%. Planned RR 5, closed at 3.2R. P&L: +34 USDT.",
+            "ts": "20 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25e1bvp0",
+            "t": "4H: I do not like that after the retest of the box we could not simply get through the previous lows and were rejected. Flipping this box means bullish, below it is bearish. I do like that we took back the EQ of the previous swing down to $1,750.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e1bvp-1.jpg"
+            ]
+          },
+          {
+            "id": "n25e1bvp1",
+            "t": "1H: the best scenario now is an hourly swing low (higher low).",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e1bvp-2.jpg"
+            ]
+          },
+          {
+            "id": "n25e1bvp2",
+            "t": "BTC 4H: I really do not like that BTC closed a 4H below the $84,700 level. If this box does not hold, that can be a very bad sign and we go back to the high 70s.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e1bvp-3.jpg"
+            ]
+          },
+          {
+            "id": "n25e1bvp3",
+            "t": "BTC: I think the box will hold, because we are just making another higher low and preparing for a higher high around $91k-92k.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e1bvp-4.jpg"
+            ]
+          },
+          {
+            "id": "n25e1bvp4",
+            "t": "Plan: if the 4H holds above the box we reach TP today or tomorrow. If we close below, I take 75% profit or close the whole position.",
+            "ts": "20 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e1bvp-5.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25e1bvp-1.jpg"
+        }
+      },
+      {
+        "sym": "LDO",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Win",
+        "r": 3,
+        "usdt": 32,
+        "date": 1742558400000,
+        "id": "n25wo87t",
+        "notes": [
+          {
+            "id": "n25wo87th",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). ROI +154%. Planned RR 3. P&L: +32 USDT.",
+            "ts": "21 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wo87t0",
+            "t": "TP hit.",
+            "ts": "21 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25wo87t-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25wo87t-1.jpg"
+        }
+      },
+      {
+        "sym": "PEPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 3.11,
+        "usdt": 45,
+        "date": 1742731200000,
+        "id": "n25krvsx",
+        "notes": [
+          {
+            "id": "n25krvsxh",
+            "t": "Imported from Notion weekly recap (17-23 March 2025). Entry 0.000007182, SL 0.000007007, TP 0.00000772 (from the chart). ROI +225%. Planned RR 3.11. P&L: +45 USDT.",
+            "ts": "23 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25krvsx0",
+            "t": "4H: a small range. Price fell below it and came back up aggressively, so I waited for a retrace into the equilibrium and range low. TP is the range high / next resistance.",
+            "ts": "23 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25krvsx-1.jpg"
+            ]
+          },
+          {
+            "id": "n25krvsx1",
+            "t": "Risk: I de-risked a bit because it is Sunday evening and I am not sure what tomorrow brings. RFE = Room For Error.",
+            "ts": "23 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25krvsx2",
+            "t": "TP hit.",
+            "ts": "23 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25krvsx-2.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25krvsx-1.jpg",
+          "exit": "data/img/notion/n25krvsx-2.jpg"
+        }
+      },
+      {
+        "sym": "SOL",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -14.7,
+        "date": 1742904000000,
+        "id": "n25e9jr8",
+        "notes": [
+          {
+            "id": "n25e9jr8h",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). Entry 139.89, SL 140.53, TP 137.66 (from the chart). ROI -54%. Planned RR 3.5. P&L: -14.7 USDT.",
+            "ts": "25 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25e9jr80",
+            "t": "Quick scalp: I see that the whole market could go 2-3% down for daily retests after yesterday's pump. SOL fell below its low and is retesting it.",
+            "ts": "25 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e9jr8-1.jpg"
+            ]
+          },
+          {
+            "id": "n25e9jr81",
+            "t": "What I did wrong, BTC: the trade idea looks OK but I executed it badly. I shorted while BTC was at support.",
+            "ts": "25 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e9jr8-2.jpg"
+            ]
+          },
+          {
+            "id": "n25e9jr82",
+            "t": "What I did wrong, SOL: SOL was at support too and had just reclaimed its LTF range.",
+            "ts": "25 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e9jr8-3.jpg"
+            ]
+          },
+          {
+            "id": "n25e9jr83",
+            "t": "Still looks decent: we retraced into the equilibrium, fell, retraced again, swept the low and are now losing strength.",
+            "ts": "25 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e9jr8-4.jpg"
+            ]
+          },
+          {
+            "id": "n25e9jr84",
+            "t": "SL hit.",
+            "ts": "25 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25e9jr8-5.jpg"
+            ]
+          },
+          {
+            "id": "n25e9jr85",
+            "t": "Lesson: my mistake, I did not look at all timeframes and so did not get the best entry for the best RR.",
+            "ts": "25 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25e9jr8-1.jpg",
+          "exit": "data/img/notion/n25e9jr8-5.jpg"
+        }
+      },
+      {
+        "sym": "TAO",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Trend Continuation",
+        "result": "Win",
+        "r": 2.2,
+        "usdt": 32,
+        "date": 1743076800000,
+        "id": "n25rjaw9",
+        "notes": [
+          {
+            "id": "n25rjaw9h",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). Entry 272.96, SL 280.97, TP 255.39 (from the chart). ROI +80%. Planned RR 2.2. P&L: +32 USDT.",
+            "ts": "27 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25rjaw90",
+            "t": "Chart: retrace into the 0.705 fib and the broken trendline, short from there (read from the picture, no text in Notion).",
+            "ts": "27 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25rjaw9-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25rjaw9-1.jpg"
+        }
+      },
+      {
+        "sym": "PEPE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Trend Continuation",
+        "result": "Win",
+        "r": 3.3,
+        "usdt": 25,
+        "date": 1743076860000,
+        "id": "n2589j6y",
+        "notes": [
+          {
+            "id": "n2589j6yh",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). Entry 0.000008475, SL 0.000008632, TP 0.000007962 (from the chart). ROI +146%. Planned RR 3.3. P&L: +25 USDT.",
+            "ts": "27 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2589j6y0",
+            "t": "Chart: retrace into the 0.618-0.786 fib zone and the level, short from there (read from the picture, no text in Notion).",
+            "ts": "27 Mar 2025",
+            "imgs": [
+              "data/img/notion/n2589j6y-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n2589j6y-1.jpg"
+        }
+      },
+      {
+        "sym": "NEAR",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "",
+        "result": "Win",
+        "r": 2.5,
+        "usdt": 47,
+        "date": 1743076920000,
+        "id": "n25v6ptb",
+        "notes": [
+          {
+            "id": "n25v6ptbh",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). ROI +116%. Planned RR 2.5. No chart or text in Notion. P&L: +47 USDT.",
+            "ts": "27 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "NEAR",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -3.8,
+        "usdt": -260,
+        "date": 1743163200000,
+        "id": "n2560cnn",
+        "notes": [
+          {
+            "id": "n2560cnnh",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). Entry 2.788, planned SL 2.709, TP 3.554 (from the chart). Planned RR 9.7. R is an estimate: the first position size risked about $69 at the planned SL, so -$260 is about -3.8R. P&L: -260 USDT.",
+            "ts": "28 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2560cnn0",
+            "t": "Chart of the long.",
+            "ts": "28 Mar 2025",
+            "imgs": [
+              "data/img/notion/n2560cnn-1.jpg"
+            ]
+          },
+          {
+            "id": "n2560cnn1",
+            "t": "What went wrong: I removed the SL on two trades (this one and AVAX) and held through the weekend. That one mistake wiped out almost the whole account after two weeks of trading well.",
+            "ts": "28 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2560cnn2",
+            "t": "Lesson: NEVER remove the SL. The bigger cause was that once I saw I could make money with small margin and low leverage, I raised both, which did not fit the size of my account.",
+            "ts": "28 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Moved stop",
+          "Held too long",
+          "Oversized"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n2560cnn-1.jpg"
+        }
+      },
+      {
+        "sym": "AVAX",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": null,
+        "usdt": null,
+        "date": 1743163260000,
+        "id": "n25nnj2j",
+        "notes": [
+          {
+            "id": "n25nnj2jh",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). Entry 20.329, planned SL 19.238, TP 22.43 (from the chart). Planned RR 2. Result, R and P&L were left empty in Notion; logged as a loss because price was below the planned SL and the SL had been removed.",
+            "ts": "28 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25nnj2j0",
+            "t": "Chart of the long.",
+            "ts": "28 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25nnj2j-1.jpg"
+            ]
+          },
+          {
+            "id": "n25nnj2j1",
+            "t": "What went wrong: the second trade where I removed the SL (together with NEAR) and held through the weekend.",
+            "ts": "28 Mar 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Moved stop",
+          "Held too long",
+          "Oversized"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25nnj2j-1.jpg"
+        }
+      },
+      {
+        "sym": "DOGE",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -69,
+        "date": 1743163320000,
+        "id": "n25q6ag1",
+        "notes": [
+          {
+            "id": "n25q6ag1h",
+            "t": "Imported from Notion weekly recap (24-30 March 2025). Entry 0.18137, SL 0.17538, TP 0.20587 (from the chart). ROI -272%. Planned RR 4. P&L: -69 USDT.",
+            "ts": "28 Mar 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25q6ag10",
+            "t": "Chart of the long, SL hit.",
+            "ts": "28 Mar 2025",
+            "imgs": [
+              "data/img/notion/n25q6ag1-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25q6ag1-1.jpg"
+        }
+      },
+      {
+        "sym": "TNSR",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -35,
+        "date": 1748001600000,
+        "id": "n25mjlpu",
+        "notes": [
+          {
+            "id": "n25mjlpuh",
+            "t": "Imported from Notion weekly recap (19-25 May 2025). Entry 0.1593, SL 0.1512, TP 0.2159 (from the chart). ROI -155%. Planned RR 7. Notion had the closed RR as -7, which is the planned RR with a minus. A full stop is -1R, so it is logged as -1R. P&L: -35 USDT.",
+            "ts": "23 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25mjlpu0",
+            "t": "Daily: it looked like we had reclaimed the level and were retesting it. We had, but how we did it matters: we fell straight down the very next day, which often means the level will not hold.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n25mjlpu-1.jpg"
+            ]
+          },
+          {
+            "id": "n25mjlpu1",
+            "t": "BTC and ETH: I ignored their price action. BTC had made an ATH and started trading down, with no reason to bounce where I longed all 4 coins. ETH closed a 4H below the ideal level. I knew that was bearish and still longed everything.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n25mjlpu-2.jpg"
+            ]
+          },
+          {
+            "id": "n25mjlpu2",
+            "t": "Weekly (looked at afterwards): on the daily it looks like a reclaimed level, but on the weekly TNSR is at zero with no bullish potential until it trades above the 0.30 zone again. Do not trade a coin like that; pick ones that are bullish on both LTF and HTF.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n25mjlpu-3.jpg"
+            ]
+          },
+          {
+            "id": "n25mjlpu3",
+            "t": "Lesson: the reason was greed. Get greed under control. If I trade every day to follow my model and not to make money, I will get much more back from the market.",
+            "ts": "23 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25mjlpu4",
+            "t": "Week recap: it was Friday, I waited for the retrace after a daily close above the levels and then longed across the board: TNSR, TAO, TIA and PHB, all losers. On a Friday I should have risked less, because weekend price action is poor. Quality over quantity: one trade, one coin, executed as well as possible.",
+            "ts": "23 May 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Greedy",
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25mjlpu-1.jpg"
+        }
+      },
+      {
+        "sym": "PHB",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -47,
+        "date": 1748001660000,
+        "id": "n25qiuxj",
+        "notes": [
+          {
+            "id": "n25qiuxjh",
+            "t": "Imported from Notion weekly recap (19-25 May 2025). ROI -70%. Planned RR 5.4. Notion had the closed RR as -5.4, which is the planned RR with a minus. A full stop is -1R, so it is logged as -1R. P&L: -47 USDT.",
+            "ts": "23 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25qiuxj0",
+            "t": "Daily: reclaim of the level. Same as TNSR, we fell right back down and fast, which almost always means the level will not hold.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n25qiuxj-1.jpg"
+            ]
+          },
+          {
+            "id": "n25qiuxj1",
+            "t": "Main mistake: I longed after seeing ETH close a 4H below the level, BTC was nowhere near support, and both had a 4H bearish divergence.",
+            "ts": "23 May 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25qiuxj-1.jpg"
+        }
+      },
+      {
+        "sym": "TAO",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -5.5,
+        "date": 1748001720000,
+        "id": "n25zo2le",
+        "notes": [
+          {
+            "id": "n25zo2leh",
+            "t": "Imported from Notion weekly recap (19-25 May 2025). Entry 444.02, SL 418.13, TP 496.04 (from the chart). ROI -35%. Planned RR 2, closed at -0.5R. P&L: -5.5 USDT.",
+            "ts": "23 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25zo2le0",
+            "t": "4H: reclaim of the level. Same problem as with all the other coins: BTC and ETH were not supporting a long.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n25zo2le-1.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25zo2le-1.jpg"
+        }
+      },
+      {
+        "sym": "TIA",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -38,
+        "date": 1748001780000,
+        "id": "n256jp0u",
+        "notes": [
+          {
+            "id": "n256jp0uh",
+            "t": "Imported from Notion weekly recap (19-25 May 2025). Entry 2.774, SL 2.658, TP 3.403 (from the chart). ROI -98%. Planned RR 5.4. Notion had the closed RR as -5.4, which is the planned RR with a minus. A full stop is -1R, so it is logged as -1R. P&L: -38 USDT.",
+            "ts": "23 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n256jp0u0",
+            "t": "Daily: same as TNSR. On the HTF, TIA is not at a point where it has a reason to go higher.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n256jp0u-1.jpg"
+            ]
+          },
+          {
+            "id": "n256jp0u1",
+            "t": "4H: reclaim of the level.",
+            "ts": "23 May 2025",
+            "imgs": [
+              "data/img/notion/n256jp0u-2.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Overtrading",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n256jp0u-1.jpg"
+        }
+      },
+      {
+        "sym": "POPCAT",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -27.5,
+        "date": 1748347200000,
+        "id": "n259oaw7",
+        "notes": [
+          {
+            "id": "n259oaw7h",
+            "t": "Imported from Notion weekly recap (26 May - 1 June 2025). Entry 0.4731, SL 0.4473, TP 0.5997 (from the chart). ROI -275%. Planned RR 5. Closed RR in Notion was -27.5, which is the dollar loss; SL was hit, so -1R. P&L: -27.5 USDT.",
+            "ts": "27 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n259oaw70",
+            "t": "4H: waiting for the breakout, then in the trade.",
+            "ts": "27 May 2025",
+            "imgs": [
+              "data/img/notion/n259oaw7-1.jpg"
+            ]
+          },
+          {
+            "id": "n259oaw71",
+            "t": "SL hit.",
+            "ts": "27 May 2025",
+            "imgs": [
+              "data/img/notion/n259oaw7-2.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n259oaw7-1.jpg",
+          "exit": "data/img/notion/n259oaw7-2.jpg"
+        }
+      },
+      {
+        "sym": "WIF",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -0.4,
+        "usdt": -10.2,
+        "date": 1748347260000,
+        "id": "n25wx74u",
+        "notes": [
+          {
+            "id": "n25wx74uh",
+            "t": "Imported from Notion weekly recap (26 May - 1 June 2025). Entry 1.1166, SL 1.06, TP 1.4421 (from the chart). ROI -94%. Planned RR 5.7. In Notion the closed RR field held the dollar P&L (-10.2). R is an estimate: POPCAT lost $27.5 at a full stop, so 1R is taken as about $27.5. P&L: -10.2 USDT.",
+            "ts": "27 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wx74u0",
+            "t": "Waited for the breakout and entered on the retest. I want to see us reclaim the upper trendline as soon as possible.",
+            "ts": "27 May 2025",
+            "imgs": [
+              "data/img/notion/n25wx74u-1.jpg"
+            ]
+          },
+          {
+            "id": "n25wx74u1",
+            "t": "28 May: update on the trade.",
+            "ts": "27 May 2025",
+            "imgs": [
+              "data/img/notion/n25wx74u-2.jpg"
+            ]
+          },
+          {
+            "id": "n25wx74u2",
+            "t": "What went wrong: I went to eat, came back, saw the open P&L and everything dropping fast, and closed all trades out of emotion. About $40 down on the day, and then all the trades went back to their entries. I simply cannot make mistakes like this.",
+            "ts": "27 May 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Exited early"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25wx74u-1.jpg"
+        }
+      },
+      {
+        "sym": "PEPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -15,
+        "date": 1748347320000,
+        "id": "n25qejt6",
+        "notes": [
+          {
+            "id": "n25qejt6h",
+            "t": "Imported from Notion weekly recap (26 May - 1 June 2025). Entry 0.000013689, SL 0.000013277, TP 0.00001634 (from the chart). ROI -175%. Planned RR 6.4. In Notion the closed RR field held the dollar P&L (-15). R is an estimate: POPCAT lost $27.5 at a full stop, so 1R is taken as about $27.5. P&L: -15 USDT.",
+            "ts": "27 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25qejt60",
+            "t": "Entered on the first breakout. Already took 50% off because ETH and BTC look weaker. I will add when the breakout of the channel is clear.",
+            "ts": "27 May 2025",
+            "imgs": [
+              "data/img/notion/n25qejt6-1.jpg"
+            ]
+          },
+          {
+            "id": "n25qejt61",
+            "t": "What went wrong: I went to eat, came back, saw the open P&L and everything dropping fast, and closed all trades out of emotion. About $40 down on the day, and then all the trades went back to their entries. I simply cannot make mistakes like this.",
+            "ts": "27 May 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Exited early"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25qejt6-1.jpg"
+        }
+      },
+      {
+        "sym": "BANANA",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 0.9,
+        "usdt": 25,
+        "date": 1748433600000,
+        "id": "n25310vv",
+        "notes": [
+          {
+            "id": "n25310vvh",
+            "t": "Imported from Notion weekly recap (26 May - 1 June 2025). Entry 22.72, SL 21.87, TP 27.956 (from the chart). ROI +142%. Planned RR 6.1. In Notion the closed RR field held the dollar P&L (+25). R is an estimate: POPCAT lost $27.5 at a full stop, so 1R is taken as about $27.5. P&L: +25 USDT.",
+            "ts": "28 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25310vv0",
+            "t": "This was under backtesting, but the setup was so nice that I took it for real, and it is playing out great.",
+            "ts": "28 May 2025",
+            "imgs": [
+              "data/img/notion/n25310vv-1.jpg"
+            ]
+          },
+          {
+            "id": "n25310vv1",
+            "t": "What went wrong: I went to eat, came back, saw the open P&L and everything dropping fast, and closed all trades out of emotion. About $40 down on the day, and then all the trades went back to their entries. I simply cannot make mistakes like this.",
+            "ts": "28 May 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Exited early"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25310vv-1.jpg"
+        }
+      },
+      {
+        "sym": "WOO",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -0.4,
+        "usdt": -11.5,
+        "date": 1748433660000,
+        "id": "n25hpjqh",
+        "notes": [
+          {
+            "id": "n25hpjqhh",
+            "t": "Imported from Notion weekly recap (26 May - 1 June 2025). Entry 0.08917, SL 0.08538, TP 0.1036 (from the chart). ROI -77%. Planned RR 3.8. In Notion the closed RR field held the dollar P&L (-11.5). R is an estimate: POPCAT lost $27.5 at a full stop, so 1R is taken as about $27.5. P&L: -11.5 USDT.",
+            "ts": "28 May 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25hpjqh0",
+            "t": "I had been looking for a WOO long for days. Waiting for the retrace and the retest of the trendline.",
+            "ts": "28 May 2025",
+            "imgs": [
+              "data/img/notion/n25hpjqh-1.jpg"
+            ]
+          },
+          {
+            "id": "n25hpjqh1",
+            "t": "What went wrong: I went to eat, came back, saw the open P&L and everything dropping fast, and closed all trades out of emotion. About $40 down on the day, and then all the trades went back to their entries. I simply cannot make mistakes like this.",
+            "ts": "28 May 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Exited early"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25hpjqh-1.jpg"
+        }
+      },
+      {
+        "sym": "AAVE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -15.5,
+        "date": 1748952000000,
+        "id": "n25voj5l",
+        "notes": [
+          {
+            "id": "n25voj5lh",
+            "t": "Imported from Notion weekly recap (2-8 June 2025). Entry 259.40, SL 264.63, TP 246.32 (from the chart). ROI -160%. Planned RR 3.2. P&L: -15.5 USDT.",
+            "ts": "03 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25voj5l0",
+            "t": "Weekly: I want to see a retest of the level we reclaimed and the imbalance filled.",
+            "ts": "03 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25voj5l-1.jpg"
+            ]
+          },
+          {
+            "id": "n25voj5l1",
+            "t": "Daily: I want to see the lows swept and a touch of the trendline.",
+            "ts": "03 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25voj5l-2.jpg"
+            ]
+          },
+          {
+            "id": "n25voj5l2",
+            "t": "What I did wrong: I entered too aggressively. I did not wait for the equilibrium or the US open. AAVE was one of the strongest coins of the last days and I ignored that, and I also ignored the next FVG on the BTC 4H chart.",
+            "ts": "03 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25voj5l-3.jpg"
+            ]
+          },
+          {
+            "id": "n25voj5l3",
+            "t": "Overall a bad trade, because I went in with almost no thought. Now I may pay the price that the market squeezes me out and then drops. ETH should retest about 2,100.",
+            "ts": "03 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25voj5l4",
+            "t": "TOTAL2 daily.",
+            "ts": "03 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25voj5l-4.jpg"
+            ]
+          },
+          {
+            "id": "n25voj5l5",
+            "t": "TOTAL3 daily.",
+            "ts": "03 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25voj5l-5.jpg"
+            ]
+          },
+          {
+            "id": "n25voj5l6",
+            "t": "OTHERS daily: as long as these bigger charts are below resistance I am bearish. Once we reclaim these levels I am max bullish.",
+            "ts": "03 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25voj5l-6.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25voj5l-1.jpg"
+        }
+      },
+      {
+        "sym": "TIA",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Breakeven",
+        "r": 0,
+        "usdt": null,
+        "date": 1749643200000,
+        "id": "n256eglq",
+        "notes": [
+          {
+            "id": "n256eglqh",
+            "t": "Imported from Notion weekly recap (9-15 June 2025). Entry 2.141, SL 2.057, TP 2.659 (from the chart). Planned RR 6. Closed at breakeven.",
+            "ts": "11 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n256eglq0",
+            "t": "Daily: deviation below the low.",
+            "ts": "11 Jun 2025",
+            "imgs": [
+              "data/img/notion/n256eglq-1.jpg"
+            ]
+          },
+          {
+            "id": "n256eglq1",
+            "t": "4H: breakout of the falling wedge. Entry at the level we reclaimed and the 50% retracement (equilibrium). Waiting for a solid 4H close above the upper level to add to the position.",
+            "ts": "11 Jun 2025",
+            "imgs": [
+              "data/img/notion/n256eglq-2.jpg"
+            ]
+          },
+          {
+            "id": "n256eglq2",
+            "t": "Closed at breakeven: I do not like this 4H close at all and I do not want an open trade overnight. I also see BTC at 105-106k, which will pull everything down, and ETH at 2,600-2,700 for the CME gap and a retest. Tomorrow I look at the daily closes and make new plans.",
+            "ts": "11 Jun 2025",
+            "imgs": [
+              "data/img/notion/n256eglq-3.jpg"
+            ]
+          },
+          {
+            "id": "n256eglq3",
+            "t": "Closing paid off: price went on to the SL.",
+            "ts": "11 Jun 2025",
+            "imgs": [
+              "data/img/notion/n256eglq-4.jpg"
+            ]
+          },
+          {
+            "id": "n256eglq4",
+            "t": "Lesson: know when to close a trade and do not be \"married to your bias\". One 4H close can change everything very fast. Good move!",
+            "ts": "11 Jun 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n256eglq-1.jpg",
+          "exit": "data/img/notion/n256eglq-3.jpg"
+        },
+        "models": [
+          "Range Deviation",
+          "Breakout"
+        ]
+      },
+      {
+        "sym": "POPCAT",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -2.3,
+        "usdt": -61,
+        "date": 1750507200000,
+        "id": "n25wdahv",
+        "notes": [
+          {
+            "id": "n25wdahvh",
+            "t": "Imported from Notion weekly recap (16-22 June 2025). Entry 0.2618, planned SL 0.2576, TP 0.2717 (from the chart). ROI -160%. Planned RR 2.3, closed at -2.3R. P&L: -61 USDT.",
+            "ts": "21 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wdahv0",
+            "t": "I had NO stop loss set. I was waiting to see whether BTC invalidates the FVG and wanted to use a manual SL, and then this happened.",
+            "ts": "21 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25wdahv-1.jpg"
+            ]
+          },
+          {
+            "id": "n25wdahv1",
+            "t": "I should not have traded on a low-volume weekend at all, but the setups were so nice.",
+            "ts": "21 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wdahv2",
+            "t": "I only wanted to scalp, but we do not even have the strength for a relief bounce. Now I wait for a dump to open swing positions.",
+            "ts": "21 Jun 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Poor SL placement",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25wdahv-1.jpg"
+        }
+      },
+      {
+        "sym": "PEPE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -28,
+        "date": 1750766400000,
+        "id": "n25toqrm",
+        "notes": [
+          {
+            "id": "n25toqrmh",
+            "t": "Imported from Notion weekly recap (16-22 June 2025). Entry 0.000009911, SL 0.000010066, TP 0.000009548 (from the chart). ROI -75%. Planned RR 2.3. P&L: -28 USDT.",
+            "ts": "24 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25toqrm0",
+            "t": "4H: range reclaimed and highs swept. I wanted to see the middle of the range and the imbalance filled, because I also saw a bearish divergence on ETH and BTC. ES and NQ swept their highs too, which can also be a reversal sign.",
+            "ts": "24 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25toqrm-1.jpg"
+            ]
+          },
+          {
+            "id": "n25toqrm1",
+            "t": "15m: also looks like a head and shoulders.",
+            "ts": "24 Jun 2025",
+            "imgs": [
+              "data/img/notion/n25toqrm-2.jpg"
+            ]
+          },
+          {
+            "id": "n25toqrm2",
+            "t": "What went wrong: I was already stopped out, maybe I entered the SL wrong, I do not know. Honestly, I just forced the trade. I had not done much analysis and wanted to trade because I want to earn and I am bored. That is $100 of $1,600 gone and it cannot go on like this.",
+            "ts": "24 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25toqrm3",
+            "t": "Better: wait longer for the entry. Either price goes up and makes a clean right shoulder, or it drops and retests support for an S/R flip at the box.",
+            "ts": "24 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25toqrm4",
+            "t": "Lesson: always enter on confirmation, never somewhere in the middle of the range.",
+            "ts": "24 Jun 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25toqrm5",
+            "t": "Re-entered and lost another $68 (no separate entry for it in Notion, so it is not counted here).",
+            "ts": "24 Jun 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Early entry",
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25toqrm-1.jpg"
+        }
+      },
+      {
+        "sym": "INJ",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -63,
+        "date": 1750766460000,
+        "id": "n25dz91s",
+        "notes": [
+          {
+            "id": "n25dz91sh",
+            "t": "Imported from Notion weekly recap (16-22 June 2025). ROI -87%. Planned RR 2.15. No chart or text in Notion. P&L: -63 USDT.",
+            "ts": "24 Jun 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {}
+      },
+      {
+        "sym": "LTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -544,
+        "date": 1761998400000,
+        "id": "n259rumr",
+        "notes": [
+          {
+            "id": "n259rumrh",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 98.97, exit 99.76. Notion note: sweep, 5m BOS, retrace. P&L: -544 USDT.",
+            "ts": "01 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n259rumrc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "01 Nov 2025",
+            "imgs": [
+              "data/img/notion/n259rumr-1.jpg"
+            ]
+          },
+          {
+            "id": "n259rumr0",
+            "t": "1m: this trade was a real rollercoaster of emotions. Price first went my way and I felt good, then it rose and the joy was gone. I kept checking TradingView while I was out, hoping price was below my entry. At the first pump I already told myself I had messed up, because I had done too little analysis and was trading on a weekend.",
+            "ts": "01 Nov 2025",
+            "imgs": [
+              "data/img/notion/n259rumr-2.jpg"
+            ]
+          },
+          {
+            "id": "n259rumr1",
+            "t": "Price turned right before my SL. The first SL was 99.60 and I had moved it to 99.76, which made me feel even better and like the best trader there is. Then it climbed back above my entry, missed my SL by a hair again, dropped hard, and in the end still went up and hit the SL.",
+            "ts": "01 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n259rumr2",
+            "t": "Lesson: price action before your SL or TP is only noise. With real money I would have closed after that first pump, then been angry at myself and re-entered with a tighter SL.",
+            "ts": "01 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n259rumr3",
+            "t": "Lesson: stop checking TradingView all the time once I am in a trade and stop changing my mind about it. Let the trade breathe and develop.",
+            "ts": "01 Nov 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [
+          "Moved stop",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n259rumr-1.jpg"
+        }
+      },
+      {
+        "sym": "XRP",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 1.68,
+        "usdt": 638,
+        "date": 1761998460000,
+        "id": "n253dwb8",
+        "notes": [
+          {
+            "id": "n253dwb8h",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 2.5397, exit 2.5047. Notion note: sweep into an HTF level, BOS, retrace. The exit is not the same as in the picture, because a wick filled me above the TP. P&L: +638 USDT.",
+            "ts": "01 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n253dwb8c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "01 Nov 2025",
+            "imgs": [
+              "data/img/notion/n253dwb8-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n253dwb8-1.jpg"
+        }
+      },
+      {
+        "sym": "LDO",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "No plan",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -521,
+        "date": 1762171200000,
+        "id": "n2539jgz",
+        "notes": [
+          {
+            "id": "n2539jgzh",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 0.8052, exit 0.7921. Notion note: BTC BOS, LTF divergence. P&L: -521 USDT.",
+            "ts": "03 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2539jgzc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "03 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2539jgz-1.jpg"
+            ]
+          },
+          {
+            "id": "n2539jgz0",
+            "t": "Another trade I planned only because I wanted to be in a trade, because I was impatient. I had told myself not to trade while BTC was in the middle of everything and to wait for a sweep of the upper level or the low and enter on the reclaim.",
+            "ts": "03 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2539jgz-2.jpg"
+            ]
+          },
+          {
+            "id": "n2539jgz1",
+            "t": "15m: but then I saw a bullish divergence and a BOS. I started thinking we would pump into the NY open and then drop, as I already had a bearish bias for the Monday NY open.",
+            "ts": "03 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2539jgz-3.jpg"
+            ]
+          },
+          {
+            "id": "n2539jgz2",
+            "t": "Open interest rose during the drop and the accumulation. I read that as a trend change or bounce, so I went long.",
+            "ts": "03 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2539jgz-4.jpg"
+            ]
+          },
+          {
+            "id": "n2539jgz3",
+            "t": "But I did not even think about the funding rate, which was rising too. That means longs were opening, not shorts. When most people open longs in the middle of nowhere before any low is swept, price drops hard.",
+            "ts": "03 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2539jgz-5.jpg"
+            ]
+          },
+          {
+            "id": "n2539jgz4",
+            "t": "I do not know why I took LDO instead of BTC. LDO did not even have a nice BOS, only a better RR.",
+            "ts": "03 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2539jgz5",
+            "t": "Lesson: ALWAYS have confirmation and several reasons for a trade. NEVER enter only because I am impatient. Stop LTF scalps in crypto: whenever I do my analysis on the LTF, the trade does not end well.",
+            "ts": "03 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2539jgz6",
+            "t": "Lesson: I have a bad habit of wanting a trade right after the weekend. If Monday has no nice setup or the market has not picked a direction, wait for Tuesday and play the Monday range.",
+            "ts": "03 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2539jgz7",
+            "t": "BTC only may be better for me: less volatile, more liquid, and I can focus on one chart plus USDT.D. In the last days I had one good long and two good shorts on BTC.",
+            "ts": "03 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2539jgz-6.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "No plan",
+          "FOMO",
+          "Bad entry time"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n2539jgz-1.jpg"
+        }
+      },
+      {
+        "sym": "SOL",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Win",
+        "r": 0.47,
+        "usdt": null,
+        "date": 1762344000000,
+        "id": "n25zw0df",
+        "notes": [
+          {
+            "id": "n25zw0dfh",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 160.3, exit 161.91. Notion note: LTF breakout.",
+            "ts": "05 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25zw0dfc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "05 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25zw0df-1.jpg"
+            ]
+          },
+          {
+            "id": "n25zw0df0",
+            "t": "Taken only on the Breakout account. I took it in the evening and closed it before I left, because everything started to lose strength.",
+            "ts": "05 Nov 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25zw0df-1.jpg"
+        }
+      },
+      {
+        "sym": "HYPE",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "S/R flip",
+        "result": "Loss",
+        "r": -1,
+        "usdt": null,
+        "date": 1762430400000,
+        "id": "n25sfg71",
+        "notes": [
+          {
+            "id": "n25sfg71h",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 39.44, exit 38.33. Notion note: daily level flip, reclaim of VAL.",
+            "ts": "06 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25sfg71c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "06 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25sfg71-1.jpg"
+            ]
+          },
+          {
+            "id": "n25sfg710",
+            "t": "Daily: the candle closed above an important level.",
+            "ts": "06 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25sfg71-2.jpg"
+            ]
+          },
+          {
+            "id": "n25sfg711",
+            "t": "We reclaimed VAL.",
+            "ts": "06 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25sfg71-3.jpg"
+            ]
+          },
+          {
+            "id": "n25sfg712",
+            "t": "BTC was near resistance, so I knew it could drag HYPE down with it. That is why I took this only on the Breakout account. I will take lower-probability trades there, with minimal risk, to learn what it feels like to actually enter a trade.",
+            "ts": "06 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25sfg713",
+            "t": "BTC plan: if BTC starts trading in the lower range, we most likely go for Tuesday's lows, and that is what happened.",
+            "ts": "06 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25sfg71-4.jpg"
+            ]
+          },
+          {
+            "id": "n25sfg714",
+            "t": "I first planned this as a short, but now it is too late. I should have shorted the marked candle as I had told myself (\"15m or 30m close in the range, retest, short\").",
+            "ts": "06 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25sfg71-5.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25sfg71-1.jpg"
+        },
+        "models": [
+          "S/R flip",
+          "VAH/VAL flip"
+        ]
+      },
+      {
+        "sym": "NEAR",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -477,
+        "date": 1762430460000,
+        "id": "n2558xfq",
+        "notes": [
+          {
+            "id": "n2558xfqh",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 1.979, exit 2.05. Notion note: 4H SFP, acceptance into the range and VAH. P&L: -477 USDT.",
+            "ts": "06 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n2558xfqc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "06 Nov 2025",
+            "imgs": [
+              "data/img/notion/n2558xfq-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n2558xfq-1.jpg"
+        }
+      },
+      {
+        "sym": "XRP",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 2.57,
+        "usdt": null,
+        "date": 1762689600000,
+        "id": "n25hvx7b",
+        "notes": [
+          {
+            "id": "n25hvx7bh",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 2.326, exit 2.5545. Notion note: reclaim of the range low + VAL, trendline breakout.",
+            "ts": "09 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25hvx7bc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "09 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25hvx7b-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25hvx7b-1.jpg"
+        },
+        "models": [
+          "Range Deviation",
+          "Breakout"
+        ]
+      },
+      {
+        "sym": "AVAX",
+        "type": "Swing",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -0.6,
+        "usdt": -380,
+        "date": 1762776000000,
+        "id": "n25i83th",
+        "notes": [
+          {
+            "id": "n25i83thh",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 18.13, exit 17.195. Notion note: trendline breakout. P&L: -380 USDT.",
+            "ts": "10 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25i83thc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25i83th-1.jpg"
+            ]
+          },
+          {
+            "id": "n25i83th0",
+            "t": "Classic breakout + retest trade.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25i83th-2.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25i83th-1.jpg"
+        }
+      },
+      {
+        "sym": "HBAR",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 1.64,
+        "usdt": null,
+        "date": 1762776060000,
+        "id": "n25wqqh5",
+        "notes": [
+          {
+            "id": "n25wqqh5h",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 0.1926, exit 0.1817. Notion note: resistance + trendline touch, failure swing, BOS, retrace into OB.",
+            "ts": "10 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wqqh5c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wqqh5-1.jpg"
+            ]
+          },
+          {
+            "id": "n25wqqh50",
+            "t": "Daily: I went for this short because we came into an OB/resistance + the trendline.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wqqh5-2.jpg"
+            ]
+          },
+          {
+            "id": "n25wqqh51",
+            "t": "Price made an aggressive high with a failed sweep.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wqqh5-3.jpg"
+            ]
+          },
+          {
+            "id": "n25wqqh52",
+            "t": "As soon as price came back into the OB and FVG after the BOS, I was short. A classic setup where the strongest coin suddenly becomes the weakest.",
+            "ts": "10 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wqqh53",
+            "t": "TP: the highs of the range it broke yesterday.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wqqh5-4.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25wqqh5-1.jpg"
+        }
+      },
+      {
+        "sym": "CRV",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Breakout",
+        "result": "Loss",
+        "r": -0.5,
+        "usdt": -290,
+        "date": 1762776120000,
+        "id": "n25autqc",
+        "notes": [
+          {
+            "id": "n25autqch",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 0.514, exit 0.4952. Notion note: high-volume breakout and reclaim of the range low. P&L: -290 USDT.",
+            "ts": "10 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25autqcc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25autqc-1.jpg"
+            ]
+          },
+          {
+            "id": "n25autqc0",
+            "t": "I entered because I saw a high-volume breakout on CRVUSDT.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25autqc-2.jpg"
+            ]
+          },
+          {
+            "id": "n25autqc1",
+            "t": "CRVBTC was breaking out too.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25autqc-3.jpg"
+            ]
+          },
+          {
+            "id": "n25autqc2",
+            "t": "BTC: I closed early because BTC swept Monday's high right away on Tuesday, and now I expect Monday's low before we go higher. There is also a bearish divergence on the 4H and we are below the daily VWAP.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25autqc-4.jpg"
+            ]
+          },
+          {
+            "id": "n25autqc3",
+            "t": "CRV 4H: a 4H close back into the range. I want to wait for a sweep of Monday's lows (my SL was there, 0.48) before going long again.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25autqc-5.jpg"
+            ]
+          },
+          {
+            "id": "n25autqc4",
+            "t": "I do not usually chase breakouts like this, I wait for the retest. Lately I see many good traders enter right on the candle close of a high-volume breakout, so I tried it. It partly worked: we were almost 7% up after I went to sleep, then BTC swept and dragged the whole market down.",
+            "ts": "10 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25autqc-6.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25autqc-1.jpg"
+        }
+      },
+      {
+        "sym": "LDO",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 2,
+        "usdt": null,
+        "date": 1762948800000,
+        "id": "n25aatt1",
+        "notes": [
+          {
+            "id": "n25aatt1h",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 0.8552, exit 0.796. Notion note: acceptance back inside the range high, retest of the level and trendline.",
+            "ts": "12 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25aatt1c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "12 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25aatt1-1.jpg"
+            ]
+          },
+          {
+            "id": "n25aatt10",
+            "t": "A very nice setup: break and retest of the trendline, and acceptance back into the range after an aggressive breakout.",
+            "ts": "12 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25aatt1-2.jpg"
+            ]
+          },
+          {
+            "id": "n25aatt11",
+            "t": "Exit: my first TP was lower, but after BTC hit its TP and started to consolidate I closed it myself. I wanted to be done for the day, save my nerves and secure the profits.",
+            "ts": "12 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25aatt12",
+            "t": "After the 15m BOS I wanted to add another position of the same size, but BTC was still on support and a bounce was quite likely, so I did not. It would have paid off, but I could not take that risk.",
+            "ts": "12 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25aatt1-3.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25aatt1-1.jpg"
+        },
+        "models": [
+          "Range Deviation",
+          "S/R flip"
+        ]
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 4.81,
+        "usdt": 1321,
+        "date": 1762948860000,
+        "id": "n25ckx8v",
+        "notes": [
+          {
+            "id": "n25ckx8vh",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 104,807, exit 101,400. Notion note: Monday low retest + BOS, retrace into supply. P&L: +1321 USDT.",
+            "ts": "12 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25ckx8vc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "12 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25ckx8v-1.jpg"
+            ]
+          },
+          {
+            "id": "n25ckx8v0",
+            "t": "Plan: I had 2 plans today. Short on the retest of the range high and Monday low. If price had reclaimed the Monday low and bounced there, I would have gone long.",
+            "ts": "12 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25ckx8v-2.jpg"
+            ]
+          },
+          {
+            "id": "n25ckx8v1",
+            "t": "I was more confident in the short, because OI and funding rose while price fell, which screams for an aggressive drop.",
+            "ts": "12 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25ckx8v2",
+            "t": "I entered at 10 in the morning and it only started moving my way at 16:00. I was fed up and thought several times that price would take the liquidity above the EQH. But on the 15m price made a three drives pattern with bearish divergence, so I stayed in. The SL was only 0.3%, so very low risk.",
+            "ts": "12 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25ckx8v-3.jpg"
+            ]
+          },
+          {
+            "id": "n25ckx8v3",
+            "t": "Exit: after the fakeout and acceptance back into the range I am sure we go below 100k, but I did not want such a big TP, because we should stop and consolidate at the weekend lows. We also often bottom near the end of the day and bounce at the start of the next one.",
+            "ts": "12 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25ckx8v4",
+            "t": "A VERY NICE TRADING DAY.",
+            "ts": "12 Nov 2025",
+            "imgs": []
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25ckx8v-1.jpg"
+        },
+        "models": [
+          "Range Deviation",
+          "Three drives into MSB"
+        ]
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -501,
+        "date": 1763121600000,
+        "id": "n25wiijp",
+        "notes": [
+          {
+            "id": "n25wiijph",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 97,400, exit 95,000. Notion note: trendline, sweep of the lows. Also longed on the Breakout account (size not noted). P&L: -501 USDT.",
+            "ts": "14 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wiijpc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "14 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wiijp-1.jpg"
+            ]
+          },
+          {
+            "id": "n25wiijp0",
+            "t": "I took this because we were in a zone with a good chance of a bounce: a very important trendline and the daily demand.",
+            "ts": "14 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wiijp-2.jpg"
+            ]
+          },
+          {
+            "id": "n25wiijp1",
+            "t": "The trade was not really backed by full analysis, it just made sense to me for a bounce. It did not work out and that is fine. My only regret is that I longed it on the Breakout account too, which I should not have done, because it was high risk and put together very quickly.",
+            "ts": "14 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25wiijp2",
+            "t": "On the OKX chart I found this setup, which I apparently drew a few days ago and forgot about. I expect a green weekend, or at least a green Sunday, and I will be ready for it.",
+            "ts": "14 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25wiijp-3.jpg"
+            ]
+          }
+        ],
+        "tags": [
+          "No plan"
+        ],
+        "shots": {
+          "entry": "data/img/notion/n25wiijp-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Win",
+        "r": 3.87,
+        "usdt": null,
+        "date": 1763553600000,
+        "id": "n25qb544",
+        "notes": [
+          {
+            "id": "n25qb544h",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 89,200, exit 92,300. Notion note: LTF sweep, BOS + the dump into NVDA earnings.",
+            "ts": "19 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25qb544c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "19 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25qb544-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25qb544-1.jpg"
+        }
+      },
+      {
+        "sym": "BTC",
+        "type": "Scalp",
+        "dir": "Long",
+        "model": "Range Deviation",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -537,
+        "date": 1763640000000,
+        "id": "n25lmpg0",
+        "notes": [
+          {
+            "id": "n25lmpg0h",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 87,300, exit 86,050. Notion note: sweep, 4H divergence, LTF BOS. P&L: -537 USDT.",
+            "ts": "20 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25lmpg0c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "20 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25lmpg0-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25lmpg0-1.jpg"
+        }
+      },
+      {
+        "sym": "AAVE",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "",
+        "result": "Loss",
+        "r": -1,
+        "usdt": -591,
+        "date": 1764158400000,
+        "id": "n25rjhrr",
+        "notes": [
+          {
+            "id": "n25rjhrrh",
+            "t": "Imported from Notion journal (November 2025). Account: Hyro. Entry 177.24, exit 180.80. No text in Notion. P&L: -591 USDT.",
+            "ts": "26 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25rjhrrc",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "26 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25rjhrr-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25rjhrr-1.jpg"
+        }
+      },
+      {
+        "sym": "AVAX",
+        "type": "Scalp",
+        "dir": "Short",
+        "model": "",
+        "result": "Loss",
+        "r": -1,
+        "usdt": null,
+        "date": 1764158460000,
+        "id": "n25pd079",
+        "notes": [
+          {
+            "id": "n25pd079h",
+            "t": "Imported from Notion journal (November 2025). Account: Breakout. Entry 13.971, exit 14.055. No text in Notion.",
+            "ts": "26 Nov 2025",
+            "imgs": []
+          },
+          {
+            "id": "n25pd079c",
+            "t": "Chart (TradingView snapshot).",
+            "ts": "26 Nov 2025",
+            "imgs": [
+              "data/img/notion/n25pd079-1.jpg"
+            ]
+          }
+        ],
+        "tags": [],
+        "shots": {
+          "entry": "data/img/notion/n25pd079-1.jpg"
+        }
       }
     ],
     "reviews": {
